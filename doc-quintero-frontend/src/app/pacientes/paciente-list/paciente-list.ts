@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { takeUntil, finalize } from 'rxjs/operators';
 
 @Component({
   selector: 'app-paciente-list',
@@ -31,16 +31,19 @@ export class PacienteListComponent implements OnInit, OnDestroy {
   loadPatients(): void {
     this.isLoading = true;
     this.errorMessage = '';
+
     this.pacienteService.getPatients()
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        takeUntil(this.destroy$),
+
+        finalize(() => { this.isLoading = false; })
+      )
       .subscribe({
         next: (data) => {
           this.patients = data;
-          this.filteredPatients = data;
-          this.isLoading = false;
+          this.filteredPatients = [...data];
         },
-        error: (error) => {
-          this.isLoading = false;
+        error: () => {
           this.errorMessage = 'Error al cargar los pacientes. Intenta nuevamente.';
         }
       });
@@ -74,13 +77,15 @@ export class PacienteListComponent implements OnInit, OnDestroy {
 
   deletePatient(id: string): void {
     this.pacienteService.deletePatient(id)
-      .pipe(takeUntil(this.destroy$))
+      .pipe(
+        takeUntil(this.destroy$),
+        finalize(() => { this.deleteConfirm = null; })
+      )
       .subscribe({
         next: () => {
-          this.deleteConfirm = null;
           this.loadPatients();
         },
-        error: (error) => {
+        error: () => {
           this.errorMessage = 'Error al eliminar el paciente.';
         }
       });

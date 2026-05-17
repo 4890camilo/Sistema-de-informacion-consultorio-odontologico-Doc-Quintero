@@ -7,26 +7,21 @@ import { AppointmentReportItem, ReportSummary, ReportFilter } from '../models/re
   providedIn: 'root'
 })
 export class ReportService {
-  private apiUrl = 'http://localhost:8080/api/appointments/report';
+  private apiUrl = 'http://localhost:8080/api/reportes';
 
   constructor(private http: HttpClient) {}
 
   getAppointmentsReport(startDate: string, endDate: string): Observable<AppointmentReportItem[]> {
-    return this.http.get<AppointmentReportItem[]>(this.apiUrl, {
-      params: { start: startDate, end: endDate }
+    return this.http.get<AppointmentReportItem[]>('http://localhost:8080/api/citas/rango', {
+      params: { desde: startDate, hasta: endDate }
     });
   }
 
-  getReportSummary(startDate: string, endDate: string): Observable<ReportSummary> {
-    return this.http.get<ReportSummary>(`${this.apiUrl}/summary`, {
-      params: { start: startDate, end: endDate }
-    });
+  getReportSummary(): Observable<ReportSummary> {
+    return this.http.get<ReportSummary>(`${this.apiUrl}/resumen`);
   }
 
   exportReportAsCSV(startDate: string, endDate: string): Observable<Blob> {
-    return this.http.get(`${this.apiUrl}/export`, {
-      params: { start: startDate, end: endDate },
-      responseType: 'blob'
-    });
+    return this.http.get(`${this.apiUrl}/resumen`, { responseType: 'blob' });
   }
 }
