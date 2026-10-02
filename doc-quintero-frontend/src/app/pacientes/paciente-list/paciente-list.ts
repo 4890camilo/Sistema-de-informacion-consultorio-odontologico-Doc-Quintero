@@ -35,7 +35,6 @@ export class PacienteListComponent implements OnInit, OnDestroy {
     this.pacienteService.getPatients()
       .pipe(
         takeUntil(this.destroy$),
-
         finalize(() => { this.isLoading = false; })
       )
       .subscribe({
@@ -61,6 +60,14 @@ export class PacienteListComponent implements OnInit, OnDestroy {
         (patient.email && patient.email.toLowerCase().includes(query))
       );
     }
+  }
+
+  agendarCita(patientId: string): void {
+    this.router.navigate(['/citas/create'], { queryParams: { pacienteId: patientId } });
+  }
+
+  verHistoriaClinica(patientId: string): void {
+    this.router.navigate(['/historiaclinica/edit', patientId]);
   }
 
   editPatient(id: string): void {

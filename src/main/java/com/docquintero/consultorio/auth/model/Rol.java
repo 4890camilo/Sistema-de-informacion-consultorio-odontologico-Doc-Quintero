@@ -4,6 +4,7 @@ public enum Rol {
     ADMINISTRADOR,
     ODONTOLOGO,
     AUXILIAR,
+    RECEPCIONISTA,
     ADMIN,
     ASISTENTE
 }

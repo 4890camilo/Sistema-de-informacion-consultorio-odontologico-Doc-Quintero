@@ -22,6 +22,8 @@ public class HistoriaClinica {
 
     private Anamnesis anamnesis;
 
+    private java.util.List<String> diagnosticosCie10;
+
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }
