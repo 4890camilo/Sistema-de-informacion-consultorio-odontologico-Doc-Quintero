@@ -48,6 +48,31 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse crear(CitaRequest request) {
+        LocalDateTime inicio = request.fechaHora();
+        if (inicio.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("No se permite agendar citas en fechas u horas anteriores a la actual.");
+        }
+        int duracion = request.duracionBloque() > 0 ? request.duracionBloque() : request.duracionMinutos();
+        if (duracion <= 0) duracion = 30;
+        LocalDateTime fin = inicio.plusMinutes(duracion);
+
+        List<Cita> citasDelDia = repo.findByFechaHoraBetween(inicio.minusHours(4), inicio.plusHours(4));
+        for (Cita c : citasDelDia) {
+            if (c.getEstado() != EstadoCita.ANULADA) {
+                if (c.getOdontologoId() != null && c.getOdontologoId().equals(request.odontologoId())) {
+                    LocalDateTime cInicio = c.getFechaHora();
+                    int cDuracion = c.getDuracionBloque() > 0 ? c.getDuracionBloque() : c.getDuracionMinutos();
+                    if (cDuracion <= 0) cDuracion = 30;
+                    LocalDateTime cFin = cInicio.plusMinutes(cDuracion);
+
+                    if (inicio.isBefore(cFin) && fin.isAfter(cInicio)) {
+                        throw new IllegalArgumentException("Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de "
+                                + cInicio.toLocalTime() + " a " + cFin.toLocalTime() + ". Por favor seleccione otro horario.");
+                    }
+                }
+            }
+        }
+
         Cita cita = Cita.builder()
                 .pacienteId(request.pacienteId())
                 .odontologoId(request.odontologoId())
@@ -83,6 +108,9 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse reprogramar(String id, LocalDateTime nuevaFechaHora) {
+        if (nuevaFechaHora.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("No se permite reprogramar citas a fechas u horas anteriores a la actual.");
+        }
         Cita cita = repo.findById(id).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
         cita.setFechaHora(nuevaFechaHora);
         cita.setEstado(EstadoCita.REPROGRAMADA);

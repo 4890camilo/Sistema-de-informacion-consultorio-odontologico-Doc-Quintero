@@ -174,6 +174,11 @@ export class AgendaSemanalComponent implements OnInit, OnDestroy {
     if (event) {
       event.stopPropagation();
     }
+    const slotDateTime = new Date(`${fecha}T${hora}:00`);
+    if (slotDateTime.getTime() < Date.now() - 60000) {
+      this.errorMessage = 'No es posible agendar citas en fechas u horas pasadas.';
+      return;
+    }
     this.router.navigate(['/citas/create'], { queryParams: { fecha, hora } });
   }
 

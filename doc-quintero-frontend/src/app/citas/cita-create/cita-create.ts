@@ -20,6 +20,7 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
   patients: PatientResponse[] = [];
   isLoadingForm = false;
   errorMessage = '';
+  minDateTime: string = '';
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -29,6 +30,7 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
     public router: Router,
     private route: ActivatedRoute
   ) {
+    this.calculateMinDateTime();
     this.appointmentForm = this.fb.group({
       pacienteId: ['', Validators.required],
       odontologoId: ['default_doc', Validators.required],
@@ -42,7 +44,18 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
     });
   }
 
+  calculateMinDateTime(): void {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    this.minDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
   ngOnInit(): void {
+    this.calculateMinDateTime();
     this.loadPatients();
     this.checkQueryParams();
   }
@@ -75,6 +88,11 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
 
   onSubmit(): void {
     if (this.appointmentForm.valid) {
+      const selectedDate = new Date(this.appointmentForm.value.fechaHora);
+      if (selectedDate.getTime() < Date.now() - 60000) {
+        this.errorMessage = 'No se puede agendar una cita en una fecha u hora anterior a la actual.';
+        return;
+      }
       this.isLoadingForm = true;
       this.appointmentService.createAppointment(this.appointmentForm.value)
         .pipe(
@@ -83,7 +101,9 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
         )
         .subscribe({
           next: () => this.router.navigate(['/citas/list']),
-          error: () => this.errorMessage = 'Error al agendar la cita.'
+          error: (err) => {
+            this.errorMessage = err?.error?.message || 'Error al agendar la cita. Verifique la disponibilidad.';
+          }
         });
     }
   }

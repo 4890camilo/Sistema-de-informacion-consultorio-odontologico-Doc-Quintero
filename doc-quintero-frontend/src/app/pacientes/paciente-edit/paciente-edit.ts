@@ -21,6 +21,7 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
   errorMessage: string = '';
   patientId: string = '';
   activeTab: string = 'basicos';
+  maxBirthDate: string = '';
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -29,6 +30,7 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
     public router: Router,
     private route: ActivatedRoute
   ) {
+    this.calculateMaxBirthDate();
     this.patientForm = this.fb.group({
 
       identificationNumber: [{ value: '', disabled: true }],
@@ -36,7 +38,7 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       nombreSocial: [''],
-      birthDate: [{ value: '', disabled: true }],
+      birthDate: [''],
       sexo: ['Otro'],
       genero: [''],
 
@@ -64,7 +66,16 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
     });
   }
 
+  calculateMaxBirthDate(): void {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    this.maxBirthDate = `${year}-${month}-${day}`;
+  }
+
   ngOnInit(): void {
+    this.calculateMaxBirthDate();
     this.route.params.pipe(takeUntil(this.destroy$)).subscribe((params: any) => {
       this.patientId = params['id'];
       if (this.patientId) this.loadPatient();
@@ -83,6 +94,7 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
         next: (patient: PatientResponse) => {
           const payload = {
             ...patient,
+            birthDate: patient.birthDate ? patient.birthDate.substring(0, 10) : '',
             acudiente: patient.acudiente ?? {
               nombre: '',
               identificacion: '',
@@ -101,6 +113,17 @@ export class PacienteEditComponent implements OnInit, OnDestroy {
       this.patientForm.markAllAsTouched();
       this.errorMessage = 'Por favor completa todos los campos requeridos antes de guardar.';
       return;
+    }
+
+    const birthDateVal = this.patientForm.get('birthDate')?.value;
+    if (birthDateVal) {
+      const bDate = new Date(birthDateVal + 'T00:00:00');
+      const today = new Date();
+      today.setHours(23, 59, 59, 999);
+      if (bDate.getTime() > today.getTime()) {
+        this.errorMessage = 'La fecha de nacimiento no puede ser posterior a la fecha actual.';
+        return;
+      }
     }
 
     this.isSaving = true;

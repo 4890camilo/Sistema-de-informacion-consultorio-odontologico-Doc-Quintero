@@ -20,7 +20,7 @@
           <option *ngFor="let doc of odontologos" [value]="doc.id">{{ doc.nombre }}</option>
         </select>
       </div>
-      <button class="btn-nueva-cita" (click)="nuevaCita(getFechaActualStr(), '08:00')">
+      <button class="btn-nueva-cita" routerLink="/citas/create">
         + Agendar Cita
       </button>
     </div>

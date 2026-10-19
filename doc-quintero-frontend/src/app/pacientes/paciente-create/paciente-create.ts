@@ -18,6 +18,7 @@ export class PacienteCreateComponent implements OnInit, OnDestroy {
   isLoading: boolean = false;
   errorMessage: string = '';
   activeTab: string = 'basicos';
+  maxBirthDate: string = '';
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -25,6 +26,7 @@ export class PacienteCreateComponent implements OnInit, OnDestroy {
     private patientService: PatientService,
     public router: Router
   ) {
+    this.calculateMaxBirthDate();
     this.patientForm = this.fb.group({
 
       identificationNumber: ['', Validators.required],
@@ -60,7 +62,17 @@ export class PacienteCreateComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit(): void {}
+  calculateMaxBirthDate(): void {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    this.maxBirthDate = `${year}-${month}-${day}`;
+  }
+
+  ngOnInit(): void {
+    this.calculateMaxBirthDate();
+  }
 
   setTab(tab: string): void {
     this.activeTab = tab;
@@ -68,6 +80,17 @@ export class PacienteCreateComponent implements OnInit, OnDestroy {
 
   onSubmit(): void {
     if (this.patientForm.valid) {
+      const birthDateVal = this.patientForm.get('birthDate')?.value;
+      if (birthDateVal) {
+        const bDate = new Date(birthDateVal + 'T00:00:00');
+        const today = new Date();
+        today.setHours(23, 59, 59, 999);
+        if (bDate.getTime() > today.getTime()) {
+          this.errorMessage = 'La fecha de nacimiento no puede ser posterior a la fecha actual.';
+          return;
+        }
+      }
+
       this.isLoading = true;
       this.errorMessage = '';
 

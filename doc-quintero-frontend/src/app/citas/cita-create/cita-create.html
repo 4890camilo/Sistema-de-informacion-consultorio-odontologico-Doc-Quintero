@@ -7,6 +7,10 @@
   </div>
 
   <div class="form-container">
+    <div *ngIf="errorMessage" class="error-banner" style="background: #fee2e2; border: 1px solid #ef4444; color: #b91c1c; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; display: flex; align-items: center; gap: 8px;">
+      <span style="font-size: 1.2rem;">⚠️</span>
+      <span>{{ errorMessage }}</span>
+    </div>
     <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()" class="clinical-form">
 
       <div class="form-section">
@@ -23,7 +27,7 @@
           </div>
           <div class="field-group">
             <label>Fecha y Hora *</label>
-            <input type="datetime-local" formControlName="fechaHora">
+            <input type="datetime-local" formControlName="fechaHora" [min]="minDateTime">
           </div>
           <div class="field-group">
             <label>Duración (Minutos) *</label>

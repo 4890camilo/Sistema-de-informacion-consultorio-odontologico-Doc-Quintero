@@ -73,6 +73,7 @@
             type="datetime-local"
             id="newDateTime"
             formControlName="newDateTime"
+            [min]="minDateTime"
             [class.has-error]="rescheduleForm.get('newDateTime')?.touched && rescheduleForm.get('newDateTime')?.invalid">
           <div class="error-message" *ngIf="rescheduleForm.get('newDateTime')?.touched && rescheduleForm.get('newDateTime')?.invalid">
             La nueva fecha y hora son requeridas

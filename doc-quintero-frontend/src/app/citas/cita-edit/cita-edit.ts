@@ -22,6 +22,7 @@ export class CitaEditComponent implements OnInit, OnDestroy {
   isLoadingForm = false;
   errorMessage = '';
   successMessage = '';
+  minDateTime: string = '';
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -30,12 +31,24 @@ export class CitaEditComponent implements OnInit, OnDestroy {
     public router: Router,
     private route: ActivatedRoute
   ) {
+    this.calculateMinDateTime();
     this.rescheduleForm = this.fb.group({
       newDateTime: ['', Validators.required]
     });
   }
 
+  calculateMinDateTime(): void {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    this.minDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+  }
+
   ngOnInit(): void {
+    this.calculateMinDateTime();
     this.appointmentId = this.route.snapshot.paramMap.get('id')!;
     this.loadAppointment();
   }
@@ -68,6 +81,11 @@ export class CitaEditComponent implements OnInit, OnDestroy {
 
   onSubmit(): void {
     if (this.rescheduleForm.valid) {
+      const selectedDate = new Date(this.rescheduleForm.value.newDateTime);
+      if (selectedDate.getTime() < Date.now() - 60000) {
+        this.errorMessage = 'No se puede reprogramar la cita a una fecha u hora anterior a la actual.';
+        return;
+      }
       this.isLoadingForm = true;
       this.errorMessage = '';
       this.appointmentService.rescheduleAppointment(this.appointmentId, this.rescheduleForm.value.newDateTime)

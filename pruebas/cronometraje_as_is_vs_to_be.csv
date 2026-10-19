@@ -1,0 +1,41 @@
+Proceso,Tarea,Método (AS-IS / TO-BE),Repetición,Segundos,Ejecutor,Fecha,Tipo Medición,Observaciones
+Gestión de Historia Clínica,Búsqueda y entrega de carpeta física en archivador,AS-IS (Físico),1,245,Auxiliar Odontológica,2026-10-05,Cronometrada,Búsqueda manual alfabética en estantes
+Gestión de Historia Clínica,Búsqueda y entrega de carpeta física en archivador,AS-IS (Físico),2,280,Auxiliar Odontológica,2026-10-05,Cronometrada,Extravío temporal de folder por orden incorrecto
+Gestión de Historia Clínica,Búsqueda y entrega de carpeta física en archivador,AS-IS (Físico),3,235,Auxiliar Odontológica,2026-10-05,Cronometrada,Búsqueda directa en estantería central
+Gestión de Historia Clínica,Búsqueda y entrega de carpeta física en archivador,AS-IS (Físico),4,290,Auxiliar Odontológica,2026-10-05,Cronometrada,Revisión de carpetas anexas en gaveta
+Gestión de Historia Clínica,Búsqueda y entrega de carpeta física en archivador,AS-IS (Físico),5,250,Auxiliar Odontológica,2026-10-05,Cronometrada,Retiro manual y entrega de la carpeta
+Gestión de Historia Clínica,Búsqueda y consulta de Historia Clínica Electrónica,TO-BE (Sistema),1,5,Auxiliar Odontológica,2026-10-08,Cronometrada,Ingreso de cédula en buscador y apertura de expediente
+Gestión de Historia Clínica,Búsqueda y consulta de Historia Clínica Electrónica,TO-BE (Sistema),2,4,Auxiliar Odontológica,2026-10-08,Cronometrada,Búsqueda rápida por nombre y selección del paciente
+Gestión de Historia Clínica,Búsqueda y consulta de Historia Clínica Electrónica,TO-BE (Sistema),3,6,Auxiliar Odontológica,2026-10-08,Cronometrada,Filtro por documento y revisión de antecedentes
+Gestión de Historia Clínica,Búsqueda y consulta de Historia Clínica Electrónica,TO-BE (Sistema),4,4,Auxiliar Odontológica,2026-10-08,Cronometrada,Carga directa de ficha clínica en pantalla
+Gestión de Historia Clínica,Búsqueda y consulta de Historia Clínica Electrónica,TO-BE (Sistema),5,5,Auxiliar Odontológica,2026-10-08,Cronometrada,Apertura directa de historia clínica
+Agendamiento de Citas,Revisión de cuaderno y anotación manual de cita,AS-IS (Físico),1,165,Auxiliar Odontológica,2026-10-05,Cronometrada,Revisión de hojas de libreta y confirmación telefónica
+Agendamiento de Citas,Revisión de cuaderno y anotación manual de cita,AS-IS (Físico),2,195,Auxiliar Odontológica,2026-10-05,Cronometrada,Doble chequeo visual entre días para evitar solapamientos
+Agendamiento de Citas,Revisión de cuaderno y anotación manual de cita,AS-IS (Físico),3,170,Auxiliar Odontológica,2026-10-05,Cronometrada,Anotación con lapicero de datos del paciente y motivo
+Agendamiento de Citas,Revisión de cuaderno y anotación manual de cita,AS-IS (Físico),4,210,Auxiliar Odontológica,2026-10-05,Cronometrada,Verificación de disponibilidad de la siguiente semana
+Agendamiento de Citas,Revisión de cuaderno y anotación manual de cita,AS-IS (Físico),5,185,Auxiliar Odontológica,2026-10-05,Cronometrada,Borrado y reescritura por ajuste de hora
+Agendamiento de Citas,Agendamiento y validación automática de agenda,TO-BE (Sistema),1,18,Auxiliar Odontológica,2026-10-08,Cronometrada,"Selección de paciente, bloque horario y guardado"
+Agendamiento de Citas,Agendamiento y validación automática de agenda,TO-BE (Sistema),2,15,Auxiliar Odontológica,2026-10-08,Cronometrada,Diligenciamiento del formulario de cita
+Agendamiento de Citas,Agendamiento y validación automática de agenda,TO-BE (Sistema),3,19,Auxiliar Odontológica,2026-10-08,Cronometrada,Selección de fecha en calendario y confirmación
+Agendamiento de Citas,Agendamiento y validación automática de agenda,TO-BE (Sistema),4,14,Auxiliar Odontológica,2026-10-08,Cronometrada,Asignación rápida de cita con paciente existente
+Agendamiento de Citas,Agendamiento y validación automática de agenda,TO-BE (Sistema),5,16,Auxiliar Odontológica,2026-10-08,Cronometrada,Actualización automática en la agenda semanal
+Atención Clínica,Registro manuscrito de evolución y odontograma en papel,AS-IS (Físico),1,340,Dr. Brian Quintero,2026-10-06,Cronometrada,Diligenciamiento manual de evolución con lapicero
+Atención Clínica,Registro manuscrito de evolución y odontograma en papel,AS-IS (Físico),2,390,Dr. Brian Quintero,2026-10-06,Cronometrada,Dibujo a mano de hallazgos en odontograma impreso
+Atención Clínica,Registro manuscrito de evolución y odontograma en papel,AS-IS (Físico),3,325,Dr. Brian Quintero,2026-10-06,Cronometrada,Redacción detallada de procedimiento y observaciones
+Atención Clínica,Registro manuscrito de evolución y odontograma en papel,AS-IS (Físico),4,410,Dr. Brian Quintero,2026-10-06,Cronometrada,Elaboración de prescripción médica manual y firma
+Atención Clínica,Registro manuscrito de evolución y odontograma en papel,AS-IS (Físico),5,360,Dr. Brian Quintero,2026-10-06,Cronometrada,Organización física de anexos y archivo en carpeta
+Atención Clínica,Registro digital de evolución y guardado en sistema,TO-BE (Sistema),1,35,Dr. Brian Quintero,2026-10-09,Cronometrada,Registro estructurado de evolución y diagnóstico
+Atención Clínica,Registro digital de evolución y guardado en sistema,TO-BE (Sistema),2,30,Dr. Brian Quintero,2026-10-09,Cronometrada,Marcación interactiva en odontograma digital
+Atención Clínica,Registro digital de evolución y guardado en sistema,TO-BE (Sistema),3,40,Dr. Brian Quintero,2026-10-09,Cronometrada,Ingreso de notas de tratamiento y prescripción
+Atención Clínica,Registro digital de evolución y guardado en sistema,TO-BE (Sistema),4,28,Dr. Brian Quintero,2026-10-09,Cronometrada,Guardado directo con persistencia cifrada
+Atención Clínica,Registro digital de evolución y guardado en sistema,TO-BE (Sistema),5,32,Dr. Brian Quintero,2026-10-09,Cronometrada,Auditoría y fecha/hora asignada automáticamente
+Reportes Administrativos (Evidencia Complementaria),Cálculo manual de pacientes atendidos y citas del mes,AS-IS (Físico),1,1420,Auxiliar Odontológica,2026-10-07,Estimado,Conteo manual hoja por hoja en cuaderno de citas
+Reportes Administrativos (Evidencia Complementaria),Cálculo manual de pacientes atendidos y citas del mes,AS-IS (Físico),2,1580,Auxiliar Odontológica,2026-10-07,Estimado,Reconteo de citas por discrepancia en suma
+Reportes Administrativos (Evidencia Complementaria),Cálculo manual de pacientes atendidos y citas del mes,AS-IS (Físico),3,1390,Auxiliar Odontológica,2026-10-07,Estimado,Consolidación en libreta borrador y calculadora
+Reportes Administrativos (Evidencia Complementaria),Cálculo manual de pacientes atendidos y citas del mes,AS-IS (Físico),4,1650,Auxiliar Odontológica,2026-10-07,Estimado,Verificación de citas canceladas vs asistidas
+Reportes Administrativos (Evidencia Complementaria),Cálculo manual de pacientes atendidos y citas del mes,AS-IS (Físico),5,1480,Auxiliar Odontológica,2026-10-07,Estimado,Suma y consolidado final en planilla física
+Reportes Administrativos (Evidencia Complementaria),Generación automática de reporte en dashboard,TO-BE (Sistema),1,4,Auxiliar Odontológica,2026-10-09,Cronometrada,Acceso al módulo y visualización de indicadores
+Reportes Administrativos (Evidencia Complementaria),Generación automática de reporte en dashboard,TO-BE (Sistema),2,3,Auxiliar Odontológica,2026-10-09,Cronometrada,Filtrado por rango del mes y consulta gráfica
+Reportes Administrativos (Evidencia Complementaria),Generación automática de reporte en dashboard,TO-BE (Sistema),3,5,Auxiliar Odontológica,2026-10-09,Cronometrada,Extracción de métricas consolidadas
+Reportes Administrativos (Evidencia Complementaria),Generación automática de reporte en dashboard,TO-BE (Sistema),4,3,Auxiliar Odontológica,2026-10-09,Cronometrada,Visualización instantánea en panel dashboard
+Reportes Administrativos (Evidencia Complementaria),Generación automática de reporte en dashboard,TO-BE (Sistema),5,4,Auxiliar Odontológica,2026-10-09,Cronometrada,Revisión y exportación de totales

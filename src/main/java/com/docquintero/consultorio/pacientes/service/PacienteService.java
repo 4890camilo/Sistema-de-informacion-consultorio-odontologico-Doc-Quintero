@@ -43,6 +43,18 @@ public class PacienteService implements IPacienteService {
 
     @Override
     public PacienteResponse crear(PacienteRequest request) {
+        if (request.identificationNumber() == null || request.identificationNumber().isBlank()) {
+            throw new IllegalArgumentException("El número de identificación es obligatorio.");
+        }
+        if (request.firstName() == null || request.firstName().isBlank()) {
+            throw new IllegalArgumentException("El nombre es obligatorio.");
+        }
+        if (request.lastName() == null || request.lastName().isBlank()) {
+            throw new IllegalArgumentException("El apellido es obligatorio.");
+        }
+        if (request.birthDate() != null && request.birthDate().isAfter(java.time.LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
+        }
         if (repo.findByIdentificationNumber(request.identificationNumber()).isPresent()) {
             throw new RuntimeException("Cédula ya registrada");
         }
@@ -82,6 +94,9 @@ public class PacienteService implements IPacienteService {
 
     @Override
     public PacienteResponse actualizar(String id, PacienteRequest request) {
+        if (request.birthDate() != null && request.birthDate().isAfter(java.time.LocalDate.now())) {
+            throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
+        }
         Paciente p = repo.findById(id).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
         p.setIdentificationNumber(request.identificationNumber());
         p.setTipoDocumento(request.tipoDocumento());

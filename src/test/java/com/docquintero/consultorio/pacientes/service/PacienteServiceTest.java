@@ -132,4 +132,19 @@ class PacienteServiceTest {
         assertFalse(paciente.isActive());
         verify(repo, times(1)).save(paciente);
     }
+
+    @Test
+    void testCrearPacienteFechaNacimientoFutura() {
+        PacienteRequest request = new PacienteRequest(
+                "99988877", "CC", "Carlos", "Ramirez", null,
+                LocalDate.now().plusDays(1), "M", "M", "carlos@test.com",
+                "3001234567", null, "Calle 123", "Bogota", "Cundinamarca",
+                "O+", null, null, null, "EPS Sánitas", "1234",
+                "Ingeniero", "Empresa", "Particular", "Google", "Ninguna", null
+        );
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.crear(request));
+        assertTrue(ex.getMessage().contains("La fecha de nacimiento no puede ser posterior"));
+        verify(repo, never()).save(any(Paciente.class));
+    }
 }
