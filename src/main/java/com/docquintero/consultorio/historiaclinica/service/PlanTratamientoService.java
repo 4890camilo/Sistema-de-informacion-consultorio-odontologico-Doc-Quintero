@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.historiaclinica.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.historiaclinica.dto.PlanTratamientoRequest;
 import com.docquintero.consultorio.historiaclinica.model.PlanTratamiento;
 import com.docquintero.consultorio.historiaclinica.model.Prestacion;
@@ -56,7 +57,7 @@ public class PlanTratamientoService {
             throw new IllegalArgumentException("El descuento no puede ser mayor que el valor del plan.");
         }
 
-        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = Reloj.ahora();
         PlanTratamiento plan = PlanTratamiento.builder()
                 .pacienteId(request.pacienteId())
                 .profesionalId(usuarioActualId())
@@ -88,7 +89,7 @@ public class PlanTratamientoService {
         if (!TRANSICIONES.getOrDefault(plan.getEstado(), Set.of()).contains(destino)) {
             throw new IllegalArgumentException("No se puede pasar el plan de " + plan.getEstado() + " a " + destino + ".");
         }
-        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = Reloj.ahora();
         if (PlanTratamiento.ACEPTADO.equals(destino)) {
             plan.setFechaInicio(ahora);
         }
@@ -116,7 +117,7 @@ public class PlanTratamientoService {
             throw new IllegalArgumentException("El procedimiento ya está " + p.getEstado().toLowerCase() + ".");
         }
         double factor = plan.getPresupuestoTotal() > 0 ? plan.getTotalFinal() / plan.getPresupuestoTotal() : 0;
-        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = Reloj.ahora();
         p.setEstado(Prestacion.REALIZADA);
         p.setValorCobrado(Math.round(p.getValor() * factor * 100.0) / 100.0);
         p.setFechaRealizacion(ahora);

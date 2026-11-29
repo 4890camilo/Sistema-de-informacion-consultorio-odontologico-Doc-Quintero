@@ -104,6 +104,7 @@ El backend no arranca sin estas variables. Los secretos no se guardan en el repo
 | `ENCRYPTION_KEY` | Sí | Clave para cifrar con AES-256-GCM los campos sensibles de la historia clínica. Mínimo 32 caracteres. |
 | `SPRING_DATA_MONGODB_URI` | No | Conexión a MongoDB. Por defecto `mongodb://localhost:27017/docquintero`. |
 | `CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend autorizados, separados por coma. Por defecto `http://localhost:4200,https://doc-quintero-frontend.onrender.com`. |
+| `APP_ZONA_HORARIA` | No | Zona horaria del consultorio para "ahora" y "hoy" (citas en el pasado, reportes del día). Por defecto `America/Bogota`. Necesaria porque Render corre en UTC. |
 | `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (prefijo `ENC:`). Al guardarse de nuevo quedan cifradas con GCM. |
 
 Generar un secreto: `openssl rand -base64 48`

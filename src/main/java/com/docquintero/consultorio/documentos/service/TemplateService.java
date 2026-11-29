@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.documentos.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -36,7 +37,7 @@ public class TemplateService {
                     <p>Odontología General y Especializada</p>
                 </div>
             </div>
-            """.formatted(pacienteNombre, java.time.LocalDate.now(), medicamentos, indicaciones, profesionalNombre);
+            """.formatted(pacienteNombre, Reloj.hoy(), medicamentos, indicaciones, profesionalNombre);
     }
 
     public String generarConsentimiento(String pacienteNombre, String procedimiento) {

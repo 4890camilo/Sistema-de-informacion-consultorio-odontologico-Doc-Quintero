@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.citas.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.citas.model.HorarioAtencion;
 import com.docquintero.consultorio.citas.model.HorarioAtencion.Franja;
 import com.docquintero.consultorio.citas.repo.HorarioAtencionRepository;
@@ -43,7 +44,7 @@ public class HorarioService {
         ordenadas.sort(Comparator.comparing(Franja::getDia).thenComparing(Franja::getInicio));
         horario.setFranjas(ordenadas);
         horario.setActualizadoPor(usuarioActual());
-        horario.setUpdatedAt(LocalDateTime.now());
+        horario.setUpdatedAt(Reloj.ahora());
         return repo.save(horario);
     }
 

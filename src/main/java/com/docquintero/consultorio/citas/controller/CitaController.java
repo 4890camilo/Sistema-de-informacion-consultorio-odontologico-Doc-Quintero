@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.citas.controller;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.citas.dto.CitaEstadoRequest;
 import com.docquintero.consultorio.citas.dto.CitaRequest;
 import com.docquintero.consultorio.citas.dto.CitaResponse;
@@ -48,10 +49,10 @@ public class CitaController {
             @RequestParam(required = false) String hasta) {
         LocalDateTime desdeLdt = (desde != null && !desde.isBlank())
                 ? (desde.contains("T") ? LocalDateTime.parse(desde) : LocalDateTime.parse(desde + "T00:00:00"))
-                : LocalDateTime.now().minusMonths(1);
+                : Reloj.ahora().minusMonths(1);
         LocalDateTime hastaLdt = (hasta != null && !hasta.isBlank())
                 ? (hasta.contains("T") ? LocalDateTime.parse(hasta) : LocalDateTime.parse(hasta + "T23:59:59"))
-                : LocalDateTime.now().plusMonths(1);
+                : Reloj.ahora().plusMonths(1);
         return ResponseEntity.ok(service.listarPorRango(desdeLdt, hastaLdt));
     }
 

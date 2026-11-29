@@ -28,6 +28,7 @@ class VinculacionHistoriaIntegrationTest {
     @Autowired private HistoriaClinicaRepository historiaRepo;
     @Autowired private OdontogramaRepository odontogramaRepo;
     @Autowired private PeriodontogramaRepository periodontogramaRepo;
+    @Autowired private org.springframework.data.mongodb.core.MongoTemplate mongo;
 
     private final List<String> odontogramas = new ArrayList<>();
     private final List<String> periodontogramas = new ArrayList<>();
@@ -59,5 +60,20 @@ class VinculacionHistoriaIntegrationTest {
         assertTrue(odontogramaRepo.findFirstByHistoriaClinicaIdAndActivoTrueOrderByVersionDesc(hc.getId()).isPresent());
 
         assertEquals(0, vinculacion.vincular(hc), "Ejecutar de nuevo no debe modificar nada");
+    }
+
+    @Test
+    @DisplayName("Al arrancar no descifra las historias: datos ENC: sin clave anterior no detienen el servidor")
+    void arranqueConDatosDelFormatoAnteriorSinClave() {
+
+        org.bson.types.ObjectId oid = new org.bson.types.ObjectId();
+        historiaId = oid.toHexString();
+        mongo.insert(new org.bson.Document("_id", oid).append("pacienteId", PACIENTE)
+                .append("anamnesis", new org.bson.Document("alergias", "ENC:AAAAAAAAAAAAAAAAAAAAAA==")), "historias_clinicas");
+        odontogramas.add(odontogramaRepo.save(Odontograma.builder().historiaClinicaId(PACIENTE).version(1)
+                .fechaRegistro(LocalDateTime.now()).activo(true).build()).getId());
+
+        assertDoesNotThrow(() -> vinculacion.run(null));
+        assertEquals(historiaId, odontogramaRepo.findById(odontogramas.get(0)).orElseThrow().getHistoriaClinicaId());
     }
 }

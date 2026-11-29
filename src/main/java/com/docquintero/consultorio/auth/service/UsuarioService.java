@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.auth.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.auth.dto.UsuarioResponse;
 import com.docquintero.consultorio.auth.dto.UsuarioUpdateRequest;
 import com.docquintero.consultorio.auth.model.Rol;
@@ -60,7 +61,7 @@ public class UsuarioService {
         if (request.password() != null && !request.password().isBlank()) {
             usuario.setPassword(passwordEncoder.encode(request.password()));
         }
-        usuario.setUpdatedAt(LocalDateTime.now());
+        usuario.setUpdatedAt(Reloj.ahora());
         return UsuarioResponse.from(repo.save(usuario));
     }
 
@@ -78,7 +79,7 @@ public class UsuarioService {
             }
         }
         usuario.setActive(activo);
-        usuario.setUpdatedAt(LocalDateTime.now());
+        usuario.setUpdatedAt(Reloj.ahora());
         return UsuarioResponse.from(repo.save(usuario));
     }
 

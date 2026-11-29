@@ -3,7 +3,7 @@ package com.docquintero.consultorio.historiaclinica.service;
 import com.docquintero.consultorio.historiaclinica.model.HistoriaClinica;
 import com.docquintero.consultorio.historiaclinica.model.Odontograma;
 import com.docquintero.consultorio.historiaclinica.model.Periodontograma;
-import com.docquintero.consultorio.historiaclinica.repo.HistoriaClinicaRepository;
+import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +23,6 @@ public class VinculacionHistoriaService implements ApplicationRunner {
     @Autowired
     private MongoTemplate mongo;
 
-    @Autowired
-    private HistoriaClinicaRepository historiaRepo;
-
     public long vincular(HistoriaClinica hc) {
         if (hc == null || hc.getId() == null || hc.getPacienteId() == null || hc.getId().equals(hc.getPacienteId())) {
             return 0;
@@ -39,12 +36,21 @@ public class VinculacionHistoriaService implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        long total = 0;
-        for (HistoriaClinica hc : historiaRepo.findAll()) {
-            total += vincular(hc);
-        }
-        if (total > 0) {
-            log.info("Migración: {} odontogramas/periodontogramas asociados a su historia clínica", total);
+        try {
+            long total = 0;
+            Query soloIds = new Query();
+            soloIds.fields().include("_id").include("pacienteId");
+            for (Document d : mongo.find(soloIds, Document.class, "historias_clinicas")) {
+                HistoriaClinica hc = new HistoriaClinica();
+                hc.setId(d.get("_id").toString());
+                hc.setPacienteId(d.getString("pacienteId"));
+                total += vincular(hc);
+            }
+            if (total > 0) {
+                log.info("Migración: {} odontogramas/periodontogramas asociados a su historia clínica", total);
+            }
+        } catch (RuntimeException e) {
+            log.error("No se pudo completar la asociación de odontogramas a historias clínicas; se reintentará en el próximo arranque", e);
         }
     }
 }

@@ -39,8 +39,12 @@ public class MigracionCifradoService implements ApplicationRunner {
         if (!encryption.tieneClaveAnterior()) {
             return;
         }
-        int migradas = migrar();
-        log.info("Migración de cifrado: {} historias clínicas pasaron de AES/ECB a AES-256-GCM", migradas);
+        try {
+            int migradas = migrar();
+            log.info("Migración de cifrado: {} historias clínicas pasaron de AES/ECB a AES-256-GCM", migradas);
+        } catch (RuntimeException e) {
+            log.error("La migración de cifrado no se completó (¿LEGACY_ENCRYPTION_KEY es la clave correcta?)", e);
+        }
     }
 
     public int migrar() {
@@ -56,10 +60,15 @@ public class MigracionCifradoService implements ApplicationRunner {
         int migradas = 0;
         for (Document d : mongo.find(pendientes, Document.class, "historias_clinicas")) {
             String id = d.get("_id").toString();
-            HistoriaClinica hc = historiaRepo.findById(id).orElse(null);
-            if (hc != null) {
-                historiaRepo.save(hc);
-                migradas++;
+            try {
+                HistoriaClinica hc = historiaRepo.findById(id).orElse(null);
+                if (hc != null) {
+                    historiaRepo.save(hc);
+                    migradas++;
+                }
+            } catch (RuntimeException e) {
+
+                log.error("No se pudo migrar el cifrado de la historia clínica {}", id, e);
             }
         }
         return migradas;

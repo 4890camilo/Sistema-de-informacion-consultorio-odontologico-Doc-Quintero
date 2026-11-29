@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.historiaclinica.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.historiaclinica.dto.HistoriaClinicaRequest;
 import com.docquintero.consultorio.historiaclinica.dto.HistoriaClinicaResponse;
 import com.docquintero.consultorio.historiaclinica.model.Anamnesis;
@@ -22,6 +23,9 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
     @Autowired
     private VinculacionHistoriaService vinculacion;
 
+    @Autowired
+    private com.docquintero.consultorio.pacientes.repo.PacienteRepository pacienteRepo;
+
     public HistoriaClinicaResponse obtenerPorPaciente(String pacienteId) {
         return repo.findByPacienteId(pacienteId)
                 .map(this::mapToResponse)
@@ -30,6 +34,9 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
 
     @Override
     public HistoriaClinicaResponse crear(HistoriaClinicaRequest request) {
+        if (request.pacienteId() == null || !pacienteRepo.existsById(request.pacienteId())) {
+            throw new IllegalArgumentException("El paciente indicado no existe.");
+        }
         if (repo.findByPacienteId(request.pacienteId()).isPresent()) {
             throw new IllegalArgumentException("El paciente ya tiene una historia clínica");
         }
@@ -40,8 +47,8 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
         HistoriaClinica hc = HistoriaClinica.builder()
                 .pacienteId(request.pacienteId())
                 .anamnesis(anamnesis)
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
+                .createdAt(Reloj.ahora())
+                .updatedAt(Reloj.ahora())
                 .build();
 
         HistoriaClinica saved = repo.save(hc);
@@ -57,7 +64,7 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
         aplicarAuditoria(anamnesis);
 
         hc.setAnamnesis(anamnesis);
-        hc.setUpdatedAt(LocalDateTime.now());
+        hc.setUpdatedAt(Reloj.ahora());
 
         HistoriaClinica saved = repo.save(hc);
         return mapToResponse(saved);
@@ -71,7 +78,7 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
                 currentUser = auth.getName();
             }
             a.setUsuarioUltimaModificacion(currentUser);
-            a.setFechaUltimaModificacion(LocalDateTime.now());
+            a.setFechaUltimaModificacion(Reloj.ahora());
         }
     }
 

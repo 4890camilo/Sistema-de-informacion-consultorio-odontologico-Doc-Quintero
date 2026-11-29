@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.pacientes.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.interfaces.IPacienteService;
 import com.docquintero.consultorio.pacientes.dto.PacienteRequest;
 import com.docquintero.consultorio.pacientes.dto.PacienteResponse;
@@ -52,7 +53,7 @@ public class PacienteService implements IPacienteService {
         if (request.lastName() == null || request.lastName().isBlank()) {
             throw new IllegalArgumentException("El apellido es obligatorio.");
         }
-        if (request.birthDate() != null && request.birthDate().isAfter(java.time.LocalDate.now())) {
+        if (request.birthDate() != null && request.birthDate().isAfter(Reloj.hoy())) {
             throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
         }
         if (repo.findByIdentificationNumber(request.identificationNumber()).isPresent()) {
@@ -86,15 +87,15 @@ public class PacienteService implements IPacienteService {
                 .observaciones(request.observaciones())
                 .acudiente(request.acudiente())
                 .active(true)
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
+                .createdAt(Reloj.ahora())
+                .updatedAt(Reloj.ahora())
                 .build();
         return mapToResponse(repo.save(p));
     }
 
     @Override
     public PacienteResponse actualizar(String id, PacienteRequest request) {
-        if (request.birthDate() != null && request.birthDate().isAfter(java.time.LocalDate.now())) {
+        if (request.birthDate() != null && request.birthDate().isAfter(Reloj.hoy())) {
             throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
         }
         Paciente p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
@@ -124,7 +125,7 @@ public class PacienteService implements IPacienteService {
         p.setComoNosConocio(request.comoNosConocio());
         p.setObservaciones(request.observaciones());
         p.setAcudiente(request.acudiente());
-        p.setUpdatedAt(LocalDateTime.now());
+        p.setUpdatedAt(Reloj.ahora());
         return mapToResponse(repo.save(p));
     }
 
@@ -132,7 +133,7 @@ public class PacienteService implements IPacienteService {
     public void desactivar(String id) {
         Paciente p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
         p.setActive(false);
-        p.setUpdatedAt(LocalDateTime.now());
+        p.setUpdatedAt(Reloj.ahora());
         repo.save(p);
     }
 

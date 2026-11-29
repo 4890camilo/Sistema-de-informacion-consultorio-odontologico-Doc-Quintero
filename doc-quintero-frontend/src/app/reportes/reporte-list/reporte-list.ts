@@ -46,8 +46,11 @@ export class ReporteListComponent implements OnInit, OnDestroy {
 
   constructor(private fb: FormBuilder, private reportService: ReportService) {
     const today = new Date();
-    const firstDay = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
-    const lastDay = today.toISOString().split('T')[0];
+
+    const fechaLocal = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const firstDay = fechaLocal(new Date(today.getFullYear(), today.getMonth(), 1));
+    const lastDay = fechaLocal(today);
 
     this.reportForm = this.fb.group({
       startDate: [firstDay, Validators.required],

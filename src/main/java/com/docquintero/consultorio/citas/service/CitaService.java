@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.citas.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.citas.dto.CitaEstadoRequest;
 import com.docquintero.consultorio.citas.dto.CitaRequest;
 import com.docquintero.consultorio.citas.dto.CitaResponse;
@@ -94,9 +95,9 @@ public class CitaService implements ICitaService {
                 .notas(request.notas())
                 .comentarioInterno(request.comentarioInterno())
                 .notificarPaciente(request.notificarPaciente())
-                .historialEstados(new java.util.ArrayList<>(List.of(new Cita.EstadoHistorial(EstadoCita.RESERVADA, usuarioActual(), LocalDateTime.now()))))
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
+                .historialEstados(new java.util.ArrayList<>(List.of(new Cita.EstadoHistorial(EstadoCita.RESERVADA, usuarioActual(), Reloj.ahora()))))
+                .createdAt(Reloj.ahora())
+                .updatedAt(Reloj.ahora())
                 .build();
         return mapToResponse(repo.save(cita));
     }
@@ -123,7 +124,7 @@ public class CitaService implements ICitaService {
         cita.setNotas(request.notas());
         cita.setComentarioInterno(request.comentarioInterno());
         cita.setNotificarPaciente(request.notificarPaciente());
-        cita.setUpdatedAt(LocalDateTime.now());
+        cita.setUpdatedAt(Reloj.ahora());
         return mapToResponse(repo.save(cita));
     }
 
@@ -141,9 +142,9 @@ public class CitaService implements ICitaService {
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(EstadoCita.REPROGRAMADA, usuarioActual(), LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(EstadoCita.REPROGRAMADA, usuarioActual(), Reloj.ahora()));
         cita.setHistorialEstados(historial);
-        cita.setUpdatedAt(LocalDateTime.now());
+        cita.setUpdatedAt(Reloj.ahora());
         return mapToResponse(repo.save(cita));
     }
 
@@ -159,7 +160,7 @@ public class CitaService implements ICitaService {
                 .filter(c -> c.getEstado() != EstadoCita.ANULADA)
                 .filter(c -> odontologoId.equals(c.getOdontologoId()))
                 .toList();
-        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = Reloj.ahora();
         List<LocalDateTime> libres = new java.util.ArrayList<>();
         for (com.docquintero.consultorio.citas.model.HorarioAtencion.Franja f : horarioService.franjasDe(odontologoId)) {
             if (f.getDia() != fecha.getDayOfWeek()) continue;
@@ -193,7 +194,7 @@ public class CitaService implements ICitaService {
     }
 
     private void validarFechaFutura(LocalDateTime fecha, String mensaje) {
-        if (fecha == null || fecha.isBefore(LocalDateTime.now())) {
+        if (fecha == null || fecha.isBefore(Reloj.ahora())) {
             throw new IllegalArgumentException(mensaje);
         }
     }
@@ -242,11 +243,11 @@ public class CitaService implements ICitaService {
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(request.estado(), usuarioActual(), LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(request.estado(), usuarioActual(), Reloj.ahora()));
 
         cita.setEstado(request.estado());
         cita.setHistorialEstados(historial);
-        cita.setUpdatedAt(LocalDateTime.now());
+        cita.setUpdatedAt(Reloj.ahora());
         return mapToResponse(repo.save(cita));
     }
 
@@ -259,10 +260,10 @@ public class CitaService implements ICitaService {
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(EstadoCita.ANULADA, usuarioActual(), LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(EstadoCita.ANULADA, usuarioActual(), Reloj.ahora()));
         cita.setHistorialEstados(historial);
 
-        cita.setUpdatedAt(LocalDateTime.now());
+        cita.setUpdatedAt(Reloj.ahora());
         repo.save(cita);
     }
 

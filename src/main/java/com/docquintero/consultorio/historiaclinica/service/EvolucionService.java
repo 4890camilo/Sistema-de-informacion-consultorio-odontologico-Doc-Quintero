@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.historiaclinica.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.historiaclinica.dto.EvolucionRequest;
 import com.docquintero.consultorio.historiaclinica.dto.EvolucionResponse;
 import com.docquintero.consultorio.historiaclinica.model.Evolucion;
@@ -38,7 +39,7 @@ public class EvolucionService implements IEvolucionService {
     @Override
     public EvolucionResponse crear(String hcId, EvolucionRequest request) {
         HistoriaClinica hc = buscarHistoria(hcId);
-        LocalDateTime ahora = LocalDateTime.now();
+        LocalDateTime ahora = Reloj.ahora();
         LocalDateTime fecha = request.fecha() != null ? request.fecha() : ahora;
         if (fecha.isAfter(ahora.plusMinutes(1))) {
             throw new IllegalArgumentException("La fecha de la evolución no puede estar en el futuro.");
@@ -78,7 +79,7 @@ public class EvolucionService implements IEvolucionService {
         evolucion.setEstado(Evolucion.ANULADA);
         evolucion.setMotivoAnulacion(motivo.trim());
         evolucion.setAnuladaPor(usuarioActualEmail());
-        evolucion.setFechaAnulacion(LocalDateTime.now());
+        evolucion.setFechaAnulacion(Reloj.ahora());
         return mapToResponse(repo.save(evolucion));
     }
 

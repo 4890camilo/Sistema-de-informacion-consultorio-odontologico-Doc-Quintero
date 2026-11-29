@@ -47,6 +47,7 @@ El backend **no arranca** sin `JWT_SECRET` y `ENCRYPTION_KEY`. Los secretos nunc
 | `SPRING_DATA_MONGODB_URI` | No | Por defecto `mongodb://localhost:27017/docquintero`. |
 | `CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend que pueden llamar a la API, separados por coma. Por defecto `http://localhost:4200,https://doc-quintero-frontend.onrender.com`. |
 | `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (AES/ECB, prefijo `ENC:`). Al arrancar, el sistema las vuelve a cifrar todas con GCM (ver sección 1.7). |
+| `APP_ZONA_HORARIA` | No | Zona horaria del consultorio para "ahora" y "hoy" (citas en el pasado, reportes del día). Por defecto `America/Bogota`. Necesaria porque Render corre en UTC. |
 | `JWT_EXPIRATION_MS` | No | Duración de la sesión. Por defecto 86 400 000 ms (24 horas). |
 
 Genere cada secreto con:

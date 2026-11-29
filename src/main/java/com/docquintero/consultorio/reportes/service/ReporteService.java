@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.reportes.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.citas.model.Cita;
 import com.docquintero.consultorio.citas.model.EstadoCita;
 import com.docquintero.consultorio.citas.repo.CitaRepository;
@@ -28,7 +29,7 @@ public class ReporteService {
     private PlanTratamientoRepository planRepo;
 
     public ReporteSummary obtenerResumen(LocalDate desde, LocalDate hasta) {
-        LocalDate hoy = LocalDate.now();
+        LocalDate hoy = Reloj.hoy();
         LocalDate d = desde != null ? desde : hoy.withDayOfMonth(1);
         LocalDate h = hasta != null ? hasta : hoy;
         if (h.isBefore(d)) {

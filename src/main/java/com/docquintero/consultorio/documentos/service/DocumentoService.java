@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.documentos.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.documentos.model.Documento;
 import com.docquintero.consultorio.documentos.model.TipoDocumento;
 import com.docquintero.consultorio.documentos.repo.DocumentoRepository;
@@ -85,7 +86,7 @@ public class DocumentoService implements IDocumentoService {
                 .mimeType(mime)
                 .gridFsId(gridFsId.toHexString())
                 .subidoPor(usuarioActual())
-                .uploadedAt(LocalDateTime.now())
+                .uploadedAt(Reloj.ahora())
                 .estado(Documento.ACTIVO)
                 .build();
         return repo.save(doc);
@@ -121,7 +122,7 @@ public class DocumentoService implements IDocumentoService {
         doc.setEstado(Documento.ANULADO);
         doc.setMotivoAnulacion(motivo.trim());
         doc.setAnuladoPor(usuarioActual());
-        doc.setFechaAnulacion(LocalDateTime.now());
+        doc.setFechaAnulacion(Reloj.ahora());
         return repo.save(doc);
     }
 

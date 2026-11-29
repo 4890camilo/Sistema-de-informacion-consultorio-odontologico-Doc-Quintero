@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.historiaclinica.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.historiaclinica.dto.OdontogramaRequest;
 import com.docquintero.consultorio.historiaclinica.dto.OdontogramaResponse;
 import com.docquintero.consultorio.historiaclinica.model.Odontograma;
@@ -48,7 +49,7 @@ public class OdontogramaService implements IOdontogramaService {
         Odontograma odontograma = Odontograma.builder()
                 .historiaClinicaId(hcId)
                 .version(lastVersion + 1)
-                .fechaRegistro(LocalDateTime.now())
+                .fechaRegistro(Reloj.ahora())
                 .piezas(request.piezas())
                 .observaciones(request.observaciones())
                 .odontologoId(request.odontologoId())

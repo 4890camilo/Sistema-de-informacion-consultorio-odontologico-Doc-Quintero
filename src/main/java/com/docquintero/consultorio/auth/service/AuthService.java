@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.auth.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.auth.dto.LoginRequest;
 import com.docquintero.consultorio.auth.dto.LoginResponse;
 import com.docquintero.consultorio.auth.dto.RegisterRequest;
@@ -69,8 +70,8 @@ public class AuthService {
                 .nombre(registerRequest.nombre())
                 .roles(registerRequest.roles())
                 .active(true)
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
+                .createdAt(Reloj.ahora())
+                .updatedAt(Reloj.ahora())
                 .build();
 
         return usuarioRepository.save(user);

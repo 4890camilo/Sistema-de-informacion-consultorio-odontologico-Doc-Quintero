@@ -25,7 +25,7 @@
   }
 }
 
-.disponibilidad { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.disponibilidad { margin: 1.25rem 0 1.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .disponibilidad-controles { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 .disponibilidad-controles input { padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
 .horas { display: flex; flex-wrap: wrap; gap: 0.4rem; }

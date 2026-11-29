@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.documentos.controller;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.documentos.model.DocumentoClinico;
 import com.docquintero.consultorio.documentos.repo.DocumentoClinicoRepository;
 import com.docquintero.consultorio.documentos.service.TemplateService;
@@ -44,7 +45,7 @@ public class DocumentoClinicoController {
                 .titulo("Receta Médica - " + request.pacienteNombre())
                 .contenidoHtml(html)
                 .estado("ACTIVO")
-                .createdAt(LocalDateTime.now())
+                .createdAt(Reloj.ahora())
                 .build();
         return ResponseEntity.status(HttpStatus.CREATED).body(repo.save(doc));
     }

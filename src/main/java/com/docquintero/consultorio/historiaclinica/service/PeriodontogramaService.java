@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.historiaclinica.service;
 
+import com.docquintero.consultorio.config.Reloj;
 import com.docquintero.consultorio.historiaclinica.dto.PeriodontogramaRequest;
 import com.docquintero.consultorio.historiaclinica.dto.PeriodontogramaResponse;
 import com.docquintero.consultorio.historiaclinica.model.Periodontograma;
@@ -60,7 +61,7 @@ public class PeriodontogramaService implements IPeriodontogramaService {
         Periodontograma periodontograma = Periodontograma.builder()
                 .historiaClinicaId(hcId)
                 .version(lastVersion + 1)
-                .fechaRegistro(LocalDateTime.now())
+                .fechaRegistro(Reloj.ahora())
                 .registros(request.registros())
                 .odontologoId(request.odontologoId())
                 .activo(true)
