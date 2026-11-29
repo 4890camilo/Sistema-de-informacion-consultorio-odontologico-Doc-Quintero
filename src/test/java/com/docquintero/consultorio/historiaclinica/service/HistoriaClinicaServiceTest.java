@@ -25,6 +25,9 @@ class HistoriaClinicaServiceTest {
     @Mock
     private HistoriaClinicaRepository repo;
 
+    @Mock
+    private VinculacionHistoriaService vinculacion;
+
     @InjectMocks
     private HistoriaClinicaService service;
 

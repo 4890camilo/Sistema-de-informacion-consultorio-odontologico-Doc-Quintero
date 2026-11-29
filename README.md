@@ -56,7 +56,7 @@ Por seguridad, las credenciales de acceso no se publican en el repositorio. Se e
 | Base de Datos | MongoDB Atlas | 6.0 |
 | Seguridad | Spring Security + JWT (JJWT) | 0.11.5 |
 | Documentación API | Springdoc OpenAPI (Swagger) | 2.3.0 |
-| Pruebas | JUnit 5 + Mockito + MockMvc + JaCoCo | 111 pruebas, 85,3 % de líneas |
+| Pruebas | JUnit 5 + Mockito + MockMvc + JaCoCo | 114 pruebas, 85,6 % de líneas |
 
 ---
 
@@ -195,7 +195,7 @@ Los archivos de infraestructura ya incluidos en el repositorio son:
 .\mvnw.cmd clean test
 ```
 
-111 pruebas: unitarias con Mockito, de integración contra MongoDB y por HTTP con MockMvc (seguridad, roles, cuentas, documentos). La cobertura de líneas es del 85,3 %, medida también sobre `config` y `security`. El reporte se genera en `target/site/jacoco/index.html`; el detalle está en [pruebas/reporte-unitarias.md](pruebas/reporte-unitarias.md).
+114 pruebas: unitarias con Mockito, de integración y de concurrencia contra MongoDB, y por HTTP con MockMvc (seguridad, roles, cuentas, documentos). La cobertura de líneas es del 85,6 %, medida también sobre `config` y `security`. El reporte se genera en `target/site/jacoco/index.html`; el detalle está en [pruebas/reporte-unitarias.md](pruebas/reporte-unitarias.md).
 
 ---
 

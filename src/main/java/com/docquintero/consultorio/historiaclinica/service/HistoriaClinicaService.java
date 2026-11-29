@@ -19,6 +19,9 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
     @Autowired
     private HistoriaClinicaRepository repo;
 
+    @Autowired
+    private VinculacionHistoriaService vinculacion;
+
     public HistoriaClinicaResponse obtenerPorPaciente(String pacienteId) {
         return repo.findByPacienteId(pacienteId)
                 .map(this::mapToResponse)
@@ -42,6 +45,7 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
                 .build();
 
         HistoriaClinica saved = repo.save(hc);
+        vinculacion.vincular(saved);
         return mapToResponse(saved);
     }
 

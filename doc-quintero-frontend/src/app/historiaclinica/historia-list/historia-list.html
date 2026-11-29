@@ -72,7 +72,7 @@
       </app-patient-header>
 
       <div style="margin-top: 15px; margin-bottom: 25px;">
-        <app-odontograma-interactive [historiaClinicaId]="selectedPatient.id"></app-odontograma-interactive>
+        <app-odontograma-interactive *ngIf="medicalHistory?.id" [historiaClinicaId]="medicalHistory!.id"></app-odontograma-interactive>
       </div>
     </div>
 

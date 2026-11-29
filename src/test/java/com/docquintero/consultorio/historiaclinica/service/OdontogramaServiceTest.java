@@ -28,6 +28,9 @@ class OdontogramaServiceTest {
     @Mock
     private OdontogramaRepository repo;
 
+    @Mock
+    private com.docquintero.consultorio.historiaclinica.repo.HistoriaClinicaRepository historiaRepo;
+
     @InjectMocks
     private OdontogramaService service;
 
@@ -36,6 +39,7 @@ class OdontogramaServiceTest {
 
     @BeforeEach
     void setUp() {
+        lenient().when(historiaRepo.existsById(any())).thenReturn(true);
         pieza = PiezaDental.builder()
                 .numeroPieza(18)
                 .condicion(CondicionDental.SANO)

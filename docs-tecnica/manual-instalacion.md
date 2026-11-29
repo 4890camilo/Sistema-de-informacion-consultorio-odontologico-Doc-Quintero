@@ -46,7 +46,7 @@ El backend **no arranca** sin `JWT_SECRET` y `ENCRYPTION_KEY`. Los secretos nunc
 | `ENCRYPTION_KEY` | Sí | Clave AES-256-GCM para cifrar los datos clínicos (anamnesis, evoluciones y archivos adjuntos). Mínimo 32 caracteres. **Si se pierde, los datos cifrados no se pueden recuperar.** |
 | `SPRING_DATA_MONGODB_URI` | No | Por defecto `mongodb://localhost:27017/docquintero`. |
 | `CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend que pueden llamar a la API, separados por coma. Por defecto `http://localhost:4200,https://doc-quintero-frontend.onrender.com`. |
-| `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (AES/ECB). Se usa para leerlas y volver a cifrarlas con GCM. |
+| `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (AES/ECB, prefijo `ENC:`). Al arrancar, el sistema las vuelve a cifrar todas con GCM (ver sección 1.7). |
 | `JWT_EXPIRATION_MS` | No | Duración de la sesión. Por defecto 86 400 000 ms (24 horas). |
 
 Genere cada secreto con:
@@ -98,7 +98,17 @@ Abra `http://localhost:4200` e ingrese con el administrador inicial.
 
 Angular reemplaza un archivo por el otro automáticamente (`fileReplacements` en `angular.json`). Para desplegar contra otro backend, cambie solo `apiUrl` en `environment.ts`.
 
-### 1.7. Pruebas automatizadas
+### 1.7. Migrar datos cifrados con la versión anterior
+
+Las versiones anteriores a noviembre de 2026 cifraban con AES/ECB y, si no se configuraba `ENCRYPTION_KEY`, usaban una clave escrita en el código. Esa clave es pública en el historial del repositorio, así que esos datos se deben volver a cifrar:
+
+1. Defina `ENCRYPTION_KEY` con una clave **nueva** y `LEGACY_ENCRYPTION_KEY` con la clave anterior. Si nunca configuró una, la anterior era el valor por defecto de `EncryptionService` en el commit `bb608f4`.
+2. Inicie el backend. En el registro aparecerá `Migración de cifrado: N historias clínicas pasaron de AES/ECB a AES-256-GCM`.
+3. Cuando N sea 0 en un reinicio, **elimine `LEGACY_ENCRYPTION_KEY`** de la configuración.
+
+Al arrancar, el sistema también asocia a su historia clínica los odontogramas que se guardaron con el id del paciente (versiones anteriores del frontend).
+
+### 1.8. Pruebas automatizadas
 
 Con MongoDB en ejecución:
 ```bash

@@ -26,6 +26,9 @@ class PeriodontogramaServiceTest {
     @Mock
     private PeriodontogramaRepository repo;
 
+    @Mock
+    private com.docquintero.consultorio.historiaclinica.repo.HistoriaClinicaRepository historiaRepo;
+
     @InjectMocks
     private PeriodontogramaService service;
 
@@ -34,6 +37,7 @@ class PeriodontogramaServiceTest {
 
     @BeforeEach
     void setUp() {
+        lenient().when(historiaRepo.existsById(any())).thenReturn(true);
         registro = new RegistroPeriodontal();
         registro.setNumeroPieza(11);
         registro.setAusente(false);

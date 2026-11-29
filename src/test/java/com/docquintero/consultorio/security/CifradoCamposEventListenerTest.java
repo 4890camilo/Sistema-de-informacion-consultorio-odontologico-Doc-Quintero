@@ -10,11 +10,11 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MongoCsfleEventListenerTest {
+class CifradoCamposEventListenerTest {
 
     private final EncryptionService encryption =
             new EncryptionService("clave-cifrado-pruebas-no-usar-en-produccion-0123", "");
-    private final MongoCsfleEventListener listener = new MongoCsfleEventListener();
+    private final CifradoCamposEventListener listener = new CifradoCamposEventListener();
 
     @BeforeEach
     void setUp() {

@@ -18,6 +18,9 @@ public class OdontogramaService implements IOdontogramaService {
     @Autowired
     private OdontogramaRepository repo;
 
+    @Autowired
+    private com.docquintero.consultorio.historiaclinica.repo.HistoriaClinicaRepository historiaRepo;
+
     @Override
     public List<OdontogramaResponse> listarVersiones(String hcId) {
         return repo.findByHistoriaClinicaIdOrderByVersionDesc(hcId).stream()
@@ -34,6 +37,9 @@ public class OdontogramaService implements IOdontogramaService {
 
     @Override
     public OdontogramaResponse crearNuevaVersion(String hcId, OdontogramaRequest request) {
+        if (hcId == null || !historiaRepo.existsById(hcId)) {
+            throw new IllegalArgumentException("La historia clínica indicada no existe. Guarde primero la historia clínica.");
+        }
         Integer lastVersion = repo.findByHistoriaClinicaIdOrderByVersionDesc(hcId).stream()
                 .findFirst()
                 .map(Odontograma::getVersion)

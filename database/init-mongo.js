@@ -1,4 +1,4 @@
-const dbName = "docquintero";
+const dbName = db.getName() === "test" ? "docquintero" : db.getName();
 db = db.getSiblingDB(dbName);
 
 print(">>> Inicializando base de datos: " + dbName);

@@ -31,6 +31,9 @@ public class CitaService implements ICitaService {
     @Autowired
     private HorarioService horarioService;
 
+    @Autowired
+    private AgendaBloqueoService bloqueo;
+
     static final int PASO_DISPONIBILIDAD_MIN = 15;
 
     @Override
@@ -55,6 +58,24 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse crear(CitaRequest request) {
+        validarFechaFutura(request.fechaHora(), "No se permite agendar citas en fechas u horas anteriores a la actual.");
+        return bloqueo.ejecutar(request.odontologoId(), request.fechaHora().toLocalDate(), () -> crearSinBloqueo(request));
+    }
+
+    @Override
+    public CitaResponse actualizar(String id, CitaRequest request) {
+        return bloqueo.ejecutar(request.odontologoId(), request.fechaHora().toLocalDate(), () -> actualizarSinBloqueo(id, request));
+    }
+
+    @Override
+    public CitaResponse reprogramar(String id, LocalDateTime nuevaFechaHora) {
+        validarFechaFutura(nuevaFechaHora, "No se permite reprogramar citas a fechas u horas anteriores a la actual.");
+        String odontologoId = repo.findById(id).map(Cita::getOdontologoId)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
+        return bloqueo.ejecutar(odontologoId, nuevaFechaHora.toLocalDate(), () -> reprogramarSinBloqueo(id, nuevaFechaHora));
+    }
+
+    private CitaResponse crearSinBloqueo(CitaRequest request) {
         LocalDateTime inicio = request.fechaHora();
         validarFechaFutura(inicio, "No se permite agendar citas en fechas u horas anteriores a la actual.");
         validarPacienteExiste(request.pacienteId());
@@ -80,8 +101,7 @@ public class CitaService implements ICitaService {
         return mapToResponse(repo.save(cita));
     }
 
-    @Override
-    public CitaResponse actualizar(String id, CitaRequest request) {
+    private CitaResponse actualizarSinBloqueo(String id, CitaRequest request) {
         Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
         int duracion = duracionEfectiva(request.duracionBloque(), request.duracionMinutos());
         boolean cambiaHorario = !request.fechaHora().equals(cita.getFechaHora())
@@ -107,8 +127,7 @@ public class CitaService implements ICitaService {
         return mapToResponse(repo.save(cita));
     }
 
-    @Override
-    public CitaResponse reprogramar(String id, LocalDateTime nuevaFechaHora) {
+    private CitaResponse reprogramarSinBloqueo(String id, LocalDateTime nuevaFechaHora) {
         validarFechaFutura(nuevaFechaHora, "No se permite reprogramar citas a fechas u horas anteriores a la actual.");
         Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
         int duracion = duracionEfectiva(cita.getDuracionBloque(), cita.getDuracionMinutos());

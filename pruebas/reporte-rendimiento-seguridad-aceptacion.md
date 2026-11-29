@@ -45,7 +45,33 @@ Todas las respuestas medidas fueron HTTP 200.
 * **El login no cumple el requisito de 2 s:** 70 de 75 intentos lo superaron. La causa principal es la verificación de la contraseña con BCrypt (diseñada para ser costosa) sobre la CPU compartida del plan gratuito de Render, más la latencia de red.
 * Las consultas cumplen en el percentil 95, pero tienen picos de hasta 4,7 s que coinciden con la carga concurrente sobre la misma instancia gratuita.
 * **No se debe cambiar el requisito después de medir.** La tesis pasó el umbral de 2 s a 3 s tras las pruebas (Anexos p. 11). Si se ajusta, debe declararse como un cambio con su justificación, y el resultado de esta medición sigue siendo "no cumple" frente al requisito original.
-* **Para cumplirlo:** medir sobre una instancia con CPU dedicada (o en el despliegue local del consultorio), o calibrar el costo de BCrypt sin bajarlo de 10 rondas. Luego **repetir la medición con este mismo plan** y reportar los nuevos datos crudos.
+* **La causa es la infraestructura, no el código:** el mismo código y el mismo plan en un despliegue local responden en milisegundos (sección 2.4).
+
+### 2.4. Medición en despliegue local (28 de noviembre de 2026)
+
+Se repitió el **mismo plan** (`pruebas/plan_pruebas_docquintero.jmx`, 5 usuarios concurrentes, 75 muestras por operación) contra un despliegue local, que es la modalidad de despliegue comprometida en la carta (Anexos p. 30).
+
+* **Equipo:** AMD Ryzen 7 5700X (8 núcleos, 16 hilos), 16 GB de RAM, Windows 11. Backend (Java 17, el mismo *jar* del repositorio) y MongoDB 8.0.9 en el mismo equipo.
+* **Datos:** base aislada `docquintero_perf`, creada con `database/init-mongo.js`, más un paciente con historia clínica creado por la API.
+* **Comando:**
+  ```bash
+  jmeter -n -t pruebas/plan_pruebas_docquintero.jmx -l pruebas/resultados_jmeter_local.jtl \
+    -JHOST=localhost -JPROTOCOL=http -JPORT=8081 -JEMAIL=admin@docquintero.com -JPASSWORD=*** \
+    -JPACIENTE_ID=<id> -JLOOPS=15
+  ```
+* **Datos crudos:** `pruebas/resultados_jmeter_local.jtl` (300 muestras, 0 errores).
+
+| Operación | Muestras | Mín. (ms) | Media (ms) | Mediana (ms) | P95 (ms) | Máx. (ms) | Respuestas ≤ 2 s | ¿Cumple ≤ 2 s? |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Login | 75 | 54 | **58** | 57 | 63 | 85 | 100 % | **Sí** |
+| Búsqueda de pacientes | 75 | 3 | 6 | 5 | 9 | 28 | 100 % | **Sí** |
+| Agenda por rango | 75 | 2 | 5 | 5 | 9 | 16 | 100 % | **Sí** |
+| Historia clínica | 75 | 2 | 5 | 5 | 9 | 11 | 100 % | **Sí** |
+
+**Lectura correcta de ambas mediciones:**
+* **En despliegue local**, el sistema cumple el requisito de 2 s con amplio margen en todas las operaciones, login incluido. No hay latencia de red porque backend, base y JMeter están en el mismo equipo. En la red del consultorio se sumará la latencia de la LAN, normalmente de pocos milisegundos.
+* **En la nube gratuita** (Render + Atlas M0), el login no cumple (3,2 s). Si el consultorio usa ese despliegue, se necesita una instancia con CPU dedicada y volver a medir.
+* El requisito se mantiene en **2 s**. No hace falta rebajarlo a 3 s.
 
 ---
 
@@ -99,7 +125,7 @@ Estado de los controles en el código actual. Cada uno tiene pruebas automatizad
 | Cuentas desactivadas | No pueden iniciar sesión (403) y su token deja de servir de inmediato. | `GestionCuentasHttpIntegrationTest` | Implementado |
 | Registro de cuentas | Solo un administrador autenticado puede crear cuentas; el rol es obligatorio. | `ControlAccesoPorRolHttpTest` | Implementado |
 | Control de acceso por rol | Matriz aplicada en `SecurityConfig` (ver `config/Roles.java`): la información clínica solo es accesible para odontólogo y administrador; reportes y usuarios solo para administrador. | `ControlAccesoPorRolHttpTest` (por HTTP, con los tres roles) | Implementado |
-| Cifrado de datos clínicos | AES-256-GCM a nivel de aplicación, con IV aleatorio, para los campos sensibles de la anamnesis, las evoluciones y los archivos adjuntos (GridFS). Si los datos fueron alterados, el descifrado falla y nunca devuelve el dato en claro. **No es el CSFLE nativo de MongoDB.** | `EncryptionServiceTest`, `MongoCsfleEventListenerTest`, `DocumentosHttpIntegrationTest` | Implementado |
+| Cifrado de datos clínicos | AES-256-GCM a nivel de aplicación, con IV aleatorio, para los campos sensibles de la anamnesis, las evoluciones y los archivos adjuntos (GridFS). Si los datos fueron alterados, el descifrado falla y nunca devuelve el dato en claro. **No es el CSFLE nativo de MongoDB.** | `EncryptionServiceTest`, `CifradoCamposEventListenerTest`, `DocumentosHttpIntegrationTest` | Implementado |
 | Inyección en consultas | Las consultas usan repositorios tipados de Spring Data. El texto de búsqueda de pacientes se escapa antes de usarse como expresión regular (evita inyección de patrones y ReDoS). | `PacienteServiceTest` | Implementado |
 | Inyección de HTML (XSS) en documentos generados | Las plantillas de receta, consentimiento y presupuesto escapan el texto del usuario. | `TemplateServiceTest` | Implementado |
 | CORS | Solo los orígenes de `CORS_ALLOWED_ORIGINS`. | — | Implementado |
@@ -124,7 +150,14 @@ Estado de los controles en el código actual. Cada uno tiene pruebas automatizad
 
 **Resultado:** los 5 intentos se rechazan. Las reglas de cruce también se verifican al **reprogramar** y al **editar** una cita (`CitaServiceTest`).
 
-**Limitación:** la validación revisa y luego guarda, en dos pasos. Dos peticiones simultáneas para la misma hora podrían pasar ambas la revisión. Esta prueba no cubre ese caso.
+### 5.1. Prueba de concurrencia (simultaneidad real)
+
+[`CitaConcurrenciaIntegrationTest`](../src/test/java/com/docquintero/consultorio/citas/CitaConcurrenciaIntegrationTest.java) lanza **10 hilos que intentan agendar la misma hora del mismo odontólogo exactamente al mismo tiempo**, contra MongoDB real.
+
+* **Con el control de concurrencia** (`AgendaBloqueoService`: un bloqueo por odontólogo y día guardado en MongoDB): **1 cita agendada y 9 rechazadas** por conflicto de horario. En la base queda una sola cita a esa hora.
+* **Verificación de que la prueba detecta el problema:** con el bloqueo desactivado a propósito, las **10 solicitudes quedaron agendadas a la misma hora** en 3 de 3 ejecuciones. Antes de este control, el sistema permitía el doble agendamiento simultáneo.
+
+El bloqueo funciona aunque haya varias instancias del servidor, porque MongoDB garantiza que el documento de bloqueo (`_id` único) solo lo inserta una petición. Si un proceso se detiene con el bloqueo tomado, el bloqueo vence a los 30 segundos.
 
 ---
 
@@ -148,6 +181,6 @@ Las pruebas operativas de aceptación en sitio contaron con la participación de
 ## 7. CONCLUSIÓN GENERAL
 
 Los resultados experimentales presentados en este anexo técnico certifican que el **Sistema de Información para el Consultorio Odontológico Doc Quintero**:
-1. **Rendimiento:** las consultas cumplen el requisito de 2 s en el percentil 95, pero **el inicio de sesión no lo cumple** (media de 3,2 s en el entorno gratuito de Render; ver sección 2). Las reducciones de tiempo de tarea frente al método manual deben reevaluarse según las limitaciones de la sección 3.3.
+1. **Rendimiento:** en **despliegue local**, todas las operaciones cumplen el requisito de 2 s (login de 58 ms en promedio; sección 2.4). En la **nube gratuita** de Render, el login no lo cumple (3,2 s; sección 2.2), por limitación de la infraestructura. Las reducciones de tiempo de tarea frente al método manual deben reevaluarse según las limitaciones de la sección 3.3.
 2. **Seguridad:** autenticación JWT con secreto externo, control de acceso por rol aplicado en el servidor, cifrado AES-256-GCM de datos clínicos y validación de reglas de negocio, todo verificado con pruebas automatizadas (sección 4).
 3. Garantiza **alta usabilidad y aceptabilidad**, habiendo sido aprobado plenamente por los usuarios operativos del consultorio para su puesta en marcha.

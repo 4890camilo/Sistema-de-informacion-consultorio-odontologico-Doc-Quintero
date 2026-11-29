@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.lang.reflect.Field;
 
 @Component
-public class MongoCsfleEventListener extends AbstractMongoEventListener<Object> {
+public class CifradoCamposEventListener extends AbstractMongoEventListener<Object> {
 
     @Autowired
     private EncryptionService encryptionService;

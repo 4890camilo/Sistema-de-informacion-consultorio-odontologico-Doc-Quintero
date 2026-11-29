@@ -40,7 +40,8 @@
     </app-patient-header>
 
     <div style="margin-bottom: 1.75rem;">
-      <app-odontograma-interactive [historiaClinicaId]="patient.id"></app-odontograma-interactive>
+      <app-odontograma-interactive *ngIf="medicalHistory?.id; else odontogramaSinHistoria" [historiaClinicaId]="medicalHistory!.id"></app-odontograma-interactive>
+      <ng-template #odontogramaSinHistoria><p>Guarde primero la historia clínica para registrar el odontograma.</p></ng-template>
     </div>
   </div>
 

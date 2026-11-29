@@ -19,6 +19,9 @@ public class PeriodontogramaService implements IPeriodontogramaService {
     @Autowired
     private PeriodontogramaRepository repo;
 
+    @Autowired
+    private com.docquintero.consultorio.historiaclinica.repo.HistoriaClinicaRepository historiaRepo;
+
     @Override
     public List<PeriodontogramaResponse> listarControles(String hcId) {
         return repo.findByHistoriaClinicaIdOrderByVersionDesc(hcId).stream()
@@ -35,6 +38,9 @@ public class PeriodontogramaService implements IPeriodontogramaService {
 
     @Override
     public PeriodontogramaResponse crearNuevoControl(String hcId, PeriodontogramaRequest request) {
+        if (hcId == null || !historiaRepo.existsById(hcId)) {
+            throw new IllegalArgumentException("La historia clínica indicada no existe. Guarde primero la historia clínica.");
+        }
 
         for (RegistroPeriodontal registro : request.registros()) {
             if (!registro.isAusente()) {

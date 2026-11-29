@@ -20,7 +20,7 @@ graph TD
         Sec[Spring Security + JWT Filter]
         Controllers[Controladores REST]
         Services[Servicios de Negocio]
-        Listeners[MongoCsfleEventListener (Cifrado CSFLE)]
+        Listeners[CifradoCamposEventListener (Cifrado CSFLE)]
     end
 
     subgraph Capa_Datos ["Capa de Persistencia y Datos"]

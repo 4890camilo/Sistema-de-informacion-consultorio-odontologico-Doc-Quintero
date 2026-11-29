@@ -108,6 +108,10 @@ public class EncryptionService {
         }
     }
 
+    public boolean tieneClaveAnterior() {
+        return legacyKey != null;
+    }
+
     public boolean isEncrypted(String value) {
         return value != null && (value.startsWith(PREFIX) || value.startsWith(LEGACY_PREFIX));
     }

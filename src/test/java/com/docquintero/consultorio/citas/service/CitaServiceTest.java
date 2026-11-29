@@ -35,6 +35,9 @@ class CitaServiceTest {
     @Mock
     private HorarioService horarioService;
 
+    @Mock
+    private AgendaBloqueoService bloqueo;
+
     @InjectMocks
     private CitaService service;
 
@@ -45,6 +48,8 @@ class CitaServiceTest {
     void setUp() {
 
         lenient().when(horarioService.estaDentroDeHorario(any(), any(), any())).thenReturn(true);
+
+        lenient().when(bloqueo.ejecutar(any(), any(), any())).thenAnswer(inv -> ((java.util.function.Supplier<?>) inv.getArgument(2)).get());
         cita = Cita.builder()
                 .id("cita1")
                 .pacienteId("pac1")
