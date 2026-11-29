@@ -40,8 +40,8 @@ public class PeriodontogramaController {
 
     @PatchMapping("/{pid}/anular")
     @Operation(summary = "Anular control periodontal")
-    public ResponseEntity<Void> anular(@PathVariable String pid) {
-        service.anularControl(pid);
+    public ResponseEntity<Void> anular(@PathVariable String hcId, @PathVariable String pid) {
+        service.anularControl(hcId, pid);
         return ResponseEntity.noContent().build();
     }
 }

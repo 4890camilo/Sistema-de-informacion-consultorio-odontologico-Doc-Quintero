@@ -49,8 +49,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
       </div>
       <div class="summary-content">
-        <p class="summary-label">Ingresos Estimados</p>
-        <h4>$ {{ systemKpis.totalIngresosEstimados | number:'1.0-0' }} COP</h4>
+        <p class="summary-label">Ingresos por procedimientos realizados</p>
+        <h4>$ {{ systemKpis.ingresosProcedimientos | number:'1.0-0' }} COP</h4>
+        <small>{{ systemKpis.procedimientosRealizados }} procedimientos en el rango</small>
       </div>
     </div>
   </div>
@@ -108,7 +109,7 @@
     <div class="metric-pill success">Atendidas: <strong>{{ rangoSummary.atendidas }}</strong></div>
     <div class="metric-pill pending">Pendientes: <strong>{{ rangoSummary.pendientes }}</strong></div>
     <div class="metric-pill error">Anuladas: <strong>{{ rangoSummary.anuladas }}</strong></div>
-    <div class="metric-pill revenue">Ingresos Rango: <strong>$ {{ rangoSummary.ingresosEstimados | number:'1.0-0' }} COP</strong></div>
+    <div class="metric-pill revenue" *ngIf="systemKpis">Ingresos del rango: <strong>$ {{ systemKpis.ingresosProcedimientos | number:'1.0-0' }} COP</strong></div>
   </div>
 
   <div *ngIf="!isLoadingReport && filteredAppointments.length > 0" class="list-container">

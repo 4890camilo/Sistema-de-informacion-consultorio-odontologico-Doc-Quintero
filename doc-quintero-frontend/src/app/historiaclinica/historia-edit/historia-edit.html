@@ -159,7 +159,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="comentarios">Comentarios / Evolución</label>
+              <label for="comentarios">Comentarios de la anamnesis</label>
               <textarea
                 id="comentarios"
                 formControlName="comentarios"
@@ -194,5 +194,25 @@
         </button>
       </div>
     </form>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem;" *ngIf="!isLoadingPage && patient">
+    <app-evolucion-list *ngIf="medicalHistory?.id; else sinHistoria" [historiaClinicaId]="medicalHistory!.id"></app-evolucion-list>
+    <ng-template #sinHistoria>
+      <h3>Evoluciones</h3>
+      <p>Guarde primero la historia clínica para poder registrar evoluciones.</p>
+    </ng-template>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;" *ngIf="!isLoadingPage && patient">
+    <div>
+      <h3 style="margin: 0;">Planes de tratamiento</h3>
+      <p style="margin: 0.25rem 0 0;">Presupuestos y registro de procedimientos realizados.</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="router.navigate(['/historiaclinica/planes', patientId])">Ver planes</button>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem;" *ngIf="!isLoadingPage && patient">
+    <app-documento-list [pacienteId]="patientId" [historiaClinicaId]="medicalHistory?.id || null"></app-documento-list>
   </div>
 </div>

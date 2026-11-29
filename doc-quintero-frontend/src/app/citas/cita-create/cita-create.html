@@ -26,6 +26,13 @@
             </select>
           </div>
           <div class="field-group">
+            <label>Odontólogo *</label>
+            <select formControlName="odontologoId">
+              <option value="">Seleccione un odontólogo</option>
+              <option *ngFor="let o of odontologos" [value]="o.id">{{ o.nombre }}</option>
+            </select>
+          </div>
+          <div class="field-group">
             <label>Fecha y Hora *</label>
             <input type="datetime-local" formControlName="fechaHora" [min]="minDateTime">
           </div>
@@ -48,6 +55,24 @@
               <option value="CIRUGIA">Cirugía Oral</option>
             </select>
           </div>
+        </div>
+
+        <div class="disponibilidad">
+          <label>Consultar horas libres</label>
+          <div class="disponibilidad-controles">
+            <input type="date" [value]="fechaConsulta" [min]="minDateTime.substring(0, 10)" (change)="onFechaConsulta($event)">
+            <button type="button" class="btn btn-secondary" (click)="consultarDisponibilidad()" [disabled]="consultandoDisponibilidad">
+              {{ consultandoDisponibilidad ? 'Consultando...' : 'Ver disponibilidad' }}
+            </button>
+          </div>
+          <div class="horas" *ngIf="horasLibres.length > 0">
+            <button type="button" *ngFor="let h of horasLibres" class="hora" [class.elegida]="esHoraElegida(h)" (click)="elegirHora(h)">
+              {{ h.substring(11, 16) }}
+            </button>
+          </div>
+          <p class="sin-horas" *ngIf="disponibilidadConsultada && horasLibres.length === 0">
+            No hay horas libres ese día dentro del horario de atención.
+          </p>
         </div>
       </div>
 

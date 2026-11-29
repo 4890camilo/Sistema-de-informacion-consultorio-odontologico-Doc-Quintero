@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { AppointmentRequest, AppointmentResponse, AvailabilitySlot, AppointmentL
   providedIn: 'root'
 })
 export class AppointmentService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/citas';
+  private apiUrl = `${environment.apiUrl}/citas`;
 
   constructor(private http: HttpClient) {}
 
@@ -45,5 +46,9 @@ export class AppointmentService {
 
   cancelAppointment(id: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+
+  cambiarEstado(id: string, estado: string): Observable<AppointmentResponse> {
+    return this.http.patch<AppointmentResponse>(`${this.apiUrl}/${id}/estado`, { estado });
   }
 }

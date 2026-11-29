@@ -19,7 +19,7 @@ export const roleGuard: CanActivateFn = (route, state) => {
 
   if (authService.hasAnyRole(['ODONTOLOGO'])) {
     router.navigate(['/historiaclinica/list']);
-  } else if (authService.hasAnyRole(['AUXILIAR', 'RECEPCIONISTA'])) {
+  } else if (authService.hasAnyRole(['AUXILIAR', 'RECEPCIONISTA', 'ASISTENTE'])) {
     router.navigate(['/citas/list']);
   } else {
     router.navigate(['/pacientes/list']);

@@ -29,7 +29,7 @@ Por seguridad, las credenciales de acceso no se publican en el repositorio. Se e
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    CLIENTE (Navegador)                  │
-│         Angular 17 SPA — Render Static Site             │
+│         Angular 21 SPA — Render Static Site             │
 │    https://doc-quintero-frontend.onrender.com           │
 └──────────────────────┬──────────────────────────────────┘
                        │ HTTPS / REST + JWT
@@ -50,13 +50,13 @@ Por seguridad, las credenciales de acceso no se publican en el repositorio. Se e
 
 | Capa | Tecnología | Versión |
 |------|-----------|---------|
-| Frontend | Angular | 17 |
+| Frontend | Angular | 21 |
 | Backend | Spring Boot | 3.2.0 |
 | Lenguaje | Java | 17 |
 | Base de Datos | MongoDB Atlas | 6.0 |
 | Seguridad | Spring Security + JWT (JJWT) | 0.11.5 |
 | Documentación API | Springdoc OpenAPI (Swagger) | 2.3.0 |
-| Pruebas | JUnit 5 + Mockito + JaCoCo | — |
+| Pruebas | JUnit 5 + Mockito + MockMvc + JaCoCo | 111 pruebas, 85,3 % de líneas |
 
 ---
 
@@ -64,21 +64,26 @@ Por seguridad, las credenciales de acceso no se publican en el repositorio. Se e
 
 | Módulo | Descripción |
 |--------|-------------|
-| 🔐 **Autenticación** | Login con JWT, control de sesión por rol |
-| 👤 **Gestión de Usuarios** | CRUD de personal con roles asignados |
-| 🧑‍⚕️ **Pacientes** | Registro, búsqueda y actualización de expedientes |
-| 📅 **Citas** | Agendamiento, reprogramación y cancelación |
-| 📋 **Historia Clínica** | Anamnesis, evoluciones clínicas cronológicas |
-| 🦷 **Odontograma** | Registro gráfico del estado dental |
-| 📊 **Reportes** | Indicadores gerenciales y estadísticas operativas |
+| 🔐 **Autenticación** | Login con JWT; permisos por rol aplicados en el servidor |
+| 👤 **Usuarios** | Crear, editar, desactivar y reactivar cuentas (RF-015, RF-016) |
+| 🧑‍⚕️ **Pacientes** | Registro, búsqueda y actualización |
+| 📅 **Citas** | Agendamiento con validación de cruces y horario de atención, consulta de disponibilidad (HU-005), reprogramación, estados y anulación con auditoría |
+| 🕒 **Horarios de atención** | Franjas por odontólogo; las citas solo se agendan dentro de ellas |
+| 📋 **Historia Clínica** | Anamnesis cifrada y evoluciones cronológicas con diagnóstico y tratamiento (RF-012), que se anulan pero no se borran |
+| 🦷 **Odontograma / Periodontograma** | Registro gráfico versionado del estado dental |
+| 💰 **Planes de tratamiento** | Presupuesto, aceptación y registro de procedimientos realizados |
+| 📎 **Documentos** | Adjuntos (PDF, JPG, PNG) guardados cifrados en GridFS |
+| 📊 **Reportes** | Citas por estado e ingresos reales por procedimientos realizados en un rango de fechas |
 
 ### Roles del Sistema
 
 | Rol | Permisos |
 |-----|----------|
-| `ADMINISTRADOR` | Acceso total: usuarios, reportes, configuración |
-| `ODONTOLOGO` | Agenda propia, historias clínicas, odontograma |
-| `RECEPCIONISTA` / `AUXILIAR` | Gestión de pacientes y agendamiento de citas |
+| `ADMINISTRADOR` | Todo, incluidos usuarios, horarios y reportes |
+| `ODONTOLOGO` | Información clínica (historia, evoluciones, odontograma, planes, documentos), pacientes, consulta de agenda y cambio de estado de citas |
+| `AUXILIAR` (alias `RECEPCIONISTA`) | Pacientes y agenda (agendar, reprogramar, anular). Sin acceso a información clínica |
+
+Los permisos se aplican en `SecurityConfig` (no solo en el menú) y se verifican por HTTP en `ControlAccesoPorRolHttpTest`.
 
 ---
 
@@ -98,6 +103,7 @@ El backend no arranca sin estas variables. Los secretos no se guardan en el repo
 | `JWT_SECRET` | Sí | Secreto para firmar los tokens JWT. Mínimo 32 caracteres. |
 | `ENCRYPTION_KEY` | Sí | Clave para cifrar con AES-256-GCM los campos sensibles de la historia clínica. Mínimo 32 caracteres. |
 | `SPRING_DATA_MONGODB_URI` | No | Conexión a MongoDB. Por defecto `mongodb://localhost:27017/docquintero`. |
+| `CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend autorizados, separados por coma. Por defecto `http://localhost:4200,https://doc-quintero-frontend.onrender.com`. |
 | `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (prefijo `ENC:`). Al guardarse de nuevo quedan cifradas con GCM. |
 
 Generar un secreto: `openssl rand -base64 48`
@@ -136,6 +142,8 @@ npm install
 npm start
 ```
 Aplicación disponible en: [http://localhost:4200](http://localhost:4200)
+
+`npm start` usa `src/environments/environment.development.ts`, que apunta al backend local (`http://localhost:8080/api`). `npm run build` usa `src/environments/environment.ts`, que apunta a Render. Ver el [manual de instalación](docs-tecnica/manual-instalacion.md).
 
 ---
 
@@ -183,11 +191,11 @@ Los archivos de infraestructura ya incluidos en el repositorio son:
 ## 🧪 Pruebas
 
 ```powershell
-# Ejecutar suite de pruebas unitarias y generar reporte JaCoCo
+# Requiere MongoDB en localhost:27017 (usa la base docquintero_test)
 .\mvnw.cmd clean test
 ```
 
-El reporte de cobertura se genera en `target/site/jacoco/index.html`
+111 pruebas: unitarias con Mockito, de integración contra MongoDB y por HTTP con MockMvc (seguridad, roles, cuentas, documentos). La cobertura de líneas es del 85,3 %, medida también sobre `config` y `security`. El reporte se genera en `target/site/jacoco/index.html`; el detalle está en [pruebas/reporte-unitarias.md](pruebas/reporte-unitarias.md).
 
 ---
 

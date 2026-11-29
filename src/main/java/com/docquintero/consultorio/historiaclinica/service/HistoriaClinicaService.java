@@ -28,7 +28,7 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
     @Override
     public HistoriaClinicaResponse crear(HistoriaClinicaRequest request) {
         if (repo.findByPacienteId(request.pacienteId()).isPresent()) {
-            throw new RuntimeException("El paciente ya tiene una historia clínica");
+            throw new IllegalArgumentException("El paciente ya tiene una historia clínica");
         }
 
         Anamnesis anamnesis = request.anamnesis();
@@ -47,7 +47,7 @@ public class HistoriaClinicaService implements IHistoriaClinicaService {
 
     @Override
     public HistoriaClinicaResponse actualizar(String id, HistoriaClinicaRequest request) {
-        HistoriaClinica hc = repo.findById(id).orElseThrow(() -> new RuntimeException("Historia clínica no encontrada"));
+        HistoriaClinica hc = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Historia clínica no encontrada"));
 
         Anamnesis anamnesis = request.anamnesis();
         aplicarAuditoria(anamnesis);

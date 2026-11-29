@@ -34,10 +34,22 @@ class EncryptionServiceTest {
     @Test
     void fallaCerradoSiElCifradoFueAlterado() {
         String cifrado = service.encrypt("Diabetes tipo 2");
-        char[] c = cifrado.toCharArray();
-        int i = c.length - 3;
-        c[i] = c[i] == 'A' ? 'B' : 'A';
-        assertThrows(IllegalStateException.class, () -> service.decrypt(new String(c)));
+
+        byte[] datos = Base64.getDecoder().decode(cifrado.substring(EncryptionService.PREFIX.length()));
+        datos[datos.length - 5] ^= 0x01;
+        String alterado = EncryptionService.PREFIX + Base64.getEncoder().encodeToString(datos);
+        assertThrows(IllegalStateException.class, () -> service.decrypt(alterado));
+    }
+
+    @Test
+    void cifraYDescifraArchivos() {
+        byte[] original = "radiografia panoramica".getBytes(StandardCharsets.UTF_8);
+        byte[] cifrado = service.encryptBytes(original);
+        assertFalse(Arrays.equals(original, cifrado));
+        assertArrayEquals(original, service.decryptBytes(cifrado));
+
+        cifrado[cifrado.length - 1] ^= 0x01;
+        assertThrows(IllegalStateException.class, () -> service.decryptBytes(cifrado));
     }
 
     @Test

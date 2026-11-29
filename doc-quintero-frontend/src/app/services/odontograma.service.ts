@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { OdontogramaRequest, OdontogramaResponse } from '../models/odontograma.m
   providedIn: 'root'
 })
 export class OdontogramaService {
-  private baseUrl = 'https://doc-quintero-backend.onrender.com/api/historia-clinica';
+  private baseUrl = `${environment.apiUrl}/historia-clinica`;
 
   constructor(private http: HttpClient) {}
 

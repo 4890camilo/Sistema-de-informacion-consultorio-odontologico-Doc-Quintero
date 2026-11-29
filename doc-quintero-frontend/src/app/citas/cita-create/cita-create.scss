@@ -24,3 +24,11 @@
     flex-direction: column;
   }
 }
+
+.disponibilidad { margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.disponibilidad-controles { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.disponibilidad-controles input { padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+.horas { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.hora { padding: 0.35rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; background: white; cursor: pointer; font: inherit; }
+.hora.elegida { background: var(--teal-mid); color: white; border-color: var(--teal-mid); }
+.sin-horas { color: var(--text-muted); margin: 0; }

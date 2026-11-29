@@ -16,4 +16,5 @@ public interface ICitaService {
     CitaResponse reprogramar(String id, LocalDateTime nuevaFechaHora);
     CitaResponse cambiarEstado(String id, CitaEstadoRequest request);
     void cancelar(String id);
+    List<LocalDateTime> disponibilidad(String odontologoId, java.time.LocalDate fecha, int duracionMinutos);
 }

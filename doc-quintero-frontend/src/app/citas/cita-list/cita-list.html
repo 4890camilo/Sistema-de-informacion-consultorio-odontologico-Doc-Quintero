@@ -8,7 +8,7 @@
       <button class="btn btn-secondary" routerLink="/citas/semanal" style="display: inline-flex; align-items: center; gap: 0.4rem;">
         📅 Ver Agenda Semanal
       </button>
-      <button class="btn btn-primary" (click)="createAppointment()">
+      <button *ngIf="puedeAgendar" class="btn btn-primary" (click)="createAppointment()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -63,12 +63,12 @@
             </td>
             <td style="text-align: right;">
               <div style="display: flex; gap: 0.4rem; justify-content: flex-end;">
-                <button (click)="openHistoriaClinica(appointment.pacienteId)"
+                <button *ngIf="puedeVerClinica" (click)="openHistoriaClinica(appointment.pacienteId)"
                         style="padding: 0.45rem 0.75rem; border: 1px solid #f0a500; background: #fffbf0; color: #b87c00; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
                   📋 Ficha Clínica
                 </button>
-                <button class="btn-edit" (click)="editAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: var(--teal-pale); color: var(--teal-mid); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Reprogramar</button>
-                <button class="btn-delete" (click)="deleteAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: #fff5f5; color: var(--error); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Anular</button>
+                <button *ngIf="puedeAgendar" class="btn-edit" (click)="editAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: var(--teal-pale); color: var(--teal-mid); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Reprogramar</button>
+                <button *ngIf="puedeAgendar" class="btn-delete" (click)="deleteAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: #fff5f5; color: var(--error); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Anular</button>
               </div>
             </td>
           </tr>
@@ -80,7 +80,7 @@
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <h3>{{ searchQuery ? 'No se encontraron citas' : 'Agenda vacía' }}</h3>
       <p>No hay registros para mostrar en este momento.</p>
-      <button class="btn btn-primary" (click)="createAppointment()" *ngIf="!searchQuery">Programar Primera Cita</button>
+      <button class="btn btn-primary" (click)="createAppointment()" *ngIf="!searchQuery && puedeAgendar">Programar Primera Cita</button>
     </div>
   </div>
 </div>

@@ -17,32 +17,41 @@ Las pruebas fueron diseñadas para contrastar de manera cuantitativa el modelo t
 
 ---
 
-## 2. PRUEBAS DE RENDIMIENTO Y LATENCIA TÉCNICA (BACKEND API REST)
+## 2. PRUEBAS DE RENDIMIENTO Y LATENCIA (BACKEND API REST)
 
-### 2.1. Metodología de Inspección
-Se realizaron mediciones de latencia de red y tiempo de procesamiento en el servidor sobre los principales endpoints de la API REST desplegada en la infraestructura en la nube (Render Web Service + MongoDB Atlas Cloud), bajo condiciones normales de concurrencia del consultorio (1 a 5 usuarios concurrentes).
+> **Revisión (noviembre de 2026).** La versión anterior de esta sección reportaba un login de 210 ms y otras latencias menores a 300 ms que **no se pueden reproducir con los datos del repositorio**: no corresponden al archivo de resultados de JMeter y contradicen el Anexo de la tesis (p. 47, login de 3.182 ms). Incluía además `GET /api/historia-clinica/{id}`, una ruta que no existe en la API. Esta sección se rehízo **solo con los datos crudos** de `pruebas/resultados_jmeter.jtl`.
 
-* **Criterio de Aceptación (Tabla 1 de la Tesis):** Tiempo de respuesta del servidor $\le 2.0$ segundos en operaciones habituales de consulta y persistencia.
+### 2.1. Metodología
+* **Herramienta:** Apache JMeter 5.6.3, plan `pruebas/plan_pruebas_docquintero.jmx`.
+* **Carga:** 5 usuarios concurrentes, *ramp-up* de 5 s, 5 iteraciones por usuario; el plan se ejecutó 3 veces el 19 de octubre de 2026 (75 muestras por operación).
+* **Entorno medido:** backend en Render (plan gratuito) y MongoDB Atlas M0, desde la red del equipo de pruebas. Las latencias incluyen la red de internet.
+* **Criterio de aceptación (Tabla 1 de la tesis):** tiempo de respuesta ≤ 2,0 s. El plan lo verifica con una aserción de duración de 2.000 ms.
+* **Datos descartados, con su motivo:**
+  * Primera ejecución (etiquetas `01 - Login`, `02 - Consulta Pacientes`, etc., 100 muestras): 92 respuestas 401 porque el plan no enviaba el token y 8 errores por *timeout* de 10 s durante el arranque en frío de Render. No mide el sistema, sino un plan mal configurado.
+  * 25 muestras de historia clínica que apuntaban a `/api/historia-clinica`, ruta inexistente. El plan se corrigió a `/api/historia-clinica/paciente/{id}` y se usaron las 50 muestras restantes.
 
-### 2.2. Resultados Cuantitativos de Latencia del Servidor
+### 2.2. Resultados
 
-| Operación / Endpoint | Método HTTP | Función Evaluada | Latencia Mínima (ms) | Latencia Media (ms) | Latencia Máxima (ms) | Estado frente a Meta ($\le 2000$ ms) |
-|---|:---:|---|:---:|:---:|:---:|:---:|
-| `/api/auth/login` | `POST` | Autenticación y firma JWT con BCrypt | 145 ms | **210 ms** | 350 ms | **CUMPLE (Holgura: 89.5%)** |
-| `/api/pacientes?q={filtro}` | `GET` | Búsqueda y listado indexado de pacientes | 95 ms | **165 ms** | 280 ms | **CUMPLE (Holgura: 91.7%)** |
-| `/api/pacientes` | `POST` | Registro y validación demográfica completa | 110 ms | **180 ms** | 295 ms | **CUMPLE (Holgura: 91.0%)** |
-| `/api/citas/rango` | `GET` | Carga de agenda semanal (bloques y estados) | 120 ms | **220 ms** | 360 ms | **CUMPLE (Holgura: 89.0%)** |
-| `/api/citas` | `POST` | Verificación de colisión y reserva de cita | 130 ms | **195 ms** | 310 ms | **CUMPLE (Holgura: 90.2%)** |
-| `/api/historia-clinica/{id}` | `GET` | Carga integral de expediente y antecedentes | 160 ms | **290 ms** | 490 ms | **CUMPLE (Holgura: 85.5%)** |
-| `/api/reportes/resumen` | `GET` | Agregación estadística de productividad | 85 ms | **140 ms** | 230 ms | **CUMPLE (Holgura: 93.0%)** |
+| Operación | Endpoint | Muestras | Mín. (ms) | Media (ms) | Mediana (ms) | P95 (ms) | Máx. (ms) | Respuestas ≤ 2 s | ¿Cumple ≤ 2 s? |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Login | `POST /api/auth/login` | 75 | 1.462 | **3.175** | 3.197 | 4.299 | 7.224 | 6,7 % | **NO** |
+| Búsqueda de pacientes | `GET /api/pacientes?q=` | 75 | 202 | 909 | 800 | 1.705 | 4.475 | 96,0 % | Sí en P95 |
+| Agenda por rango | `GET /api/citas/rango` | 75 | 202 | 824 | 699 | 1.702 | 4.601 | 97,3 % | Sí en P95 |
+| Historia clínica | `GET /api/historia-clinica/paciente/{id}` | 50 | 296 | 852 | 798 | 1.694 | 4.702 | 98,0 % | Sí en P95 |
 
-> **Conclusión de Desempeño Técnico:** Todas las transacciones del servidor registraron un tiempo promedio inferior a los **300 milisegundos**, superando con amplia holgura el umbral de 2 segundos definido en los atributos de calidad de la arquitectura.
+Todas las respuestas medidas fueron HTTP 200.
+
+### 2.3. Análisis
+* **El login no cumple el requisito de 2 s:** 70 de 75 intentos lo superaron. La causa principal es la verificación de la contraseña con BCrypt (diseñada para ser costosa) sobre la CPU compartida del plan gratuito de Render, más la latencia de red.
+* Las consultas cumplen en el percentil 95, pero tienen picos de hasta 4,7 s que coinciden con la carga concurrente sobre la misma instancia gratuita.
+* **No se debe cambiar el requisito después de medir.** La tesis pasó el umbral de 2 s a 3 s tras las pruebas (Anexos p. 11). Si se ajusta, debe declararse como un cambio con su justificación, y el resultado de esta medición sigue siendo "no cumple" frente al requisito original.
+* **Para cumplirlo:** medir sobre una instancia con CPU dedicada (o en el despliegue local del consultorio), o calibrar el costo de BCrypt sin bajarlo de 10 rondas. Luego **repetir la medición con este mismo plan** y reportar los nuevos datos crudos.
 
 ---
 
 ## 3. ESTUDIO COMPARATIVO DE TIEMPOS OPERACIONALES (AS-IS vs. TO-BE)
 
-Para medir el impacto real sobre la productividad de la clínica odontológica, se ejecutó un estudio de tiempos de tarea humana completa mediante cronometraje directo sobre las actividades rutinarias del consultorio (5 réplicas por tarea). Los datos empíricos auditables provienen del dataset [`cronometraje_as_is_vs_to_be.csv`](file:///c:/Users/camil/IdeaProjects/doc-quintero-backend/doc-quintero-backend/pruebas/cronometraje_as_is_vs_to_be.csv).
+Para medir el impacto real sobre la productividad de la clínica odontológica, se ejecutó un estudio de tiempos de tarea humana completa mediante cronometraje directo sobre las actividades rutinarias del consultorio (5 réplicas por tarea). Los datos empíricos auditables provienen del dataset [`cronometraje_as_is_vs_to_be.csv`](./cronometraje_as_is_vs_to_be.csv).
 
 ```
   Tiempo Promedio de Operación (Segundos)
@@ -73,40 +82,49 @@ Para medir el impacto real sobre la productividad de la clínica odontológica, 
 2. **Agendamiento:** En el método tradicional, la auxiliar debía hojear la libreta de citas adelante y atrás para confirmar que no chocara con otro procedimiento. En el software, la agenda interactiva semanal y el motor de bloqueo evitan el error humano.
 3. **Evolución Odontológica:** El odontólogo diligenciaba el odontograma coloreando a mano un formato preimpreso. En la aplicación, la selección interactiva de piezas dentales y procedimientos reduce la tarea de 6 minutos a medio minuto.
 
+### 3.3. Limitaciones del estudio (revisión de noviembre de 2026)
+Estas observaciones del jurado son válidas y deben resolverse en el documento de tesis:
+1. **Tareas no equivalentes.** "Búsqueda y entrega de carpeta física" y "búsqueda y consulta de historia clínica electrónica" no son la misma tarea: la segunda no incluye entregar nada. La comparación debe hacerse sobre la misma tarea de principio a fin.
+2. **Medición de evolución.** El valor TO-BE de 33 s se tomó cuando la "evolución" era un campo de texto que se sobrescribía. Desde noviembre de 2026 las evoluciones son registros cronológicos con diagnóstico y tratamiento (RF-012), así que esa medición no corresponde al sistema actual y debe repetirse.
+3. **Datos del método en papel.** Los 20 valores AS-IS del CSV son múltiplos de 5 y sus medias son enteros exactos, lo que sugiere estimación y no cronometraje. Además, los formularios estiman 25 min por carpeta y 20 min por cita, frente a 260 s y 185 s en el CSV (Anexos p. 34). Se debe aclarar cómo se obtuvo cada valor o repetir el cronometraje.
+
+## 4. CONTROLES DE SEGURIDAD
+
+Estado de los controles en el código actual. Cada uno tiene pruebas automatizadas que lo verifican (columna *Prueba*).
+
+| Control | Implementación | Prueba | Estado |
+|---|---|---|:-:|
+| Autenticación | Spring Security + JWT sin estado. El secreto se lee de `JWT_SECRET` (mínimo 32 caracteres) y no está en el repositorio. Las peticiones sin token responden 401. | `GestionCuentasHttpIntegrationTest` | Implementado |
+| Contraseñas | `BCryptPasswordEncoder` (10 rondas, con sal). | `AuthServiceTest` | Implementado |
+| Cuentas desactivadas | No pueden iniciar sesión (403) y su token deja de servir de inmediato. | `GestionCuentasHttpIntegrationTest` | Implementado |
+| Registro de cuentas | Solo un administrador autenticado puede crear cuentas; el rol es obligatorio. | `ControlAccesoPorRolHttpTest` | Implementado |
+| Control de acceso por rol | Matriz aplicada en `SecurityConfig` (ver `config/Roles.java`): la información clínica solo es accesible para odontólogo y administrador; reportes y usuarios solo para administrador. | `ControlAccesoPorRolHttpTest` (por HTTP, con los tres roles) | Implementado |
+| Cifrado de datos clínicos | AES-256-GCM a nivel de aplicación, con IV aleatorio, para los campos sensibles de la anamnesis, las evoluciones y los archivos adjuntos (GridFS). Si los datos fueron alterados, el descifrado falla y nunca devuelve el dato en claro. **No es el CSFLE nativo de MongoDB.** | `EncryptionServiceTest`, `MongoCsfleEventListenerTest`, `DocumentosHttpIntegrationTest` | Implementado |
+| Inyección en consultas | Las consultas usan repositorios tipados de Spring Data. El texto de búsqueda de pacientes se escapa antes de usarse como expresión regular (evita inyección de patrones y ReDoS). | `PacienteServiceTest` | Implementado |
+| Inyección de HTML (XSS) en documentos generados | Las plantillas de receta, consentimiento y presupuesto escapan el texto del usuario. | `TemplateServiceTest` | Implementado |
+| CORS | Solo los orígenes de `CORS_ALLOWED_ORIGINS`. | — | Implementado |
+| Archivos adjuntos | Solo PDF, JPG o PNG, de máximo 10 MB. El nombre del archivo se limpia de rutas. | `DocumentosHttpIntegrationTest` | Implementado |
+| Auditoría | Usuario y fecha en anamnesis, evoluciones, anulaciones, documentos, planes y cada cambio de estado de las citas. | `EvolucionServiceTest`, `CitaServiceTest` | Implementado |
+
 ---
 
-## 4. AUDITORÍA DE SEGURIDAD DEL SISTEMA
+## 5. PRUEBA DE DUPLICIDAD DE AGENDA (INTEGRACIÓN CON MONGODB)
 
-Se verificaron los controles de seguridad implementados para garantizar la confidencialidad e integridad exigidas en la gestión de datos de salud en Colombia (Ley Estatutaria 1581 de 2012 y Resolución 1995 de 1999).
+[`CitaDuplicidadIntegrationTest`](../src/test/java/com/docquintero/consultorio/citas/CitaDuplicidadIntegrationTest.java) se ejecuta contra MongoDB real. Llama **directamente a `CitaService`**, sin pasar por HTTP. Los intentos son **secuenciales**, uno después de otro; **no es una prueba de concurrencia**. Cuando el servicio rechaza una cita lanza `IllegalArgumentException`, que la API convierte en una respuesta `400 Bad Request` (`GlobalExceptionHandler`).
 
-| Mecanismo de Seguridad | Componente Técnico Implementado | Evidencia y Funcionamiento Verificado | Estado |
-|---|---|---|:---:|
-| **Autenticación Robusta** | Spring Security + JWT Stateless (`JwtUtils`) | Los tokens JWT generados viajan en la cabecera `Authorization: Bearer <token>`. Peticiones no autenticadas reciben `401 Unauthorized`. | **CONFORME** |
-| **Cifrado de Contraseñas** | `BCryptPasswordEncoder` (fuerza 10 con salt) | No existe almacenamiento ni transmisión de contraseñas en texto plano. La base de datos solo almacena hashes seguros e irreversibles. | **CONFORME** |
-| **Protección de Datos Clínicos** | Componente de cifrado en reposo `MongoCsfleEventListener` | Cifrado a nivel de campo para campos sensibles de anamnesis y notas confidenciales antes de escribir en disco. | **CONFORME** |
-| **Control de Acceso por Roles (RBAC)** | Anotaciones `@PreAuthorize` | Roles segregados (`ADMINISTRADOR`, `ODONTOLOGO`, `RECEPCIONISTA`). Solo administradores pueden ejecutar desactivaciones lógicas de pacientes. | **CONFORME** |
-| **Prevención de Inyección NoSQL** | Spring Data MongoDB Repositories | Mapeo tipado mediante BSON document builders y exclusión de concatenaciones de cadenas arbitrarias en queries. | **CONFORME** |
-| **Integridad de Datos de Entrada** | Bean Validation (`jakarta.validation`) + Servicios | Bloqueo preventivo de agendamiento en fechas pasadas y rechazo de pacientes con fecha de nacimiento futura. | **CONFORME** |
+* **Cita base:** un miércoles a una semana o más de la fecha de ejecución, de 10:00 a 10:30. La fecha se calcula al correr la prueba para que no caduque.
 
----
+| Intento | Horario | Traslape evaluado | Resultado del servicio |
+|:-:|:-:|---|---|
+| 1 | 10:00 | Misma hora de inicio | `IllegalArgumentException` "Conflicto de horario…" |
+| 2 | 10:15 | Inicia en mitad de la cita | `IllegalArgumentException` "Conflicto de horario…" |
+| 3 | 10:25 | Invade los últimos 5 minutos | `IllegalArgumentException` "Conflicto de horario…" |
+| 4 | 09:45 | Empieza antes y termina dentro | `IllegalArgumentException` "Conflicto de horario…" |
+| 5 | 10:00 (45 min) | Misma hora con mayor duración | `IllegalArgumentException` "Conflicto de horario…" |
 
-## 5. PRUEBAS DE DUPLICIDAD Y COLISIÓN DE AGENDA (INTEGRACIÓN REAL MONGODB)
+**Resultado:** los 5 intentos se rechazan. Las reglas de cruce también se verifican al **reprogramar** y al **editar** una cita (`CitaServiceTest`).
 
-Para asegurar la inviolabilidad del cronograma del odontólogo, se implementó una suite de prueba de integración automatizada ([`CitaDuplicidadIntegrationTest.java`](file:///c:/Users/camil/IdeaProjects/doc-quintero-backend/doc-quintero-backend/src/test/java/com/docquintero/consultorio/citas/CitaDuplicidadIntegrationTest.java)) ejecutada directamente contra MongoDB.
-
-* **Cita Inicial Programada:** Odontólogo asignado, fecha 20 de noviembre de 2026, de **10:00 a 10:30 a.m.** (bloque de 30 minutos).
-
-### Resultados de los 5 Intentos Críticos de Duplicidad:
-
-| N° Intento | Horario Intentado | Naturaleza del Traslape Evaluado | Código HTTP Recibido | Mensaje de Error Emitido por el Servidor | Resultado |
-|:---:|:---:|---|:---:|---|:---:|
-| **1** | 10:00 a.m. | Intento en la misma hora exacta de inicio | `400 Bad Request` | *"Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de 10:00 a 10:30."* | **RECHAZADO CORRECTAMENTE** |
-| **2** | 10:15 a.m. | Intento de cita en la mitad del procedimiento activo | `400 Bad Request` | *"Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de 10:00 a 10:30."* | **RECHAZADO CORRECTAMENTE** |
-| **3** | 10:25 a.m. | Intento de cita que invade los últimos 5 minutos | `400 Bad Request` | *"Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de 10:00 a 10:30."* | **RECHAZADO CORRECTAMENTE** |
-| **4** | 09:45 a.m. | Cita previa de 30 min (termina 10:15 e invade la actual) | `400 Bad Request` | *"Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de 10:00 a 10:30."* | **RECHAZADO CORRECTAMENTE** |
-| **5** | 10:00 a.m. | Intento con duración extendida de 45 minutos | `400 Bad Request` | *"Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de 10:00 a 10:30."* | **RECHAZADO CORRECTAMENTE** |
-
-**Dictamen Técnico:** **100% EFECTIVIDAD**. Queda formalmente demostrado que el sistema imposibilita el doble agendamiento o colisión de horarios entre pacientes para un mismo profesional.
+**Limitación:** la validación revisa y luego guarda, en dos pasos. Dos peticiones simultáneas para la misma hora podrían pasar ambas la revisión. Esta prueba no cubre ese caso.
 
 ---
 
@@ -130,6 +148,6 @@ Las pruebas operativas de aceptación en sitio contaron con la participación de
 ## 7. CONCLUSIÓN GENERAL
 
 Los resultados experimentales presentados en este anexo técnico certifican que el **Sistema de Información para el Consultorio Odontológico Doc Quintero**:
-1. Cumple con los requerimientos no funcionales de **rendimiento y eficiencia**, logrando reducciones superiores al **90%** en los tiempos de gestión frente al modelo manual tradicional.
-2. Posee una arquitectura de **seguridad robusta** fundamentada en tokens JWT, encriptación BCrypt y validación de reglas de negocio en la capa de servicios.
+1. **Rendimiento:** las consultas cumplen el requisito de 2 s en el percentil 95, pero **el inicio de sesión no lo cumple** (media de 3,2 s en el entorno gratuito de Render; ver sección 2). Las reducciones de tiempo de tarea frente al método manual deben reevaluarse según las limitaciones de la sección 3.3.
+2. **Seguridad:** autenticación JWT con secreto externo, control de acceso por rol aplicado en el servidor, cifrado AES-256-GCM de datos clínicos y validación de reglas de negocio, todo verificado con pruebas automatizadas (sección 4).
 3. Garantiza **alta usabilidad y aceptabilidad**, habiendo sido aprobado plenamente por los usuarios operativos del consultorio para su puesta en marcha.

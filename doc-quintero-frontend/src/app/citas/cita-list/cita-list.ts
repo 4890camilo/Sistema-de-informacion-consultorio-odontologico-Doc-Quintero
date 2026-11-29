@@ -2,6 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../auth/auth';
+import { ROLES_ADMIN, ROLES_AGENDA, ROLES_CLINICO } from '../../auth/roles';
 import { AppointmentService } from '../../services/appointment.service';
 import { AppointmentResponse } from '../../models/appointment.model';
 import { Subject } from 'rxjs';
@@ -22,7 +24,11 @@ export class CitaListComponent implements OnInit, OnDestroy {
   errorMessage: string = '';
   private destroy$ = new Subject<void>();
 
-  constructor(private appointmentService: AppointmentService, public router: Router) {}
+  constructor(private appointmentService: AppointmentService, public router: Router, public authService: AuthService) {}
+
+  get puedeAgendar(): boolean { return this.authService.hasAnyRole(ROLES_AGENDA); }
+  get puedeVerClinica(): boolean { return this.authService.hasAnyRole(ROLES_CLINICO); }
+  get esAdmin(): boolean { return this.authService.hasAnyRole(ROLES_ADMIN); }
 
   ngOnInit(): void {
     this.loadAppointments();

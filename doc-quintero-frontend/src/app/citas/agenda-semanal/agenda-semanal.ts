@@ -2,6 +2,9 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
+import { AuthService } from '../../auth/auth';
+import { ROLES_ADMIN, ROLES_AGENDA, ROLES_CLINICO } from '../../auth/roles';
+import { AgendaService } from '../../services/agenda.service';
 import { AppointmentService } from '../../services/appointment.service';
 import { AppointmentResponse } from '../../models/appointment.model';
 import { Subject } from 'rxjs';
@@ -19,11 +22,7 @@ export class AgendaSemanalComponent implements OnInit, OnDestroy {
   fechaSeleccionada: Date = new Date();
   odontologoSeleccionado: string = 'todos';
 
-  odontologos = [
-    { id: 'todos', nombre: 'Todos los profesionales' },
-    { id: 'default_doc', nombre: 'Dr. Quintero' },
-    { id: 'dra_diaz', nombre: 'Dra. Diaz Albor' }
-  ];
+  odontologos: { id: string; nombre: string }[] = [{ id: 'todos', nombre: 'Todos los profesionales' }];
 
   diasSemana: { fechaStr: string; label: string; dateObj: Date }[] = [];
   intervalosHorarios: string[] = [];
@@ -37,12 +36,21 @@ export class AgendaSemanalComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  constructor(private appointmentService: AppointmentService, public router: Router) {}
+  constructor(private appointmentService: AppointmentService, public router: Router, public authService: AuthService,
+              private agendaService: AgendaService) {}
+
+  get puedeAgendar(): boolean { return this.authService.hasAnyRole(ROLES_AGENDA); }
+  get puedeVerClinica(): boolean { return this.authService.hasAnyRole(ROLES_CLINICO); }
+  get esAdmin(): boolean { return this.authService.hasAnyRole(ROLES_ADMIN); }
 
   ngOnInit() {
     this.generarIntervalosHorarios();
     this.generarDiasSemana();
     this.cargarCitas();
+    this.agendaService.listarOdontologos().pipe(takeUntil(this.destroy$)).subscribe({
+      next: (lista) => { this.odontologos = [{ id: 'todos', nombre: 'Todos los profesionales' }, ...lista]; },
+      error: (err) => console.error('Error cargando odontólogos:', err)
+    });
   }
 
   ngOnDestroy() {
@@ -171,6 +179,7 @@ export class AgendaSemanalComponent implements OnInit, OnDestroy {
   }
 
   nuevaCita(fecha: string, hora: string, event?: Event) {
+    if (!this.puedeAgendar) return;
     if (event) {
       event.stopPropagation();
     }
@@ -189,6 +198,29 @@ export class AgendaSemanalComponent implements OnInit, OnDestroy {
 
   cerrarModal() {
     this.selectedAppointment = null;
+    this.nuevoEstado = '';
+  }
+
+  nuevoEstado = '';
+  readonly estadosDisponibles = [
+    { valor: 'CONFIRMADA', etiqueta: 'Confirmada' },
+    { valor: 'ESPERA', etiqueta: 'En sala de espera' },
+    { valor: 'ATENCION', etiqueta: 'En atención' },
+    { valor: 'ATENDIDA', etiqueta: 'Atendida' },
+    { valor: 'NO_ASISTIO', etiqueta: 'No asistió' }
+  ];
+
+  cambiarEstado(id?: string) {
+    if (!id || !this.nuevoEstado) return;
+    this.appointmentService.cambiarEstado(id, this.nuevoEstado)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: () => {
+          this.cerrarModal();
+          this.cargarCitas();
+        },
+        error: (err) => alert(err?.error?.message || 'No se pudo cambiar el estado de la cita.')
+      });
   }
 
   reprogramarCita(id: string) {

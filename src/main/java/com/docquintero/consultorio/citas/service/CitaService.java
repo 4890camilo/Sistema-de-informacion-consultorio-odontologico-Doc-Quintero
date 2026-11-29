@@ -10,6 +10,8 @@ import com.docquintero.consultorio.interfaces.ICitaService;
 import com.docquintero.consultorio.pacientes.model.Paciente;
 import com.docquintero.consultorio.pacientes.repo.PacienteRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -26,6 +28,11 @@ public class CitaService implements ICitaService {
     @Autowired
     private PacienteRepository pacienteRepo;
 
+    @Autowired
+    private HorarioService horarioService;
+
+    static final int PASO_DISPONIBILIDAD_MIN = 15;
+
     @Override
     public List<CitaResponse> listarTodas() {
         return repo.findAll().stream().map(this::mapToResponse).collect(Collectors.toList());
@@ -33,7 +40,7 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse obtenerPorId(String id) {
-        return repo.findById(id).map(this::mapToResponse).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+        return repo.findById(id).map(this::mapToResponse).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
     }
 
     @Override
@@ -49,29 +56,11 @@ public class CitaService implements ICitaService {
     @Override
     public CitaResponse crear(CitaRequest request) {
         LocalDateTime inicio = request.fechaHora();
-        if (inicio.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("No se permite agendar citas en fechas u horas anteriores a la actual.");
-        }
-        int duracion = request.duracionBloque() > 0 ? request.duracionBloque() : request.duracionMinutos();
-        if (duracion <= 0) duracion = 30;
-        LocalDateTime fin = inicio.plusMinutes(duracion);
-
-        List<Cita> citasDelDia = repo.findByFechaHoraBetween(inicio.minusHours(4), inicio.plusHours(4));
-        for (Cita c : citasDelDia) {
-            if (c.getEstado() != EstadoCita.ANULADA) {
-                if (c.getOdontologoId() != null && c.getOdontologoId().equals(request.odontologoId())) {
-                    LocalDateTime cInicio = c.getFechaHora();
-                    int cDuracion = c.getDuracionBloque() > 0 ? c.getDuracionBloque() : c.getDuracionMinutos();
-                    if (cDuracion <= 0) cDuracion = 30;
-                    LocalDateTime cFin = cInicio.plusMinutes(cDuracion);
-
-                    if (inicio.isBefore(cFin) && fin.isAfter(cInicio)) {
-                        throw new IllegalArgumentException("Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de "
-                                + cInicio.toLocalTime() + " a " + cFin.toLocalTime() + ". Por favor seleccione otro horario.");
-                    }
-                }
-            }
-        }
+        validarFechaFutura(inicio, "No se permite agendar citas en fechas u horas anteriores a la actual.");
+        validarPacienteExiste(request.pacienteId());
+        int duracion = duracionEfectiva(request.duracionBloque(), request.duracionMinutos());
+        validarDentroDeHorario(request.odontologoId(), inicio, duracion);
+        validarSinCruces(null, request.odontologoId(), inicio, duracion);
 
         Cita cita = Cita.builder()
                 .pacienteId(request.pacienteId())
@@ -84,7 +73,7 @@ public class CitaService implements ICitaService {
                 .notas(request.notas())
                 .comentarioInterno(request.comentarioInterno())
                 .notificarPaciente(request.notificarPaciente())
-                .historialEstados(List.of(new Cita.EstadoHistorial(EstadoCita.RESERVADA, "SYSTEM", LocalDateTime.now())))
+                .historialEstados(new java.util.ArrayList<>(List.of(new Cita.EstadoHistorial(EstadoCita.RESERVADA, usuarioActual(), LocalDateTime.now()))))
                 .createdAt(LocalDateTime.now())
                 .updatedAt(LocalDateTime.now())
                 .build();
@@ -93,7 +82,19 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse actualizar(String id, CitaRequest request) {
-        Cita cita = repo.findById(id).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+        Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
+        int duracion = duracionEfectiva(request.duracionBloque(), request.duracionMinutos());
+        boolean cambiaHorario = !request.fechaHora().equals(cita.getFechaHora())
+                || !request.odontologoId().equals(cita.getOdontologoId())
+                || duracion != duracionEfectiva(cita.getDuracionBloque(), cita.getDuracionMinutos());
+        if (!request.fechaHora().equals(cita.getFechaHora())) {
+            validarFechaFutura(request.fechaHora(), "No se permite mover citas a fechas u horas anteriores a la actual.");
+        }
+        if (cambiaHorario) {
+            validarDentroDeHorario(request.odontologoId(), request.fechaHora(), duracion);
+        }
+        validarSinCruces(id, request.odontologoId(), request.fechaHora(), duracion);
+
         cita.setOdontologoId(request.odontologoId());
         cita.setFechaHora(request.fechaHora());
         cita.setDuracionMinutos(request.duracionMinutos());
@@ -108,10 +109,12 @@ public class CitaService implements ICitaService {
 
     @Override
     public CitaResponse reprogramar(String id, LocalDateTime nuevaFechaHora) {
-        if (nuevaFechaHora.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("No se permite reprogramar citas a fechas u horas anteriores a la actual.");
-        }
-        Cita cita = repo.findById(id).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+        validarFechaFutura(nuevaFechaHora, "No se permite reprogramar citas a fechas u horas anteriores a la actual.");
+        Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
+        int duracion = duracionEfectiva(cita.getDuracionBloque(), cita.getDuracionMinutos());
+        validarDentroDeHorario(cita.getOdontologoId(), nuevaFechaHora, duracion);
+        validarSinCruces(id, cita.getOdontologoId(), nuevaFechaHora, duracion);
+
         cita.setFechaHora(nuevaFechaHora);
         cita.setEstado(EstadoCita.REPROGRAMADA);
 
@@ -119,21 +122,108 @@ public class CitaService implements ICitaService {
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(EstadoCita.REPROGRAMADA, "USUARIO_ACTUAL", LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(EstadoCita.REPROGRAMADA, usuarioActual(), LocalDateTime.now()));
         cita.setHistorialEstados(historial);
         cita.setUpdatedAt(LocalDateTime.now());
         return mapToResponse(repo.save(cita));
     }
 
     @Override
+    public List<LocalDateTime> disponibilidad(String odontologoId, java.time.LocalDate fecha, int duracionMinutos) {
+        if (odontologoId == null || odontologoId.isBlank()) {
+            throw new IllegalArgumentException("Debe indicar el odontólogo.");
+        }
+        if (duracionMinutos <= 0 || duracionMinutos > 480) {
+            throw new IllegalArgumentException("La duración debe estar entre 1 y 480 minutos.");
+        }
+        List<Cita> ocupadas = repo.findByFechaHoraBetween(fecha.atStartOfDay(), fecha.plusDays(1).atStartOfDay()).stream()
+                .filter(c -> c.getEstado() != EstadoCita.ANULADA)
+                .filter(c -> odontologoId.equals(c.getOdontologoId()))
+                .toList();
+        LocalDateTime ahora = LocalDateTime.now();
+        List<LocalDateTime> libres = new java.util.ArrayList<>();
+        for (com.docquintero.consultorio.citas.model.HorarioAtencion.Franja f : horarioService.franjasDe(odontologoId)) {
+            if (f.getDia() != fecha.getDayOfWeek()) continue;
+            for (LocalDateTime t = fecha.atTime(f.getInicio());
+                 !t.plusMinutes(duracionMinutos).isAfter(fecha.atTime(f.getFin()));
+                 t = t.plusMinutes(PASO_DISPONIBILIDAD_MIN)) {
+                LocalDateTime inicio = t, fin = t.plusMinutes(duracionMinutos);
+                boolean cruza = ocupadas.stream().anyMatch(c -> {
+                    LocalDateTime cFin = c.getFechaHora().plusMinutes(duracionEfectiva(c.getDuracionBloque(), c.getDuracionMinutos()));
+                    return inicio.isBefore(cFin) && fin.isAfter(c.getFechaHora());
+                });
+                if (!cruza && inicio.isAfter(ahora)) {
+                    libres.add(inicio);
+                }
+            }
+        }
+        libres.sort(null);
+        return libres;
+    }
+
+    private void validarDentroDeHorario(String odontologoId, LocalDateTime inicio, int duracion) {
+        if (!horarioService.estaDentroDeHorario(odontologoId, inicio, inicio.plusMinutes(duracion))) {
+            throw new IllegalArgumentException("La cita queda fuera del horario de atención del odontólogo. "
+                    + "Consulte la disponibilidad para elegir otro horario.");
+        }
+    }
+
+    private static String usuarioActual() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.isAuthenticated() && auth.getName() != null ? auth.getName() : "sistema";
+    }
+
+    private void validarFechaFutura(LocalDateTime fecha, String mensaje) {
+        if (fecha == null || fecha.isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException(mensaje);
+        }
+    }
+
+    private void validarPacienteExiste(String pacienteId) {
+        if (pacienteId == null || pacienteId.isBlank() || !pacienteRepo.existsById(pacienteId)) {
+            throw new IllegalArgumentException("El paciente indicado no existe. Regístrelo antes de agendar la cita.");
+        }
+    }
+
+    private static int duracionEfectiva(Integer bloque, Integer minutos) {
+        if (bloque != null && bloque > 0) return bloque;
+        if (minutos != null && minutos > 0) return minutos;
+        return 30;
+    }
+
+    private void validarSinCruces(String citaIdExcluida, String odontologoId, LocalDateTime inicio, int duracion) {
+        LocalDateTime fin = inicio.plusMinutes(duracion);
+
+        List<Cita> candidatas = repo.findByFechaHoraBetween(inicio.toLocalDate().atStartOfDay(), fin);
+        for (Cita c : candidatas) {
+            if (c.getEstado() == EstadoCita.ANULADA) continue;
+            if (c.getId() != null && c.getId().equals(citaIdExcluida)) continue;
+            if (c.getOdontologoId() == null || !c.getOdontologoId().equals(odontologoId)) continue;
+
+            LocalDateTime cInicio = c.getFechaHora();
+            LocalDateTime cFin = cInicio.plusMinutes(duracionEfectiva(c.getDuracionBloque(), c.getDuracionMinutos()));
+            if (inicio.isBefore(cFin) && fin.isAfter(cInicio)) {
+                throw new IllegalArgumentException("Conflicto de horario: Ya existe una cita programada para este odontólogo en el rango de "
+                        + cInicio.toLocalTime() + " a " + cFin.toLocalTime() + ". Por favor seleccione otro horario.");
+            }
+        }
+    }
+
+    @Override
     public CitaResponse cambiarEstado(String id, CitaEstadoRequest request) {
-        Cita cita = repo.findById(id).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+        Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
+        if (cita.getEstado() == EstadoCita.ANULADA) {
+            throw new IllegalArgumentException("La cita está anulada y no se puede cambiar su estado.");
+        }
+        if (request.estado() == EstadoCita.ANULADA) {
+            throw new IllegalArgumentException("Para anular una cita use la opción Anular.");
+        }
 
         List<Cita.EstadoHistorial> historial = cita.getHistorialEstados();
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(request.estado(), "USUARIO_ACTUAL", LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(request.estado(), usuarioActual(), LocalDateTime.now()));
 
         cita.setEstado(request.estado());
         cita.setHistorialEstados(historial);
@@ -143,14 +233,14 @@ public class CitaService implements ICitaService {
 
     @Override
     public void cancelar(String id) {
-        Cita cita = repo.findById(id).orElseThrow(() -> new RuntimeException("Cita no encontrada"));
+        Cita cita = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Cita no encontrada"));
         cita.setEstado(EstadoCita.ANULADA);
 
         List<Cita.EstadoHistorial> historial = cita.getHistorialEstados();
         if (historial == null) {
             historial = new java.util.ArrayList<>();
         }
-        historial.add(new Cita.EstadoHistorial(EstadoCita.ANULADA, "SYSTEM", LocalDateTime.now()));
+        historial.add(new Cita.EstadoHistorial(EstadoCita.ANULADA, usuarioActual(), LocalDateTime.now()));
         cita.setHistorialEstados(historial);
 
         cita.setUpdatedAt(LocalDateTime.now());

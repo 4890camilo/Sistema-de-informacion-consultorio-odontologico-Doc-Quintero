@@ -1,5 +1,8 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { PacienteService, Patient } from '../paciente';
+import { AuthService } from '../../auth/auth';
+import { ROLES_ADMIN, ROLES_AGENDA, ROLES_CLINICO } from '../../auth/roles';
+
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -22,7 +25,11 @@ export class PacienteListComponent implements OnInit, OnDestroy {
   deleteConfirm: { id: string; name: string } | null = null;
   private destroy$ = new Subject<void>();
 
-  constructor(private pacienteService: PacienteService, private router: Router) {}
+  constructor(private pacienteService: PacienteService, private router: Router, public authService: AuthService) {}
+
+  get puedeAgendar(): boolean { return this.authService.hasAnyRole(ROLES_AGENDA); }
+  get puedeVerClinica(): boolean { return this.authService.hasAnyRole(ROLES_CLINICO); }
+  get esAdmin(): boolean { return this.authService.hasAnyRole(ROLES_ADMIN); }
 
   ngOnInit(): void {
     this.loadPatients();

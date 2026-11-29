@@ -5,6 +5,8 @@ import com.docquintero.consultorio.citas.dto.CitaResponse;
 import com.docquintero.consultorio.citas.model.TipoCita;
 import com.docquintero.consultorio.citas.repo.CitaRepository;
 import com.docquintero.consultorio.citas.service.CitaService;
+import com.docquintero.consultorio.pacientes.model.Paciente;
+import com.docquintero.consultorio.pacientes.repo.PacienteRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -28,10 +30,17 @@ public class CitaDuplicidadIntegrationTest {
     @Autowired
     private CitaRepository citaRepository;
 
+    @Autowired
+    private PacienteRepository pacienteRepository;
+
+    private static final List<String> PACIENTES_TEST = List.of(
+            "paciente_carlos", "paciente_maria", "paciente_juan", "paciente_laura", "paciente_pedro", "paciente_andres");
+
     private List<String> citasCreadasIds = new ArrayList<>();
     private final String ODONTOLOGO_TEST = "doc_quintero_test";
 
-    private final LocalDateTime FECHA_BASE = LocalDate.now().plusDays(30).atTime(10, 0);
+    private final LocalDateTime FECHA_BASE = LocalDate.now().plusDays(7)
+            .with(java.time.temporal.TemporalAdjusters.next(java.time.DayOfWeek.WEDNESDAY)).atTime(10, 0);
 
     @BeforeEach
     void setUp() {
@@ -39,6 +48,8 @@ public class CitaDuplicidadIntegrationTest {
         citaRepository.findAll().stream()
                 .filter(c -> ODONTOLOGO_TEST.equals(c.getOdontologoId()))
                 .forEach(c -> citaRepository.deleteById(c.getId()));
+        PACIENTES_TEST.forEach(id -> pacienteRepository.save(Paciente.builder()
+                .id(id).firstName(id).lastName("Prueba").identificationNumber("TEST-" + id).build()));
     }
 
     @AfterEach
@@ -46,6 +57,7 @@ public class CitaDuplicidadIntegrationTest {
         citasCreadasIds.forEach(id -> {
             try { citaRepository.deleteById(id); } catch (Exception ignored) {}
         });
+        PACIENTES_TEST.forEach(pacienteRepository::deleteById);
     }
 
     @Test

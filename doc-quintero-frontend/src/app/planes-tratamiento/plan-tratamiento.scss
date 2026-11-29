@@ -1,3 +1,13 @@
 .treatment-table {
 
 }
+
+.table-scroll { overflow-x: auto; }
+.plan-card { margin-top: 1.5rem; }
+.plan-header, .plan-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.plan-header { margin-bottom: 1rem; }
+.plan-footer { margin-top: 1rem; }
+.estado { padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; background: #edf2f7; }
+.estado[data-estado="ACEPTADO"] { background: #e6fffa; color: #2c7a7b; }
+.estado[data-estado="FINALIZADO"] { background: #ebf8ff; color: #2b6cb0; }
+.estado[data-estado="CANCELADO"] { background: #fff5f5; color: #c53030; }

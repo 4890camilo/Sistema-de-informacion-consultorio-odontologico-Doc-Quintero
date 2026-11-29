@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentService } from '../../services/appointment.service';
 import { PatientService } from '../../services/patient.service';
+import { AgendaService, Odontologo } from '../../services/agenda.service';
 import { PatientResponse } from '../../models/patient.model';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -21,19 +22,25 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
   isLoadingForm = false;
   errorMessage = '';
   minDateTime: string = '';
+  odontologos: Odontologo[] = [];
+  fechaConsulta = '';
+  horasLibres: string[] = [];
+  consultandoDisponibilidad = false;
+  disponibilidadConsultada = false;
   private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
     private appointmentService: AppointmentService,
     private patientService: PatientService,
+    private agendaService: AgendaService,
     public router: Router,
     private route: ActivatedRoute
   ) {
     this.calculateMinDateTime();
     this.appointmentForm = this.fb.group({
       pacienteId: ['', Validators.required],
-      odontologoId: ['default_doc', Validators.required],
+      odontologoId: ['', Validators.required],
       fechaHora: ['', Validators.required],
       duracionMinutos: [30, Validators.required],
       duracionBloque: [30, Validators.required],
@@ -57,7 +64,58 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.calculateMinDateTime();
     this.loadPatients();
+    this.loadOdontologos();
     this.checkQueryParams();
+
+    this.appointmentForm.get('odontologoId')?.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => this.limpiarDisponibilidad());
+    this.appointmentForm.get('duracionBloque')?.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => this.limpiarDisponibilidad());
+  }
+
+  loadOdontologos(): void {
+    this.agendaService.listarOdontologos().pipe(takeUntil(this.destroy$)).subscribe({
+      next: (lista) => {
+        this.odontologos = lista;
+        if (lista.length === 1) {
+          this.appointmentForm.patchValue({ odontologoId: lista[0].id });
+        }
+      },
+      error: () => this.errorMessage = 'Error al cargar los odontólogos.'
+    });
+  }
+
+  limpiarDisponibilidad(): void {
+    this.horasLibres = [];
+    this.disponibilidadConsultada = false;
+  }
+
+  consultarDisponibilidad(): void {
+    const odontologoId = this.appointmentForm.value.odontologoId;
+    if (!odontologoId || !this.fechaConsulta) {
+      this.errorMessage = 'Seleccione el odontólogo y la fecha para consultar la disponibilidad.';
+      return;
+    }
+    this.errorMessage = '';
+    this.consultandoDisponibilidad = true;
+    const duracion = Number(this.appointmentForm.value.duracionBloque) || 30;
+    this.agendaService.disponibilidad(odontologoId, this.fechaConsulta, duracion)
+      .pipe(takeUntil(this.destroy$), finalize(() => { this.consultandoDisponibilidad = false; }))
+      .subscribe({
+        next: (horas) => { this.horasLibres = horas; this.disponibilidadConsultada = true; },
+        error: (err) => { this.errorMessage = err?.error?.message || 'No se pudo consultar la disponibilidad.'; }
+      });
+  }
+
+  elegirHora(isoLocal: string): void {
+    this.appointmentForm.patchValue({ fechaHora: isoLocal.substring(0, 16) });
+  }
+
+  esHoraElegida(isoLocal: string): boolean {
+    return this.appointmentForm.value.fechaHora === isoLocal.substring(0, 16);
+  }
+
+  onFechaConsulta(event: Event): void {
+    this.fechaConsulta = (event.target as HTMLInputElement).value;
+    this.limpiarDisponibilidad();
   }
 
   ngOnDestroy(): void {
@@ -94,7 +152,10 @@ export class CitaCreateComponent implements OnInit, OnDestroy {
         return;
       }
       this.isLoadingForm = true;
-      this.appointmentService.createAppointment(this.appointmentForm.value)
+      const v = this.appointmentForm.value;
+
+      const payload = { ...v, duracionBloque: Number(v.duracionBloque), duracionMinutos: Number(v.duracionBloque) };
+      this.appointmentService.createAppointment(payload)
         .pipe(
           takeUntil(this.destroy$),
           finalize(() => this.isLoadingForm = false)

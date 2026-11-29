@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { PatientRequest, PatientResponse, PatientListItem } from '../models/pati
   providedIn: 'root'
 })
 export class PatientService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/pacientes';
+  private apiUrl = `${environment.apiUrl}/pacientes`;
 
   constructor(private http: HttpClient) {}
 

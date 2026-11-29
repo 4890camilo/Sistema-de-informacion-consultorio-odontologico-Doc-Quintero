@@ -99,7 +99,8 @@ export class CitaEditComponent implements OnInit, OnDestroy {
             setTimeout(() => this.router.navigate(['/citas/list']), 1500);
           },
           error: (error: any) => {
-            this.errorMessage = 'Error al reprogramar la cita. Por favor intenta nuevamente.';
+
+            this.errorMessage = error?.error?.message || 'Error al reprogramar la cita. Por favor intenta nuevamente.';
             console.error('Error rescheduling appointment', error);
           }
         });

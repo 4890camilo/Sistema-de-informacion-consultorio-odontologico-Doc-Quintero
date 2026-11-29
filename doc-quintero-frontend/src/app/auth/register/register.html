@@ -12,8 +12,8 @@
     </div>
 
     <div class="card-header">
-      <h1>Crear cuenta</h1>
-      <p>Completa los datos para registrarte en el sistema</p>
+      <h1>Nuevo usuario</h1>
+      <p>Datos de la nueva cuenta. Solo un administrador puede crear usuarios.</p>
     </div>
 
     <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form" novalidate>
@@ -114,7 +114,7 @@
     </form>
 
     <div class="card-footer">
-      <p>¿Ya tienes una cuenta? <a routerLink="/auth/login">Iniciar sesión</a></p>
+      <p><a routerLink="/auth/usuarios">Volver a la lista de usuarios</a></p>
     </div>
 
   </div>

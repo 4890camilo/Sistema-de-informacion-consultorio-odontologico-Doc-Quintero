@@ -5,14 +5,26 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDate;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class ReporteSummary {
+    private LocalDate desde;
+    private LocalDate hasta;
+
     private long totalPacientes;
+
     private long totalCitas;
+
     private long citasCompletadas;
+
     private long citasCanceladas;
-    private double totalIngresosEstimados;
+    private long citasNoAsistio;
+
+    private long procedimientosRealizados;
+
+    private double ingresosProcedimientos;
 }

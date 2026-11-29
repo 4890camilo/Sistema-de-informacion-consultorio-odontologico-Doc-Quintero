@@ -11,7 +11,6 @@ export interface RangoSummary {
   atendidas: number;
   anuladas: number;
   pendientes: number;
-  ingresosEstimados: number;
 }
 
 @Component({
@@ -32,8 +31,7 @@ export class ReporteListComponent implements OnInit, OnDestroy {
     totalCitas: 0,
     atendidas: 0,
     anuladas: 0,
-    pendientes: 0,
-    ingresosEstimados: 0
+    pendientes: 0
   };
 
   filtroTipo: string = 'TODOS';
@@ -58,7 +56,6 @@ export class ReporteListComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.loadSystemKpis();
     this.generateReport();
   }
 
@@ -69,7 +66,8 @@ export class ReporteListComponent implements OnInit, OnDestroy {
 
   loadSystemKpis(): void {
     this.isLoadingKpis = true;
-    this.reportService.getReportSummary()
+    const { startDate, endDate } = this.reportForm.value;
+    this.reportService.getReportSummary(startDate, endDate)
       .pipe(takeUntil(this.destroy$), finalize(() => this.isLoadingKpis = false))
       .subscribe({
         next: (data) => {
@@ -87,6 +85,8 @@ export class ReporteListComponent implements OnInit, OnDestroy {
       this.errorMessage = '';
       this.successMessage = '';
       const { startDate, endDate } = this.reportForm.value;
+
+      this.loadSystemKpis();
 
       this.reportService.getAppointmentsReport(startDate, endDate)
         .pipe(
@@ -125,7 +125,7 @@ export class ReporteListComponent implements OnInit, OnDestroy {
     const total = this.filteredAppointments.length;
     const atendidas = this.filteredAppointments.filter(a => {
       const st = a.estado || a.status;
-      return st === 'ATENDIDA' || st === 'CONFIRMADA';
+      return st === 'ATENDIDA';
     }).length;
 
     const anuladas = this.filteredAppointments.filter(a => {
@@ -138,14 +138,11 @@ export class ReporteListComponent implements OnInit, OnDestroy {
       return st === 'RESERVADA' || st === 'PENDIENTE';
     }).length;
 
-    const ingresos = atendidas * 120000;
-
     this.rangoSummary = {
       totalCitas: total,
       atendidas: atendidas,
       anuladas: anuladas,
-      pendientes: pendientes,
-      ingresosEstimados: ingresos
+      pendientes: pendientes
     };
   }
 

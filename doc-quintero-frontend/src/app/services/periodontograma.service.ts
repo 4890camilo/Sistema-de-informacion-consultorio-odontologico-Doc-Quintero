@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { PeriodontogramaRequest, PeriodontogramaResponse } from '../models/perio
   providedIn: 'root'
 })
 export class PeriodontogramaService {
-  private baseUrl = 'https://doc-quintero-backend.onrender.com/api/historia-clinica';
+  private baseUrl = `${environment.apiUrl}/historia-clinica`;
 
   constructor(private http: HttpClient) {}
 
@@ -24,7 +25,7 @@ export class PeriodontogramaService {
     return this.http.post<PeriodontogramaResponse>(`${this.baseUrl}/${hcId}/periodontograma`, periodontograma);
   }
 
-  deletePeriodontograma(pid: string): Observable<void> {
-    return this.http.patch<void>(`https://doc-quintero-backend.onrender.com/api/historia-clinica/periodontograma/${pid}/anular`, {});
+  deletePeriodontograma(hcId: string, pid: string): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/${hcId}/periodontograma/${pid}/anular`, {});
   }
 }

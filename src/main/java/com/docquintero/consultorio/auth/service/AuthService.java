@@ -60,7 +60,7 @@ public class AuthService {
 
     public Usuario registerUser(RegisterRequest registerRequest) {
         if (usuarioRepository.existsByEmail(registerRequest.email())) {
-            throw new RuntimeException("Error: Email ya está en uso!");
+            throw new IllegalArgumentException("El correo ya está registrado en otra cuenta.");
         }
 
         Usuario user = Usuario.builder()

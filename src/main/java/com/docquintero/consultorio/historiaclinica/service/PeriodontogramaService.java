@@ -30,7 +30,7 @@ public class PeriodontogramaService implements IPeriodontogramaService {
     public PeriodontogramaResponse obtenerActual(String hcId) {
         return repo.findFirstByHistoriaClinicaIdAndActivoTrueOrderByVersionDesc(hcId)
                 .map(this::mapToResponse)
-                .orElseThrow(() -> new RuntimeException("No hay periodontograma activo"));
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "No hay periodontograma activo"));
     }
 
     @Override
@@ -64,8 +64,11 @@ public class PeriodontogramaService implements IPeriodontogramaService {
     }
 
     @Override
-    public void anularControl(String id) {
-        Periodontograma p = repo.findById(id).orElseThrow(() -> new RuntimeException("Periodontograma no encontrado"));
+    public void anularControl(String hcId, String id) {
+        Periodontograma p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Periodontograma no encontrado"));
+        if (hcId == null || !hcId.equals(p.getHistoriaClinicaId())) {
+            throw new IllegalArgumentException("El control periodontal no pertenece a la historia clínica indicada.");
+        }
         p.setActivo(false);
         repo.save(p);
     }

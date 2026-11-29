@@ -1,33 +1,26 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EvolucionRequest, EvolucionResponse, EvolucionListItem } from '../models/evolucion.model';
+import { EvolucionRequest, EvolucionResponse } from '../models/evolucion.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EvolucionService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/patient-evolution';
+  private baseUrl = `${environment.apiUrl}/historia-clinica`;
 
   constructor(private http: HttpClient) {}
 
-  getEvolucionesByPatientId(patientId: string): Observable<EvolucionListItem[]> {
-    return this.http.get<EvolucionListItem[]>(`${this.apiUrl}/patient/${patientId}`);
+  listar(hcId: string): Observable<EvolucionResponse[]> {
+    return this.http.get<EvolucionResponse[]>(`${this.baseUrl}/${hcId}/evoluciones`);
   }
 
-  getEvolucionById(id: string): Observable<EvolucionResponse> {
-    return this.http.get<EvolucionResponse>(`${this.apiUrl}/${id}`);
+  crear(hcId: string, evolucion: EvolucionRequest): Observable<EvolucionResponse> {
+    return this.http.post<EvolucionResponse>(`${this.baseUrl}/${hcId}/evoluciones`, evolucion);
   }
 
-  createEvolucion(evolucion: EvolucionRequest): Observable<EvolucionResponse> {
-    return this.http.post<EvolucionResponse>(this.apiUrl, evolucion);
-  }
-
-  updateEvolucion(id: string, evolucion: EvolucionRequest): Observable<EvolucionResponse> {
-    return this.http.put<EvolucionResponse>(`${this.apiUrl}/${id}`, evolucion);
-  }
-
-  deleteEvolucion(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  anular(hcId: string, evolucionId: string, motivo: string): Observable<EvolucionResponse> {
+    return this.http.patch<EvolucionResponse>(`${this.baseUrl}/${hcId}/evoluciones/${evolucionId}/anular`, { motivo });
   }
 }

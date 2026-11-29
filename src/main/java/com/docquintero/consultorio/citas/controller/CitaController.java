@@ -55,6 +55,16 @@ public class CitaController {
         return ResponseEntity.ok(service.listarPorRango(desdeLdt, hastaLdt));
     }
 
+    @GetMapping("/disponibilidad")
+    @Operation(summary = "Horas libres de un odontólogo en una fecha (HU-005)",
+            description = "Según su horario de atención y sus citas no anuladas. fecha en formato yyyy-MM-dd.")
+    public ResponseEntity<List<LocalDateTime>> disponibilidad(
+            @RequestParam String odontologoId,
+            @RequestParam @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate fecha,
+            @RequestParam(defaultValue = "30") int duracion) {
+        return ResponseEntity.ok(service.disponibilidad(odontologoId, fecha, duracion));
+    }
+
     @PostMapping
     @Operation(summary = "Crear cita")
     public ResponseEntity<CitaResponse> crear(@Valid @RequestBody CitaRequest request) {

@@ -34,8 +34,6 @@ export class RegisterComponent {
     const passwordStatus = this.registerForm.get('password')?.valid ? '✓' : '✗';
     const roleStatus = this.registerForm.get('role')?.valid ? '✓' : '✗';
 
-    this.errorMessage = `Email ${emailStatus} | Pass ${passwordStatus} | Rol ${roleStatus}`;
-
     if (this.registerForm.valid) {
       this.errorMessage = '';
       this.successMessage = '';
@@ -51,9 +49,9 @@ export class RegisterComponent {
         .pipe(finalize(() => { }))
         .subscribe({
           next: (response: any) => {
-            this.successMessage = response?.message || 'Registro exitoso. Ingresa para continuar.';
+            this.successMessage = 'Usuario creado correctamente.';
             this.errorMessage = '';
-            setTimeout(() => this.router.navigate(['/auth/login']), 2000);
+            setTimeout(() => this.router.navigate(['/auth/usuarios']), 1500);
           },
           error: (error: any) => {
             console.error('Register request error:', error);

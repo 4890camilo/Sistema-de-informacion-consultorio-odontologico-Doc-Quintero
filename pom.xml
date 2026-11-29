@@ -102,6 +102,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
+
                     <excludes>
                         <exclude>
                             <groupId>org.projectlombok</groupId>
@@ -128,8 +129,6 @@
                     <excludes>
                         <exclude>**/model/**</exclude>
                         <exclude>**/dto/**</exclude>
-                        <exclude>**/config/**</exclude>
-                        <exclude>**/security/**</exclude>
                         <exclude>**/*Application.*</exclude>
                     </excludes>
                 </configuration>

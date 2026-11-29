@@ -11,11 +11,13 @@ import { takeUntil, finalize } from 'rxjs/operators';
 
 import { PatientHeaderComponent } from '../patient-header/patient-header';
 import { OdontogramaInteractiveComponent } from '../odontograma-interactive/odontograma-interactive';
+import { EvolucionListComponent } from '../evoluciones/evolucion-list';
+import { DocumentoListComponent } from '../documentos/documento-list';
 
 @Component({
   selector: 'app-historia-edit',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule, PatientHeaderComponent, OdontogramaInteractiveComponent],
+  imports: [ReactiveFormsModule, CommonModule, PatientHeaderComponent, OdontogramaInteractiveComponent, EvolucionListComponent, DocumentoListComponent],
   templateUrl: './historia-edit.html',
   styleUrl: './historia-edit.scss',
 })

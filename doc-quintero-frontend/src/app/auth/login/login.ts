@@ -45,13 +45,17 @@ export class LoginComponent {
             } else if (roles.includes('AUXILIAR')) {
               this.router.navigate(['/citas/list']);
             } else if (roles.includes('ODONTOLOGO')) {
-              this.router.navigate(['/historiaclinica/list']);
+
+              this.router.navigate(['/citas/semanal']);
             } else {
               this.router.navigate(['/pacientes/list']);
             }
           },
           error: (error) => {
-            this.errorMessage = 'Credenciales inválidas. Inténtalo de nuevo.';
+
+            this.errorMessage = error?.status === 403 && error?.error?.message
+              ? error.error.message
+              : 'Credenciales inválidas. Inténtalo de nuevo.';
           }
         });
     }

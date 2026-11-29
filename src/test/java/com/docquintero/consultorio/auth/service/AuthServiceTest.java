@@ -127,7 +127,7 @@ class AuthServiceTest {
 
         RegisterRequest request = new RegisterRequest("admin@docquintero.com", "Password123!", "Admin", Set.of(Rol.ADMINISTRADOR));
         RuntimeException ex = assertThrows(RuntimeException.class, () -> authService.registerUser(request));
-        assertTrue(ex.getMessage().contains("Email ya está en uso"));
+        assertTrue(ex.getMessage().contains("El correo ya está registrado"));
         verify(usuarioRepository, never()).save(any(Usuario.class));
     }
 

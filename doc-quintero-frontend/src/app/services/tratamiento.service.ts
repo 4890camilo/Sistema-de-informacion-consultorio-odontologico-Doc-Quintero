@@ -1,33 +1,30 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { TratamientoRequest, TratamientoResponse, TratamientoListItem } from '../models/tratamiento.model';
+import { EstadoPlan, PlanTratamiento, PlanTratamientoRequest } from '../models/tratamiento.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TratamientoService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/planes-tratamiento';
+  private apiUrl = `${environment.apiUrl}/planes-tratamiento`;
 
   constructor(private http: HttpClient) {}
 
-  getTratamientosByPatientId(patientId: string): Observable<TratamientoListItem[]> {
-    return this.http.get<TratamientoListItem[]>(`${this.apiUrl}/patient/${patientId}`);
+  listarPorPaciente(pacienteId: string): Observable<PlanTratamiento[]> {
+    return this.http.get<PlanTratamiento[]>(`${this.apiUrl}/paciente/${pacienteId}`);
   }
 
-  getTratamientoById(id: string): Observable<TratamientoResponse> {
-    return this.http.get<TratamientoResponse>(`${this.apiUrl}/${id}`);
+  crear(plan: PlanTratamientoRequest): Observable<PlanTratamiento> {
+    return this.http.post<PlanTratamiento>(this.apiUrl, plan);
   }
 
-  createTratamiento(tratamiento: TratamientoRequest): Observable<TratamientoResponse> {
-    return this.http.post<TratamientoResponse>(this.apiUrl, tratamiento);
+  cambiarEstado(id: string, estado: EstadoPlan): Observable<PlanTratamiento> {
+    return this.http.patch<PlanTratamiento>(`${this.apiUrl}/${id}/estado`, { estado });
   }
 
-  updateTratamiento(id: string, tratamiento: TratamientoRequest): Observable<TratamientoResponse> {
-    return this.http.put<TratamientoResponse>(`${this.apiUrl}/${id}`, tratamiento);
-  }
-
-  deleteTratamiento(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  marcarRealizada(id: string, indice: number): Observable<PlanTratamiento> {
+    return this.http.patch<PlanTratamiento>(`${this.apiUrl}/${id}/prestaciones/${indice}/realizar`, {});
   }
 }

@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { MedicalHistoryRequest, MedicalHistoryResponse, MedicalHistoryListItem }
   providedIn: 'root'
 })
 export class MedicalHistoryService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/historia-clinica';
+  private apiUrl = `${environment.apiUrl}/historia-clinica`;
 
   constructor(private http: HttpClient) {}
 

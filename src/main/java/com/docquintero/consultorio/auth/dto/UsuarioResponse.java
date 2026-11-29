@@ -21,4 +21,16 @@ public class UsuarioResponse {
     private boolean active;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    public static UsuarioResponse from(com.docquintero.consultorio.auth.model.Usuario u) {
+        return UsuarioResponse.builder()
+                .id(u.getId())
+                .email(u.getEmail())
+                .nombre(u.getNombre())
+                .roles(u.getRoles())
+                .active(u.isActive())
+                .createdAt(u.getCreatedAt())
+                .updatedAt(u.getUpdatedAt())
+                .build();
+    }
 }

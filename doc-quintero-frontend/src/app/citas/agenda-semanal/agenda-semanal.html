@@ -20,7 +20,7 @@
           <option *ngFor="let doc of odontologos" [value]="doc.id">{{ doc.nombre }}</option>
         </select>
       </div>
-      <button class="btn-nueva-cita" routerLink="/citas/create">
+      <button *ngIf="puedeAgendar" class="btn-nueva-cita" routerLink="/citas/create">
         + Agendar Cita
       </button>
     </div>
@@ -144,6 +144,16 @@
             {{ selectedAppointment.estado || selectedAppointment.status }}
           </span>
         </div>
+        <div class="modal-row" *ngIf="(selectedAppointment.estado || selectedAppointment.status) !== 'ANULADA'">
+          <span class="label">Cambiar estado:</span>
+          <span class="val" style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+            <select [(ngModel)]="nuevoEstado" aria-label="Nuevo estado">
+              <option value="">Seleccione...</option>
+              <option *ngFor="let e of estadosDisponibles" [value]="e.valor">{{ e.etiqueta }}</option>
+            </select>
+            <button type="button" class="btn btn-secondary" [disabled]="!nuevoEstado" (click)="cambiarEstado(selectedAppointment.id)">Aplicar</button>
+          </span>
+        </div>
         <div class="modal-row" *ngIf="selectedAppointment.notas || selectedAppointment.notes">
           <span class="label">Notas:</span>
           <span class="val">{{ selectedAppointment.notas || selectedAppointment.notes }}</span>
@@ -155,13 +165,13 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-secondary" (click)="irHistoriaClinica(selectedAppointment.pacienteId)">
+        <button *ngIf="puedeVerClinica" class="btn btn-secondary" (click)="irHistoriaClinica(selectedAppointment.pacienteId)">
           📋 Historia Clínica
         </button>
-        <button class="btn btn-primary" (click)="reprogramarCita(selectedAppointment.id)">
+        <button *ngIf="puedeAgendar" class="btn btn-primary" (click)="reprogramarCita(selectedAppointment.id)">
           🗓️ Reprogramar
         </button>
-        <button class="btn btn-danger" (click)="cancelarCita(selectedAppointment.id)">
+        <button *ngIf="puedeAgendar" class="btn btn-danger" (click)="cancelarCita(selectedAppointment.id)">
           ❌ Anular
         </button>
       </div>

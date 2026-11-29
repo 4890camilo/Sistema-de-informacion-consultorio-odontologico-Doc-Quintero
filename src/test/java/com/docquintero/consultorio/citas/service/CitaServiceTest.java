@@ -32,6 +32,9 @@ class CitaServiceTest {
     @Mock
     private PacienteRepository pacienteRepo;
 
+    @Mock
+    private HorarioService horarioService;
+
     @InjectMocks
     private CitaService service;
 
@@ -40,6 +43,8 @@ class CitaServiceTest {
 
     @BeforeEach
     void setUp() {
+
+        lenient().when(horarioService.estaDentroDeHorario(any(), any(), any())).thenReturn(true);
         cita = Cita.builder()
                 .id("cita1")
                 .pacienteId("pac1")
@@ -94,6 +99,7 @@ class CitaServiceTest {
     void testCrearCita() {
         when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of());
         when(repo.save(any(Cita.class))).thenReturn(cita);
+        when(pacienteRepo.existsById("pac1")).thenReturn(true);
         when(pacienteRepo.findById("pac1")).thenReturn(Optional.of(paciente));
 
         CitaRequest request = new CitaRequest(
@@ -112,6 +118,7 @@ class CitaServiceTest {
     void testCrearCitaConflictoHorario() {
 
         when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of(cita));
+        when(pacienteRepo.existsById("pac2")).thenReturn(true);
 
         CitaRequest intentoDuplicado = new CitaRequest(
                 "pac2", "odo1", cita.getFechaHora().plusMinutes(15),
@@ -157,6 +164,128 @@ class CitaServiceTest {
                 () -> service.reprogramar("cita1", fechaPasada));
         assertTrue(ex.getMessage().contains("No se permite reprogramar citas a fechas u horas anteriores a la actual"));
         verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testCrearCitaPacienteInexistente() {
+        when(pacienteRepo.existsById("fantasma")).thenReturn(false);
+
+        CitaRequest request = new CitaRequest(
+                "fantasma", "odo1", cita.getFechaHora(),
+                30, 30, TipoCita.CONSULTA_GENERAL, "Notas", "", false
+        );
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.crear(request));
+        assertTrue(ex.getMessage().contains("El paciente indicado no existe"));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testReprogramarConflictoHorario() {
+        Cita otra = Cita.builder()
+                .id("cita2").pacienteId("pac2").odontologoId("odo1")
+                .fechaHora(cita.getFechaHora().plusDays(1))
+                .duracionMinutos(30).duracionBloque(30)
+                .tipo(TipoCita.CONSULTA_GENERAL).estado(EstadoCita.RESERVADA)
+                .build();
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of(otra));
+
+        LocalDateTime nuevaFecha = otra.getFechaHora().plusMinutes(15);
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.reprogramar("cita1", nuevaFecha));
+        assertTrue(ex.getMessage().contains("Conflicto de horario"));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testReprogramarNoChocaConsigoMisma() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of(cita));
+        when(repo.save(any(Cita.class))).thenReturn(cita);
+        when(pacienteRepo.findById("pac1")).thenReturn(Optional.of(paciente));
+
+        CitaResponse response = service.reprogramar("cita1", cita.getFechaHora().plusMinutes(15));
+
+        assertNotNull(response);
+        verify(repo, times(1)).save(cita);
+    }
+
+    @Test
+    void testActualizarCitaConflictoHorario() {
+        Cita otra = Cita.builder()
+                .id("cita2").pacienteId("pac2").odontologoId("odo2")
+                .fechaHora(cita.getFechaHora().plusHours(1))
+                .duracionMinutos(30).duracionBloque(30)
+                .tipo(TipoCita.CONSULTA_GENERAL).estado(EstadoCita.RESERVADA)
+                .build();
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of(otra));
+
+        CitaRequest updateReq = new CitaRequest(
+                "pac1", "odo2", otra.getFechaHora(),
+                30, 30, TipoCita.CONSULTA_GENERAL, "Notas", "", false
+        );
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.actualizar("cita1", updateReq));
+        assertTrue(ex.getMessage().contains("Conflicto de horario"));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testNoSeCambiaElEstadoDeUnaCitaAnulada() {
+        cita.setEstado(EstadoCita.ANULADA);
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+
+        assertThrows(IllegalArgumentException.class, () -> service.cambiarEstado("cita1",
+                new com.docquintero.consultorio.citas.dto.CitaEstadoRequest(EstadoCita.ATENDIDA, null)));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testCrearCitaFueraDeHorario() {
+        when(pacienteRepo.existsById("pac1")).thenReturn(true);
+        when(horarioService.estaDentroDeHorario(any(), any(), any())).thenReturn(false);
+
+        CitaRequest request = new CitaRequest(
+                "pac1", "odo1", cita.getFechaHora(),
+                30, 30, TipoCita.CONSULTA_GENERAL, "Notas", "", false
+        );
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> service.crear(request));
+        assertTrue(ex.getMessage().contains("fuera del horario"));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testReprogramarFueraDeHorario() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(horarioService.estaDentroDeHorario(any(), any(), any())).thenReturn(false);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.reprogramar("cita1", cita.getFechaHora().plusDays(1)));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testDisponibilidadExcluyeHorasOcupadas() {
+        java.time.LocalDate fecha = java.time.LocalDate.now().plusDays(10);
+        when(horarioService.franjasDe("odo1")).thenReturn(List.of(
+                new com.docquintero.consultorio.citas.model.HorarioAtencion.Franja(
+                        fecha.getDayOfWeek(), java.time.LocalTime.of(8, 0), java.time.LocalTime.of(10, 0))));
+        Cita ocupada = Cita.builder().id("c9").odontologoId("odo1").estado(EstadoCita.RESERVADA)
+                .fechaHora(fecha.atTime(9, 0)).duracionBloque(30).build();
+        Cita anulada = Cita.builder().id("c10").odontologoId("odo1").estado(EstadoCita.ANULADA)
+                .fechaHora(fecha.atTime(8, 0)).duracionBloque(30).build();
+        Cita otroDoctor = Cita.builder().id("c11").odontologoId("odo2").estado(EstadoCita.RESERVADA)
+                .fechaHora(fecha.atTime(8, 30)).duracionBloque(30).build();
+        when(repo.findByFechaHoraBetween(any(), any())).thenReturn(List.of(ocupada, anulada, otroDoctor));
+
+        List<LocalDateTime> libres = service.disponibilidad("odo1", fecha, 30);
+
+        List<String> horas = libres.stream().map(t -> t.toLocalTime().toString()).toList();
+        assertEquals(List.of("08:00", "08:15", "08:30", "09:30"), horas);
     }
 
     @Test

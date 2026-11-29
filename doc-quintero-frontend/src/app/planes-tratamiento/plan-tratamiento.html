@@ -1,14 +1,20 @@
 <div class="page-container">
   <div class="page-header">
     <div class="page-header-text">
-      <h1>Nuevo Plan de Tratamiento</h1>
-      <p>Presupuesto y Planificación Clínica</p>
+      <h1>Planes de Tratamiento</h1>
+      <p>Presupuesto y registro de procedimientos realizados</p>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+      <button type="button" class="btn btn-secondary" (click)="volver()">Volver a la historia clínica</button>
+      <button type="button" class="btn btn-primary" *ngIf="!mostrarFormulario" (click)="abrirFormulario()">Nuevo plan</button>
     </div>
   </div>
 
-  <div class="form-container" style="max-width: 1000px;">
-    <form [formGroup]="planForm" (ngSubmit)="onSubmit()" class="clinical-form">
+  <div class="alert alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="alert alert-success" *ngIf="successMessage">{{ successMessage }}</div>
 
+  <div class="form-container" style="max-width: 1000px;" *ngIf="mostrarFormulario">
+    <form [formGroup]="planForm" (ngSubmit)="guardar()" class="clinical-form">
       <div class="form-section">
         <div class="field-group">
           <label>Nombre del Plan *</label>
@@ -17,62 +23,101 @@
       </div>
 
       <div class="form-section">
-        <h3>Detalle de Prestaciones</h3>
-        <table class="treatment-table">
-          <thead>
-            <tr>
-              <th>Procedimiento</th>
-              <th width="150">Valor</th>
-              <th>Observaciones</th>
-              <th width="50"></th>
-            </tr>
-          </thead>
-          <tbody formArrayName="prestaciones">
-            <tr *ngFor="let p of prestaciones.controls; let i=index" [formGroupName]="i">
-              <td>
-                <select formControlName="codigo" (change)="onProcedimientoChange(i)">
-                  <option value="">Seleccione...</option>
-                  <option *ngFor="let item of procedimientosDisponibles" [value]="item.codigo">
-                    {{ item.nombre }}
-                  </option>
-                </select>
-              </td>
-              <td>
-                <input type="number" formControlName="valor" (input)="calcularTotal()">
-              </td>
-              <td>
-                <input type="text" formControlName="observaciones">
-              </td>
-              <td>
-                <button type="button" class="btn-icon-error" (click)="removePrestacion(i)">&times;</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <button type="button" class="btn btn-secondary mt-4" (click)="addPrestacion()">
-          + Agregar Procedimiento
-        </button>
+        <h3>Procedimientos</h3>
+        <div class="table-scroll">
+          <table class="treatment-table">
+            <thead>
+              <tr>
+                <th>Procedimiento</th>
+                <th>Nombre *</th>
+                <th width="90">Pieza</th>
+                <th width="140">Valor *</th>
+                <th>Observaciones</th>
+                <th width="40"></th>
+              </tr>
+            </thead>
+            <tbody formArrayName="prestaciones">
+              <tr *ngFor="let p of prestaciones.controls; let i = index" [formGroupName]="i">
+                <td>
+                  <select formControlName="codigo" (change)="onProcedimientoChange(i)">
+                    <option value="">Otro / manual</option>
+                    <option *ngFor="let item of procedimientosDisponibles" [value]="item.codigo">{{ item.nombre }}</option>
+                  </select>
+                </td>
+                <td><input type="text" formControlName="nombre"></td>
+                <td><input type="text" formControlName="piezaDental" placeholder="16"></td>
+                <td><input type="number" min="0" formControlName="valor"></td>
+                <td><input type="text" formControlName="observaciones"></td>
+                <td><button type="button" class="btn-icon-error" (click)="removePrestacion(i)" title="Quitar">&times;</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-secondary mt-4" (click)="addPrestacion()">+ Agregar procedimiento</button>
       </div>
 
       <div class="form-section budget-summary">
+        <div class="summary-row"><span>Subtotal:</span><span>$ {{ subtotal | number:'1.0-0' }}</span></div>
         <div class="summary-row">
-          <span>Descuento Aplicado:</span>
-          <input type="number" formControlName="descuento" (input)="calcularTotal()">
+          <span>Descuento:</span>
+          <input type="number" min="0" formControlName="descuento">
         </div>
-        <div class="summary-row total">
-          <span>TOTAL FINAL:</span>
-          <span>$ {{ planForm.get('totalFinal')?.value | number }}</span>
-        </div>
+        <div class="summary-row total"><span>TOTAL:</span><span>$ {{ totalFinal | number:'1.0-0' }}</span></div>
       </div>
 
       <div class="form-actions">
-        <button type="button" class="btn btn-secondary" (click)="router.navigate(['/pacientes/list'])">Cancelar</button>
-        <button type="submit" class="btn btn-primary" [disabled]="isLoading">
-          <span *ngIf="!isLoading">Crear Plan y Presupuesto</span>
-          <span *ngIf="isLoading" class="spinner"></span>
+        <button type="button" class="btn btn-secondary" (click)="mostrarFormulario = false" [disabled]="guardando">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="planForm.invalid || prestaciones.length === 0 || guardando">
+          {{ guardando ? 'Guardando...' : 'Crear plan y presupuesto' }}
         </button>
       </div>
     </form>
+  </div>
+
+  <p *ngIf="cargando">Cargando planes...</p>
+  <p *ngIf="!cargando && planes.length === 0 && !mostrarFormulario">Este paciente aún no tiene planes de tratamiento.</p>
+
+  <div class="form-container plan-card" style="max-width: 1000px;" *ngFor="let plan of planes">
+    <div class="plan-header">
+      <div>
+        <h3 style="margin: 0;">{{ plan.nombre }}</h3>
+        <small>Creado el {{ plan.createdAt | date:'dd/MM/yyyy' }} por {{ plan.profesionalEmail }}</small>
+      </div>
+      <span class="estado" [attr.data-estado]="plan.estado">{{ etiquetasEstado[plan.estado] }}</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="treatment-table">
+        <thead>
+          <tr><th>Procedimiento</th><th>Pieza</th><th>Valor</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of plan.prestaciones; let i = index">
+            <td>{{ p.nombre }}<div *ngIf="p.observaciones"><small>{{ p.observaciones }}</small></div></td>
+            <td>{{ p.piezaDental || '—' }}</td>
+            <td>$ {{ p.valor | number:'1.0-0' }}</td>
+            <td>
+              {{ etiquetasEstado[p.estado] }}
+              <div *ngIf="p.estado === 'REALIZADA'"><small>{{ p.fechaRealizacion | date:'dd/MM/yyyy' }} · cobrado $ {{ p.valorCobrado | number:'1.0-0' }}</small></div>
+            </td>
+            <td style="text-align: right;">
+              <button type="button" class="btn btn-secondary" *ngIf="plan.estado === 'ACEPTADO' && p.estado === 'PENDIENTE'"
+                      (click)="marcarRealizada(plan, i)">Marcar realizado</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="plan-footer">
+      <div>
+        Subtotal $ {{ plan.presupuestoTotal | number:'1.0-0' }} · Descuento $ {{ plan.descuento | number:'1.0-0' }} ·
+        <strong>Total $ {{ plan.totalFinal | number:'1.0-0' }}</strong>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button type="button" class="btn btn-primary" *ngIf="plan.estado === 'BORRADOR'" (click)="cambiarEstado(plan, 'ACEPTADO')">Paciente aceptó</button>
+        <button type="button" class="btn btn-secondary" *ngIf="plan.estado === 'BORRADOR' || plan.estado === 'ACEPTADO'" (click)="cambiarEstado(plan, 'CANCELADO')">Cancelar plan</button>
+      </div>
+    </div>
   </div>
 </div>

@@ -83,11 +83,11 @@
               </td>
               <td style="text-align: right;">
                 <div class="table-actions" style="justify-content: flex-end; gap: 0.4rem;">
-                  <button class="btn-action cita" (click)="agendarCita(patient.id!)" title="Agendar Cita">
+                  <button *ngIf="puedeAgendar" class="btn-action cita" (click)="agendarCita(patient.id!)" title="Agendar Cita">
                     📅 Agendar Cita
                   </button>
 
-                  <button class="btn-action hc" (click)="verHistoriaClinica(patient.id!)" title="Historia Clínica">
+                  <button *ngIf="puedeVerClinica" class="btn-action hc" (click)="verHistoriaClinica(patient.id!)" title="Historia Clínica">
                     📋 Historia Clínica
                   </button>
 
@@ -95,7 +95,7 @@
                     Editar
                   </button>
 
-                  <button class="btn-icon btn-icon-delete" (click)="confirmDelete(patient.id!, patient.firstName + ' ' + patient.lastName)" title="Eliminar paciente">
+                  <button *ngIf="esAdmin" class="btn-icon btn-icon-delete" (click)="confirmDelete(patient.id!, patient.firstName + ' ' + patient.lastName)" title="Eliminar paciente">
                     &times;
                   </button>
                 </div>

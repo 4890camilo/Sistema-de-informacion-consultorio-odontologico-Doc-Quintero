@@ -14,11 +14,15 @@ export interface AppointmentReportItem {
 }
 
 export interface ReportSummary {
+  desde: string;
+  hasta: string;
   totalPacientes: number;
   totalCitas: number;
   citasCompletadas: number;
   citasCanceladas: number;
-  totalIngresosEstimados: number;
+  citasNoAsistio: number;
+  procedimientosRealizados: number;
+  ingresosProcedimientos: number;
 }
 
 export interface ReportFilter {

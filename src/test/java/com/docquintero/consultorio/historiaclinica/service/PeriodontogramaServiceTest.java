@@ -125,7 +125,7 @@ class PeriodontogramaServiceTest {
         when(repo.findById("perio1")).thenReturn(Optional.of(periodontograma));
         when(repo.save(any(Periodontograma.class))).thenReturn(periodontograma);
 
-        service.anularControl("perio1");
+        service.anularControl("hc1", "perio1");
 
         assertFalse(periodontograma.isActivo());
         verify(repo, times(1)).save(periodontograma);
@@ -135,7 +135,16 @@ class PeriodontogramaServiceTest {
     void testAnularControlNoExiste() {
         when(repo.findById("none")).thenReturn(Optional.empty());
 
-        assertThrows(RuntimeException.class, () -> service.anularControl("none"));
+        assertThrows(RuntimeException.class, () -> service.anularControl("hc1", "none"));
+        verify(repo, never()).save(any(Periodontograma.class));
+    }
+
+    @Test
+    void testAnularControlDeOtraHistoria() {
+        when(repo.findById("perio1")).thenReturn(Optional.of(periodontograma));
+
+        assertThrows(IllegalArgumentException.class, () -> service.anularControl("hc-ajena", "perio1"));
+        assertTrue(periodontograma.isActivo());
         verify(repo, never()).save(any(Periodontograma.class));
     }
 }

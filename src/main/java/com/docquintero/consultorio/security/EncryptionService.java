@@ -82,6 +82,32 @@ public class EncryptionService {
         return value;
     }
 
+    public byte[] encryptBytes(byte[] plain) {
+        try {
+            byte[] iv = new byte[IV_LENGTH];
+            random.nextBytes(iv);
+            Cipher cipher = Cipher.getInstance(TRANSFORMATION);
+            cipher.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(TAG_LENGTH_BITS, iv));
+            byte[] cipherText = cipher.doFinal(plain);
+            return ByteBuffer.allocate(iv.length + cipherText.length).put(iv).put(cipherText).array();
+        } catch (Exception e) {
+            throw new IllegalStateException("No fue posible cifrar el archivo", e);
+        }
+    }
+
+    public byte[] decryptBytes(byte[] data) {
+        try {
+            if (data == null || data.length <= IV_LENGTH) {
+                throw new IllegalArgumentException("Contenido cifrado inválido");
+            }
+            Cipher cipher = Cipher.getInstance(TRANSFORMATION);
+            cipher.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(TAG_LENGTH_BITS, data, 0, IV_LENGTH));
+            return cipher.doFinal(data, IV_LENGTH, data.length - IV_LENGTH);
+        } catch (Exception e) {
+            throw new IllegalStateException("No fue posible descifrar el archivo", e);
+        }
+    }
+
     public boolean isEncrypted(String value) {
         return value != null && (value.startsWith(PREFIX) || value.startsWith(LEGACY_PREFIX));
     }

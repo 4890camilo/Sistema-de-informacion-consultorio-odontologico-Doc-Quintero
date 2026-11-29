@@ -1,5 +1,6 @@
 package com.docquintero.consultorio.security;
 
+import com.docquintero.consultorio.historiaclinica.model.Evolucion;
 import com.docquintero.consultorio.historiaclinica.model.HistoriaClinica;
 import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,21 +21,13 @@ public class MongoCsfleEventListener extends AbstractMongoEventListener<Object> 
     public void onBeforeSave(BeforeSaveEvent<Object> event) {
         Document document = event.getDocument();
         Object source = event.getSource();
+        if (document == null) return;
 
-        if (source instanceof HistoriaClinica hc && document != null) {
-            Document anamnesisDoc = (Document) document.get("anamnesis");
-            if (anamnesisDoc != null && hc.getAnamnesis() != null) {
-                Field[] fields = hc.getAnamnesis().getClass().getDeclaredFields();
-                for (Field field : fields) {
-                    if (field.isAnnotationPresent(EncryptedField.class)) {
-                        String fieldName = field.getName();
-                        Object val = anamnesisDoc.get(fieldName);
-                        if (val instanceof String strVal) {
-                            anamnesisDoc.put(fieldName, encryptionService.encrypt(strVal));
-                        }
-                    }
-                }
-            }
+        if (source instanceof HistoriaClinica hc && hc.getAnamnesis() != null
+                && document.get("anamnesis") instanceof Document anamnesisDoc) {
+            cifrarCampos(hc.getAnamnesis().getClass(), anamnesisDoc);
+        } else if (source instanceof Evolucion) {
+            cifrarCampos(Evolucion.class, document);
         }
     }
 
@@ -42,18 +35,31 @@ public class MongoCsfleEventListener extends AbstractMongoEventListener<Object> 
     public void onAfterConvert(AfterConvertEvent<Object> event) {
         Object source = event.getSource();
         if (source instanceof HistoriaClinica hc && hc.getAnamnesis() != null) {
-            Field[] fields = hc.getAnamnesis().getClass().getDeclaredFields();
-            for (Field field : fields) {
-                if (field.isAnnotationPresent(EncryptedField.class)) {
-                    field.setAccessible(true);
-                    try {
-                        Object val = field.get(hc.getAnamnesis());
-                        if (val instanceof String strVal) {
-                            field.set(hc.getAnamnesis(), encryptionService.decrypt(strVal));
-                        }
-                    } catch (IllegalAccessException ignored) {
-                    }
+            descifrarCampos(hc.getAnamnesis());
+        } else if (source instanceof Evolucion evolucion) {
+            descifrarCampos(evolucion);
+        }
+    }
+
+    private void cifrarCampos(Class<?> tipo, Document document) {
+        for (Field field : tipo.getDeclaredFields()) {
+            if (field.isAnnotationPresent(EncryptedField.class)
+                    && document.get(field.getName()) instanceof String valor) {
+                document.put(field.getName(), encryptionService.encrypt(valor));
+            }
+        }
+    }
+
+    private void descifrarCampos(Object objeto) {
+        for (Field field : objeto.getClass().getDeclaredFields()) {
+            if (!field.isAnnotationPresent(EncryptedField.class)) continue;
+            field.setAccessible(true);
+            try {
+                if (field.get(objeto) instanceof String valor) {
+                    field.set(objeto, encryptionService.decrypt(valor));
                 }
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException("No se pudo descifrar el campo " + field.getName(), e);
             }
         }
     }

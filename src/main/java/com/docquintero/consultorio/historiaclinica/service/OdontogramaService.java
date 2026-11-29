@@ -29,7 +29,7 @@ public class OdontogramaService implements IOdontogramaService {
     public OdontogramaResponse obtenerActual(String hcId) {
         return repo.findFirstByHistoriaClinicaIdAndActivoTrueOrderByVersionDesc(hcId)
                 .map(this::mapToResponse)
-                .orElseThrow(() -> new RuntimeException("No hay odontograma activo para esta historia clínica"));
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "No hay odontograma activo para esta historia clínica"));
     }
 
     @Override
@@ -54,7 +54,7 @@ public class OdontogramaService implements IOdontogramaService {
 
     @Override
     public void anularVersion(String id) {
-        Odontograma o = repo.findById(id).orElseThrow(() -> new RuntimeException("Odontograma no encontrado"));
+        Odontograma o = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Odontograma no encontrado"));
         o.setActivo(false);
         repo.save(o);
     }

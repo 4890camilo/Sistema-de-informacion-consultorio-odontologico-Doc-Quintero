@@ -1,30 +1,39 @@
-export type TreatmentStatus = 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
-export type TreatmentType = 'PROPHYLAXIS' | 'CLEANING' | 'FILLING' | 'ROOT_CANAL' | 'EXTRACTION' | 'IMPLANT' | 'ORTHODONTICS' | 'WHITENING' | 'OTHER';
+export type EstadoPlan = 'BORRADOR' | 'ACEPTADO' | 'FINALIZADO' | 'CANCELADO';
+export type EstadoPrestacion = 'PENDIENTE' | 'REALIZADA' | 'CANCELADA';
 
-export interface TratamientoRequest {
-  patientId: string;
-  type: TreatmentType;
-  description: string;
-  tooth?: number;
-  startDate: string;
-  estimatedEndDate?: string;
-  status: TreatmentStatus;
-  cost?: number;
-  notes?: string;
+export interface PrestacionRequest {
+  codigo?: string;
+  nombre: string;
+  piezaDental?: string;
+  valor: number;
+  observaciones?: string;
 }
 
-export interface TratamientoResponse extends TratamientoRequest {
+export interface PlanTratamientoRequest {
+  pacienteId: string;
+  nombre: string;
+  prestaciones: PrestacionRequest[];
+  descuento: number;
+}
+
+export interface Prestacion extends PrestacionRequest {
+  valorCobrado: number | null;
+  estado: EstadoPrestacion;
+  fechaRealizacion: string | null;
+  realizadaPor: string | null;
+}
+
+export interface PlanTratamiento {
   id: string;
+  pacienteId: string;
+  profesionalEmail: string;
+  nombre: string;
+  prestaciones: Prestacion[];
+  presupuestoTotal: number;
+  descuento: number;
+  totalFinal: number;
+  estado: EstadoPlan;
+  fechaInicio: string | null;
   createdAt: string;
   updatedAt: string;
-  endDate?: string;
-}
-
-export interface TratamientoListItem {
-  id: string;
-  type: TreatmentType;
-  description: string;
-  status: TreatmentStatus;
-  startDate: string;
-  tooth?: number;
 }

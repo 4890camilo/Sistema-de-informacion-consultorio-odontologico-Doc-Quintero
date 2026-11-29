@@ -26,6 +26,9 @@ import java.util.Arrays;
 @Configuration
 public class SecurityConfig {
 
+    @org.springframework.beans.factory.annotation.Value("${app.cors.allowed-origins}")
+    private String allowedOrigins;
+
     @Autowired
     private UserDetailsService userDetailsService;
 
@@ -56,7 +59,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(Arrays.asList("*"));
+
+        configuration.setAllowedOrigins(Arrays.stream(allowedOrigins.split(","))
+                .map(String::trim).filter(o -> !o.isEmpty()).toList());
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(Arrays.asList("*"));
         configuration.setAllowCredentials(true);
@@ -76,9 +81,27 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
 
                         .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-
-                        .requestMatchers(HttpMethod.POST, "/api/auth/register").hasAnyRole("ADMINISTRADOR", "ADMIN")
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html", "/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/api/auth/register").hasAnyRole(Roles.ADMIN)
+                        .requestMatchers("/api/usuarios/**").hasAnyRole(Roles.ADMIN)
+                        .requestMatchers("/api/reportes/**").hasAnyRole(Roles.ADMIN)
+
+                        .requestMatchers("/api/historia-clinica/**", "/api/planes-tratamiento/**",
+                                "/api/documentos/**", "/api/documentos-clinicos/**").hasAnyRole(Roles.CLINICO)
+
+                        .requestMatchers(HttpMethod.DELETE, "/api/pacientes/**").hasAnyRole(Roles.ADMIN)
+                        .requestMatchers("/api/pacientes/**").hasAnyRole(Roles.TODOS)
+
+                        .requestMatchers(HttpMethod.GET, "/api/horarios/**").hasAnyRole(Roles.TODOS)
+                        .requestMatchers("/api/horarios/**").hasAnyRole(Roles.ADMIN)
+                        .requestMatchers("/api/odontologos/**").hasAnyRole(Roles.TODOS)
+
+                        .requestMatchers(HttpMethod.GET, "/api/citas/**").hasAnyRole(Roles.TODOS)
+                        .requestMatchers(HttpMethod.PATCH, "/api/citas/*/estado").hasAnyRole(Roles.TODOS)
+                        .requestMatchers("/api/citas/**").hasAnyRole(Roles.AGENDA)
+
                         .anyRequest().authenticated()
                 );
 

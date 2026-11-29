@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,18 +8,21 @@ import { AppointmentReportItem, ReportSummary } from '../models/report.model';
   providedIn: 'root'
 })
 export class ReportService {
-  private apiUrl = 'https://doc-quintero-backend.onrender.com/api/reportes';
+  private apiUrl = `${environment.apiUrl}/reportes`;
 
   constructor(private http: HttpClient) {}
 
   getAppointmentsReport(startDate: string, endDate: string): Observable<AppointmentReportItem[]> {
-    return this.http.get<AppointmentReportItem[]>('https://doc-quintero-backend.onrender.com/api/citas/rango', {
+    return this.http.get<AppointmentReportItem[]>(`${environment.apiUrl}/citas/rango`, {
       params: { desde: startDate, hasta: endDate }
     });
   }
 
-  getReportSummary(): Observable<ReportSummary> {
-    return this.http.get<ReportSummary>(`${this.apiUrl}/resumen`);
+  getReportSummary(desde?: string, hasta?: string): Observable<ReportSummary> {
+    const params: Record<string, string> = {};
+    if (desde) params['desde'] = desde;
+    if (hasta) params['hasta'] = hasta;
+    return this.http.get<ReportSummary>(`${this.apiUrl}/resumen`, { params });
   }
 
   exportToCSV(items: AppointmentReportItem[], filename: string): void {

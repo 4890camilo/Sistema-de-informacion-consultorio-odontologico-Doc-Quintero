@@ -8,5 +8,5 @@ public interface IPeriodontogramaService {
     List<PeriodontogramaResponse> listarControles(String hcId);
     PeriodontogramaResponse obtenerActual(String hcId);
     PeriodontogramaResponse crearNuevoControl(String hcId, PeriodontogramaRequest request);
-    void anularControl(String id);
+    void anularControl(String hcId, String id);
 }

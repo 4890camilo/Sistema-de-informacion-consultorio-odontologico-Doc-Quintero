@@ -5,7 +5,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class TemplateService {
 
+    private static String e(String valor) {
+        return org.springframework.web.util.HtmlUtils.htmlEscape(valor == null ? "" : valor);
+    }
+
     public String generarReceta(String pacienteNombre, String profesionalNombre, String medicamentos, String indicaciones) {
+        pacienteNombre = e(pacienteNombre);
+        profesionalNombre = e(profesionalNombre);
+        medicamentos = e(medicamentos);
+        indicaciones = e(indicaciones);
         return """
             <div style='font-family: sans-serif; padding: 40px; border: 1px solid #eee;'>
                 <div style='text-align: center; border-bottom: 2px solid #0d6b6b; padding-bottom: 20px;'>
@@ -32,6 +40,8 @@ public class TemplateService {
     }
 
     public String generarConsentimiento(String pacienteNombre, String procedimiento) {
+        pacienteNombre = e(pacienteNombre);
+        procedimiento = e(procedimiento);
         return """
             <div style='font-family: sans-serif; padding: 40px; line-height: 1.6;'>
                 <h2 style='text-align: center; color: #0a4a4a;'>CONSENTIMIENTO INFORMADO</h2>
@@ -55,6 +65,9 @@ public class TemplateService {
     }
 
     public String generarPresupuesto(String pacienteNombre, String planNombre, double total, String detalle) {
+        pacienteNombre = e(pacienteNombre);
+        planNombre = e(planNombre);
+        detalle = e(detalle);
         return """
             <div style='font-family: sans-serif; padding: 40px;'>
                 <div style='text-align: center; color: #0a4a4a; border-bottom: 2px solid #eee; padding-bottom: 20px;'>

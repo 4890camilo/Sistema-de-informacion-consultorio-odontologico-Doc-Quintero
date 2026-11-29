@@ -22,7 +22,7 @@ public class PacienteService implements IPacienteService {
     public List<PacienteResponse> listar(String q) {
         List<Paciente> pacientes;
         if (q != null && !q.isEmpty()) {
-            pacientes = repo.searchActive(q);
+            pacientes = repo.searchActive(textoLiteral(q));
         } else {
             pacientes = repo.findByActiveTrue();
         }
@@ -31,13 +31,13 @@ public class PacienteService implements IPacienteService {
 
     @Override
     public PacienteResponse obtenerPorId(String id) {
-        Paciente p = repo.findById(id).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+        Paciente p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
         return mapToResponse(p);
     }
 
     @Override
     public PacienteResponse obtenerPorCedula(String num) {
-        Paciente p = repo.findByIdentificationNumber(num).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+        Paciente p = repo.findByIdentificationNumber(num).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
         return mapToResponse(p);
     }
 
@@ -56,7 +56,7 @@ public class PacienteService implements IPacienteService {
             throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
         }
         if (repo.findByIdentificationNumber(request.identificationNumber()).isPresent()) {
-            throw new RuntimeException("Cédula ya registrada");
+            throw new IllegalArgumentException("Cédula ya registrada");
         }
         Paciente p = Paciente.builder()
                 .identificationNumber(request.identificationNumber())
@@ -97,7 +97,7 @@ public class PacienteService implements IPacienteService {
         if (request.birthDate() != null && request.birthDate().isAfter(java.time.LocalDate.now())) {
             throw new IllegalArgumentException("La fecha de nacimiento no puede ser posterior a la fecha actual.");
         }
-        Paciente p = repo.findById(id).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+        Paciente p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
         p.setIdentificationNumber(request.identificationNumber());
         p.setTipoDocumento(request.tipoDocumento());
         p.setFirstName(request.firstName());
@@ -130,7 +130,7 @@ public class PacienteService implements IPacienteService {
 
     @Override
     public void desactivar(String id) {
-        Paciente p = repo.findById(id).orElseThrow(() -> new RuntimeException("Paciente no encontrado"));
+        Paciente p = repo.findById(id).orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Paciente no encontrado"));
         p.setActive(false);
         p.setUpdatedAt(LocalDateTime.now());
         repo.save(p);
@@ -149,5 +149,10 @@ public class PacienteService implements IPacienteService {
                 p.getComoNosConocio(), p.getObservaciones(), p.getAcudiente(),
                 p.isActive(), p.getCreatedAt(), p.getUpdatedAt()
         );
+    }
+
+    static String textoLiteral(String q) {
+        String recortado = q.length() > 100 ? q.substring(0, 100) : q;
+        return recortado.replaceAll("[\\\\^$.|?*+()\\[\\]{}]", "\\\\$0");
     }
 }

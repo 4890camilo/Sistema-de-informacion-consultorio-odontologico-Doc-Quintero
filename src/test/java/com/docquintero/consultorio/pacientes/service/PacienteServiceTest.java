@@ -184,4 +184,14 @@ class PacienteServiceTest {
         assertTrue(ex.getMessage().contains("La fecha de nacimiento no puede ser posterior a la fecha actual"));
         verify(repo, never()).save(any(Paciente.class));
     }
+
+    @Test
+    void laBusquedaEscapaLosMetacaracteresDeExpresionesRegulares() {
+        String escapado = PacienteService.textoLiteral("(a+)+$.*");
+        assertEquals("\\(a\\+\\)\\+\\$\\.\\*", escapado);
+
+        assertTrue(java.util.regex.Pattern.compile(escapado).matcher("(a+)+$.*").matches());
+        assertFalse(java.util.regex.Pattern.compile(escapado).matcher("aaaa").find());
+        assertEquals(100, PacienteService.textoLiteral("x".repeat(500)).length());
+    }
 }
