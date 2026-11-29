@@ -8,3 +8,9 @@ services:
         value: 8080
       - key: SPRING_DATA_MONGODB_URI
         sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: LEGACY_ENCRYPTION_KEY
+        sync: false

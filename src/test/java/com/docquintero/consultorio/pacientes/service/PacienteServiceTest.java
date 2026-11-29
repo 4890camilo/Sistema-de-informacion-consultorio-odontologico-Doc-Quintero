@@ -147,4 +147,41 @@ class PacienteServiceTest {
         assertTrue(ex.getMessage().contains("La fecha de nacimiento no puede ser posterior"));
         verify(repo, never()).save(any(Paciente.class));
     }
+
+    @Test
+    void testActualizarPacienteExitoso() {
+        when(repo.findById("pac1")).thenReturn(Optional.of(paciente));
+        when(repo.save(any(Paciente.class))).thenReturn(paciente);
+
+        PacienteRequest request = new PacienteRequest(
+                "10203040", "CC", "Carlos Modificado", "Ramirez", "Carlitos",
+                LocalDate.of(1991, 5, 20), "M", "M", "carlos_mod@test.com",
+                "3119876543", null, "Carrera 45", "Medellin", "Antioquia",
+                "O+", null, null, null, "EPS Sura", "5678",
+                "Abogado", "Bufete", "Particular", "Recomendado", "Ninguna", null
+        );
+
+        PacienteResponse response = service.actualizar("pac1", request);
+
+        assertNotNull(response);
+        assertEquals("Carlos Modificado", paciente.getFirstName());
+        assertEquals(LocalDate.of(1991, 5, 20), paciente.getBirthDate());
+        verify(repo, times(1)).save(paciente);
+    }
+
+    @Test
+    void testActualizarPacienteFechaNacimientoFutura() {
+        PacienteRequest request = new PacienteRequest(
+                "10203040", "CC", "Carlos", "Ramirez", null,
+                LocalDate.now().plusDays(2), "M", "M", "carlos@test.com",
+                "3001234567", null, "Calle 123", "Bogota", "Cundinamarca",
+                "O+", null, null, null, "EPS Sánitas", "1234",
+                "Ingeniero", "Empresa", "Particular", "Google", "Ninguna", null
+        );
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.actualizar("pac1", request));
+        assertTrue(ex.getMessage().contains("La fecha de nacimiento no puede ser posterior a la fecha actual"));
+        verify(repo, never()).save(any(Paciente.class));
+    }
 }

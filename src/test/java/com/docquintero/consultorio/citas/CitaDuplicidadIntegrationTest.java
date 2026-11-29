@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +30,8 @@ public class CitaDuplicidadIntegrationTest {
 
     private List<String> citasCreadasIds = new ArrayList<>();
     private final String ODONTOLOGO_TEST = "doc_quintero_test";
-    private final LocalDateTime FECHA_BASE = LocalDateTime.of(2026, 11, 20, 10, 0);
+
+    private final LocalDateTime FECHA_BASE = LocalDate.now().plusDays(30).atTime(10, 0);
 
     @BeforeEach
     void setUp() {

@@ -3,18 +3,18 @@ db = db.getSiblingDB(dbName);
 
 print(">>> Inicializando base de datos: " + dbName);
 
-db.createCollection("usuarios");
-db.usuarios.createIndex({ "email": 1 }, { unique: true });
-db.usuarios.createIndex({ "active": 1 });
+db.createCollection("users");
+db.users.createIndex({ "email": 1 }, { unique: true });
+db.users.createIndex({ "active": 1 });
 
-db.usuarios.updateOne(
+db.users.updateOne(
   { email: "admin@docquintero.com" },
   {
     $setOnInsert: {
       nombre: "Administrador Sistema",
       email: "admin@docquintero.com",
-      password: "$2a$10$wN9aE3hM9yRkmO5aFqH4lOVbK.0kG7R3u0cIqZ5WqYQv07vD0z5e6",
-      roles: ["ROLE_ADMIN"],
+      password: "$2a$10$YwTaSN9eUSQ.74DQDsc0henjwTSo82vpMftN01XZQlgXUi4VatBom",
+      roles: ["ADMINISTRADOR"],
       active: true,
       createdAt: new Date(),
       updatedAt: new Date()

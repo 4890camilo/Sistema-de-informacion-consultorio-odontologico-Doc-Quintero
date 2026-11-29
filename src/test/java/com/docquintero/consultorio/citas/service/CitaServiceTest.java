@@ -134,4 +134,74 @@ class CitaServiceTest {
         assertTrue(ex.getMessage().contains("No se permite agendar citas en fechas u horas anteriores a la actual"));
         verify(repo, never()).save(any(Cita.class));
     }
+
+    @Test
+    void testReprogramarExitoso() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.save(any(Cita.class))).thenReturn(cita);
+        when(pacienteRepo.findById("pac1")).thenReturn(Optional.of(paciente));
+
+        LocalDateTime nuevaFecha = LocalDateTime.now().plusDays(5);
+        CitaResponse response = service.reprogramar("cita1", nuevaFecha);
+
+        assertNotNull(response);
+        assertEquals(EstadoCita.REPROGRAMADA, cita.getEstado());
+        verify(repo, times(1)).save(cita);
+    }
+
+    @Test
+    void testReprogramarFechaPasada() {
+        LocalDateTime fechaPasada = LocalDateTime.now().minusDays(2);
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.reprogramar("cita1", fechaPasada));
+        assertTrue(ex.getMessage().contains("No se permite reprogramar citas a fechas u horas anteriores a la actual"));
+        verify(repo, never()).save(any(Cita.class));
+    }
+
+    @Test
+    void testCambiarEstadoExitoso() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.save(any(Cita.class))).thenReturn(cita);
+        when(pacienteRepo.findById("pac1")).thenReturn(Optional.of(paciente));
+
+        com.docquintero.consultorio.citas.dto.CitaEstadoRequest estadoReq =
+                new com.docquintero.consultorio.citas.dto.CitaEstadoRequest(EstadoCita.CONFIRMADA, "Confirmacion telefonica");
+
+        CitaResponse response = service.cambiarEstado("cita1", estadoReq);
+
+        assertNotNull(response);
+        assertEquals(EstadoCita.CONFIRMADA, cita.getEstado());
+        verify(repo, times(1)).save(cita);
+    }
+
+    @Test
+    void testCancelarCitaExitoso() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.save(any(Cita.class))).thenReturn(cita);
+
+        service.cancelar("cita1");
+
+        assertEquals(EstadoCita.ANULADA, cita.getEstado());
+        verify(repo, times(1)).save(cita);
+    }
+
+    @Test
+    void testActualizarCitaExitoso() {
+        when(repo.findById("cita1")).thenReturn(Optional.of(cita));
+        when(repo.save(any(Cita.class))).thenReturn(cita);
+        when(pacienteRepo.findById("pac1")).thenReturn(Optional.of(paciente));
+
+        CitaRequest updateReq = new CitaRequest(
+                "pac1", "odo2", cita.getFechaHora().plusHours(1),
+                45, 45, TipoCita.CONSULTA_GENERAL, "Notas editadas", "Comentario editado", true
+        );
+
+        CitaResponse response = service.actualizar("cita1", updateReq);
+
+        assertNotNull(response);
+        assertEquals("odo2", cita.getOdontologoId());
+        assertEquals(45, cita.getDuracionMinutos());
+        verify(repo, times(1)).save(cita);
+    }
 }

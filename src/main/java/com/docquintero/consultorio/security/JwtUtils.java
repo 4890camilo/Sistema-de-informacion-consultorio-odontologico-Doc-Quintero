@@ -18,6 +18,13 @@ public class JwtUtils {
     @Value("${app.jwt.expiration}")
     private int jwtExpirationMs;
 
+    @jakarta.annotation.PostConstruct
+    void validateSecret() {
+        if (jwtSecret == null || jwtSecret.getBytes().length < 32) {
+            throw new IllegalStateException("JWT_SECRET no está configurado o tiene menos de 32 caracteres");
+        }
+    }
+
     private Key getSigningKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes());
     }

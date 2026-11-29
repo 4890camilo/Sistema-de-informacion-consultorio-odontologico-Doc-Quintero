@@ -19,11 +19,7 @@ Sistema de información integral para la gestión administrativa y clínica del 
 
 ## 🔑 Credenciales de Acceso para Revisión
 
-| Campo | Valor |
-|-------|-------|
-| **Email** | `correo1@gmail.com` |
-| **Contraseña** | `123456` |
-| **Rol** | `ADMINISTRADOR` (acceso total al sistema) |
+Por seguridad, las credenciales de acceso no se publican en el repositorio. Se entregan por correo institucional al jurado y al director.
 
 ---
 
@@ -93,20 +89,47 @@ Sistema de información integral para la gestión administrativa y clínica del 
 - **MongoDB Community Server 6.0** corriendo en `localhost:27017`
 - **Node.js 18+** con npm (para el frontend)
 
-### 1. Backend (Spring Boot)
+### 1. Variables de entorno (obligatorias)
+
+El backend no arranca sin estas variables. Los secretos no se guardan en el repositorio; el archivo [`.env.example`](./.env.example) sirve de plantilla.
+
+| Variable | Obligatoria | Descripción |
+|----------|-------------|-------------|
+| `JWT_SECRET` | Sí | Secreto para firmar los tokens JWT. Mínimo 32 caracteres. |
+| `ENCRYPTION_KEY` | Sí | Clave para cifrar con AES-256-GCM los campos sensibles de la historia clínica. Mínimo 32 caracteres. |
+| `SPRING_DATA_MONGODB_URI` | No | Conexión a MongoDB. Por defecto `mongodb://localhost:27017/docquintero`. |
+| `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (prefijo `ENC:`). Al guardarse de nuevo quedan cifradas con GCM. |
+
+Generar un secreto: `openssl rand -base64 48`
+
 ```powershell
-# Desde la raíz del proyecto
+# PowerShell (Windows)
+$env:JWT_SECRET="pegar-aqui-el-secreto-generado"
+$env:ENCRYPTION_KEY="pegar-aqui-otra-clave-generada"
+```
+```bash
+# Linux / macOS
+export JWT_SECRET="pegar-aqui-el-secreto-generado"
+export ENCRYPTION_KEY="pegar-aqui-otra-clave-generada"
+```
+
+En Render se configuran en **Environment** del servicio `doc-quintero-backend` (ya están declaradas en `render.yaml`).
+
+### 2. Backend (Spring Boot)
+```powershell
+# Desde la raíz del proyecto, en la misma terminal donde se definieron las variables
 .\mvnw.cmd spring-boot:run
 ```
 La API quedará disponible en `http://localhost:8080`  
 Swagger UI: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 
-### 2. Inicializar Base de Datos (Primera vez)
+### 3. Inicializar Base de Datos (Primera vez)
 ```bash
 mongosh mongodb://localhost:27017/docquintero database/init-mongo.js
 ```
+Crea el administrador inicial `admin@docquintero.com` con contraseña `Admin123!` en la colección `users`. Cambie esa contraseña después del primer ingreso. Solo un administrador puede registrar nuevas cuentas.
 
-### 3. Frontend (Angular)
+### 4. Frontend (Angular)
 ```bash
 cd doc-quintero-frontend
 npm install
