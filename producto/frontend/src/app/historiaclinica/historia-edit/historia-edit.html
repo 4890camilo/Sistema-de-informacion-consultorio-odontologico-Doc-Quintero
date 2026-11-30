@@ -1,0 +1,225 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Editar Historia Clínica</h1>
+    <p>Actualiza la historia clínica del paciente</p>
+
+    <p class="hc-meta" *ngIf="medicalHistory">
+      Abierta el {{ (medicalHistory.openedAt || medicalHistory.createdAt) | date:'dd/MM/yyyy HH:mm' }}
+      <span *ngIf="medicalHistory.responsableNombre"> · Profesional responsable: <strong>{{ medicalHistory.responsableNombre }}</strong></span>
+      <span *ngIf="medicalHistory.evolutionsCount"> · {{ medicalHistory.evolutionsCount }} evolución(es)</span>
+    </p>
+  </div>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    {{ successMessage }}
+  </div>
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    {{ errorMessage }}
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoadingPage">
+    <div class="spinner"></div>
+    <p>Cargando información del paciente...</p>
+  </div>
+
+  <div *ngIf="!isLoadingPage && patient">
+
+    <app-patient-header
+      [patient]="{
+        id: patient.id || '3252',
+        identificationNumber: patient.identificationNumber,
+        fullName: patient.firstName + ' ' + patient.lastName,
+        ageYears: 29,
+        ageMonths: 8,
+        agreement: patient.insurance || 'Sin convenio',
+        medicalAlerts: patient.allergies ? [patient.allergies] : [],
+        diseases: patient.chronicDiseases ? [patient.chronicDiseases] : [],
+        medications: patient.currentMedications ? [patient.currentMedications] : []
+      }">
+    </app-patient-header>
+
+    <div style="margin-bottom: 1.75rem;">
+      <app-odontograma-interactive *ngIf="medicalHistory?.id; else odontogramaSinHistoria" [historiaClinicaId]="medicalHistory!.id"></app-odontograma-interactive>
+      <ng-template #odontogramaSinHistoria><p>Guarde primero la historia clínica para registrar el odontograma.</p></ng-template>
+    </div>
+  </div>
+
+  <div class="form-card" *ngIf="!isLoadingPage && patient">
+    <form [formGroup]="historyForm" (ngSubmit)="submitForm()">
+      <div formGroupName="anamnesis">
+
+        <div class="form-section">
+          <h3>Información Principal y Motivo de Consulta</h3>
+          <div class="form-group">
+            <label for="motivoConsulta">
+              Motivo de Consulta
+              <span class="required">*</span>
+            </label>
+            <textarea
+              id="motivoConsulta"
+              formControlName="motivoConsulta"
+              placeholder="Describa el motivo principal de la consulta..."
+              rows="3"
+              [class.has-error]="historyForm.get('anamnesis.motivoConsulta')?.touched && historyForm.get('anamnesis.motivoConsulta')?.invalid">
+            </textarea>
+            <div class="error-message" *ngIf="historyForm.get('anamnesis.motivoConsulta')?.touched && historyForm.get('anamnesis.motivoConsulta')?.invalid">
+              El motivo de consulta es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Antecedentes Médicos Sistémicos</h3>
+          <div class="enfermedades-grid">
+            <label class="checkbox-item" *ngFor="let enf of ['Diabetes', 'Hipertensión', 'Cardiopatías', 'Epilepsia', 'VIH', 'Asma', 'Hepatitis']">
+              <input type="checkbox" [checked]="isEnfermedadChecked(enf)" (change)="toggleEnfermedad(enf)">
+              <span>{{ enf }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Tratamiento Médico y Farmacología</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>¿Tratamiento médico actual?</label>
+              <div class="radio-group" style="display:flex;gap:1rem;margin-top:0.5rem;">
+                <label><input type="radio" [value]="true" formControlName="enTratamientoMedico"> Sí</label>
+                <label><input type="radio" [value]="false" formControlName="enTratamientoMedico"> No</label>
+              </div>
+            </div>
+            <div class="form-group" *ngIf="historyForm.get('anamnesis.enTratamientoMedico')?.value">
+              <label for="detalleTratamiento">Detalle del Tratamiento</label>
+              <input type="text" id="detalleTratamiento" formControlName="detalleTratamiento" placeholder="Especifique el tratamiento">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="medicamentos">Medicamentos Actuales</label>
+              <textarea
+                id="medicamentos"
+                formControlName="medicamentos"
+                placeholder="Listado de medicamentos que consume..."
+                rows="2">
+              </textarea>
+            </div>
+            <div class="form-group">
+              <label for="alergias">Alergias</label>
+              <textarea
+                id="alergias"
+                formControlName="alergias"
+                placeholder="Alergias conocidas (medicamentos, alimentos, látex)..."
+                rows="2">
+              </textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Antecedentes Quirúrgicos y Odontológicos</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="antecedentesQuirurgicos">Antecedentes Quirúrgicos</label>
+              <textarea
+                id="antecedentesQuirurgicos"
+                formControlName="antecedentesQuirurgicos"
+                placeholder="Cirugías previas, hospitalizaciones..."
+                rows="2">
+              </textarea>
+            </div>
+            <div class="form-group">
+              <label for="antecedentesOdontologicos">Antecedentes Odontológicos</label>
+              <textarea
+                id="antecedentesOdontologicos"
+                formControlName="antecedentesOdontologicos"
+                placeholder="Procedimientos previos, extracciones, implantes..."
+                rows="2">
+              </textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Alertas Médicas y Observaciones</h3>
+          <div class="form-group">
+            <label for="alertasMedicas">Alertas Médicas Críticas</label>
+            <input
+              type="text"
+              id="alertasMedicas"
+              formControlName="alertasMedicas"
+              placeholder="Ej: ALÉRGICO A LA PENICILINA / RIESGO DE HEMORRAGIA">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="embarazo">¿Embarazo?</label>
+              <select id="embarazo" formControlName="embarazo">
+                <option [ngValue]="true">Sí</option>
+                <option [ngValue]="false">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="comentarios">Comentarios de la anamnesis</label>
+              <textarea
+                id="comentarios"
+                formControlName="comentarios"
+                placeholder="Observaciones clínicas adicionales..."
+                rows="2">
+              </textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="cancel()"
+          [disabled]="isLoadingForm">
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="historyForm.invalid || isLoadingForm">
+          <svg *ngIf="!isLoadingForm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span *ngIf="!isLoadingForm">Guardar Historia Clínica</span>
+          <div *ngIf="isLoadingForm" class="spinner" style="width:18px;height:18px;border-width:2px;"></div>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem;" *ngIf="!isLoadingPage && patient">
+    <app-evolucion-list *ngIf="medicalHistory?.id; else sinHistoria" [historiaClinicaId]="medicalHistory!.id"></app-evolucion-list>
+    <ng-template #sinHistoria>
+      <h3>Evoluciones</h3>
+      <p>Guarde primero la historia clínica para poder registrar evoluciones.</p>
+    </ng-template>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;" *ngIf="!isLoadingPage && patient">
+    <div>
+      <h3 style="margin: 0;">Planes de tratamiento</h3>
+      <p style="margin: 0.25rem 0 0;">Presupuestos y registro de procedimientos realizados.</p>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="router.navigate(['/historiaclinica/planes', patientId])">Ver planes</button>
+  </div>
+
+  <div class="form-card" style="margin-top: 1.75rem;" *ngIf="!isLoadingPage && patient">
+    <app-documento-list [pacienteId]="patientId" [historiaClinicaId]="medicalHistory?.id || null"></app-documento-list>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+<div class="page-container">
+
+  <div class="modal-overlay" *ngIf="deleteConfirm" (click)="cancelDelete()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <h3>¿Eliminar paciente?</h3>
+      <p>
+        ¿Estás seguro de que deseas eliminar a
+        <strong>{{ deleteConfirm.name }}</strong>?
+        Esta acción no se puede deshacer.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" (click)="cancelDelete()">Cancelar</button>
+        <button class="btn btn-delete" (click)="deletePatient(deleteConfirm.id)">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Directorio de Pacientes</h1>
+      <p>Gestión integral de pacientes y acceso rápido a Citas e Historia Clínica</p>
+    </div>
+    <button class="btn btn-primary btn-add" (click)="createPatient()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Nuevo Paciente
+    </button>
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round"/>
+    </svg>
+    {{ errorMessage }}
+  </div>
+
+  <div class="list-container">
+
+    <div class="list-toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none"
+             xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="9" cy="9" r="5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 14l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="filterPatients()"
+          placeholder="Buscar por nombre, cédula o email..."
+        >
+      </div>
+    </div>
+
+    <div class="loading-spinner" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Cargando pacientes...</p>
+    </div>
+
+    <ng-container *ngIf="!isLoading">
+
+      <div class="table-responsive" *ngIf="filteredPatients.length > 0; else emptyState">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cédula</th>
+              <th>Nombre Completo</th>
+              <th>Contacto</th>
+              <th style="text-align: right;">Acciones Directas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let patient of filteredPatients">
+              <td><span class="badge">{{ patient.identificationNumber }}</span></td>
+              <td><strong>{{ patient.firstName }} {{ patient.lastName }}</strong></td>
+              <td>
+                <div>{{ patient.email || 'Sin correo' }}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">{{ patient.phone || 'Sin teléfono' }}</div>
+              </td>
+              <td style="text-align: right;">
+                <div class="table-actions" style="justify-content: flex-end; gap: 0.4rem;">
+                  <button *ngIf="puedeAgendar" class="btn-action cita" (click)="agendarCita(patient.id!)" title="Agendar Cita">
+                    📅 Agendar Cita
+                  </button>
+
+                  <button class="btn-action cita" (click)="verCitas(patient.id!)" title="Ver las citas del paciente">
+                    🗓 Ver citas
+                  </button>
+
+                  <button *ngIf="puedeVerClinica" class="btn-action hc" (click)="verHistoriaClinica(patient.id!)" title="Historia Clínica">
+                    📋 Historia Clínica
+                  </button>
+
+                  <button class="btn-icon btn-icon-edit" (click)="editPatient(patient.id!)" title="Editar datos">
+                    Editar
+                  </button>
+
+                  <button *ngIf="esAdmin" class="btn-icon btn-icon-delete" (click)="confirmDelete(patient.id!, patient.firstName + ' ' + patient.lastName)" title="Eliminar paciente">
+                    &times;
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none"
+               xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="28" r="10" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 48c0-6.627 5.373-12 12-12s12 5.373 12 12"
+                  stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h3>{{ searchQuery.trim() ? 'Sin resultados' : 'No hay pacientes' }}</h3>
+          <p>
+            {{
+              searchQuery.trim()
+                ? 'No encontramos pacientes que coincidan con tu búsqueda'
+                : 'Comienza creando un nuevo paciente en el sistema'
+            }}
+          </p>
+          <button class="btn btn-primary" (click)="createPatient()" *ngIf="!searchQuery.trim()">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Crear Paciente
+          </button>
+        </div>
+      </ng-template>
+
+    </ng-container>
+  </div>
+</div>

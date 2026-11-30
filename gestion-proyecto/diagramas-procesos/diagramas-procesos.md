@@ -1,7 +1,11 @@
 # Diagramas de Proceso (BPMN 2.0 AS-IS y TO-BE)
 ## Consultorio Odontológico Doc Quintero
 
-En esta sección se sintetiza la evolución de los procesos de negocio descritos y modelados en la tesis de grado:
+En esta sección se sintetiza la evolución de los procesos de negocio descritos y modelados en la tesis de grado.
+
+### Modelo TO-BE: registro y consulta de historia clínica electrónica (Anexo 11)
+
+![Modelo de proceso TO-BE](anexo11-to-be-historia-clinica.png)
 
 ---
 

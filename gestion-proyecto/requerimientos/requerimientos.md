@@ -34,7 +34,7 @@
 |---|---|---|---|
 | **RNF-001** | Seguridad | Cifrado de contraseñas mediante algoritmo BCrypt. | Factor de costo $\ge 10$. |
 | **RNF-002** | Seguridad | Autenticación y autorización basada en tokens JWT. | Cabecera `Bearer` requerida en endpoints seguros. |
-| **RNF-003** | Seguridad | Cifrado a nivel de campo, hecho por la aplicación con AES-256-GCM, de los datos de salud sensibles antes de guardarlos en MongoDB. | Campos sensibles de la anamnesis, evoluciones y archivos adjuntos guardados cifrados; la clave (`ENCRYPTION_KEY`) no está en el repositorio. Verificado por `EncryptionServiceTest`, `CifradoCamposEventListenerTest` y `DocumentosHttpIntegrationTest`. |
+| **RNF-003** | Seguridad | Todas las funciones excepto el inicio de sesión requieren un token JWT válido, y los campos confidenciales se cifran con MongoDB CSFLE (cifrado explícito: determinístico para el número de documento, aleatorio para los datos clínicos y de contacto). | Campos sensibles de la anamnesis, evoluciones y archivos adjuntos guardados cifrados; la clave (`ENCRYPTION_KEY`) no está en el repositorio. Verificado por `EncryptionServiceTest`, `CifradoCamposEventListenerTest` y `DocumentosHttpIntegrationTest`. |
 | **RNF-004** | Rendimiento | Tiempo de respuesta en consultas de agenda y pacientes $\le 2$ segundos. | Mediciones de latencia en red local. |
 | **RNF-005** | Disponibilidad | Operación continua en horario de atención (lunes a sábado de 7:00 a 19:00). | $\ge 99\%$ de disponibilidad. |
 | **RNF-006** | Mantenibilidad | Arquitectura de 3 capas desacopladas (`Controller -> Service -> Repository -> Model`). | Estructura de paquetes limpia. |

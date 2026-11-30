@@ -1,191 +1,94 @@
 # 🦷 Sistema de Información - Consultorio Odontológico Doc Quintero
 
-Sistema de información integral para la gestión administrativa y clínica del **Consultorio Odontológico Doc Quintero** (Proyecto de Grado - Ingeniería de Sistemas). Digitaliza y centraliza los procesos de agendamiento, historias clínicas, gestión de pacientes y reportes gerenciales del consultorio.
+Sistema de información para la gestión administrativa y clínica del **Consultorio Odontológico Doc Quintero** (Proyecto de Grado, Ingeniería de Sistemas, Universidad El Bosque). Digitaliza el agendamiento de citas, las historias clínicas, la gestión de pacientes y los reportes del consultorio.
 
 ---
 
-## 🌐 Sistema en Producción (Live)
+## 📁 Estructura del repositorio (Tabla 2 del documento de grado)
 
-| Servicio | URL |
-|----------|-----|
-| 🖥️ **Frontend (Interfaz de Usuario)** | [https://doc-quintero-frontend.onrender.com](https://doc-quintero-frontend.onrender.com) |
-| ⚙️ **Backend API REST** | [https://doc-quintero-backend.onrender.com/api](https://doc-quintero-backend.onrender.com/api) |
-| 📚 **Documentación Swagger UI** | [https://doc-quintero-backend.onrender.com/swagger-ui.html](https://doc-quintero-backend.onrender.com/swagger-ui.html) |
-| 📄 **Especificación OpenAPI (JSON)** | [https://doc-quintero-backend.onrender.com/api-docs](https://doc-quintero-backend.onrender.com/api-docs) |
-
-> ⚠️ **Nota:** El plan gratuito de Render entra en reposo por inactividad. La **primera petición** puede tardar entre **30 y 60 segundos** en responder mientras el servidor se reactiva. Las siguientes peticiones son inmediatas.
-
----
-
-## 🔑 Credenciales de Acceso para Revisión
-
-Por seguridad, las credenciales de acceso no se publican en el repositorio. Se entregan por correo institucional al jurado y al director.
-
----
-
-## 🏗️ Arquitectura del Sistema
-
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    CLIENTE (Navegador)                  │
-│         Angular 21 SPA — Render Static Site             │
-│    https://doc-quintero-frontend.onrender.com           │
-└──────────────────────┬──────────────────────────────────┘
-                       │ HTTPS / REST + JWT
-┌──────────────────────▼──────────────────────────────────┐
-│                   BACKEND API REST                       │
-│       Spring Boot 3.2 · Java 17 — Render Web Service    │
-│      https://doc-quintero-backend.onrender.com          │
-└──────────────────────┬──────────────────────────────────┘
-                       │ MongoDB Driver (SRV)
-┌──────────────────────▼──────────────────────────────────┐
-│                  BASE DE DATOS                           │
-│         MongoDB Atlas — M0 Free Tier (Cloud)            │
-│            Base de datos: docquintero                   │
-└─────────────────────────────────────────────────────────┘
-```
-
-### Stack Tecnológico
-
-| Capa | Tecnología | Versión |
+| Fase | Entregable | Carpeta |
 |------|-----------|---------|
-| Frontend | Angular | 21 |
-| Backend | Spring Boot | 3.2.0 |
-| Lenguaje | Java | 17 |
-| Base de Datos | MongoDB Atlas | 6.0 |
-| Seguridad | Spring Security + JWT (JJWT) | 0.11.5 |
-| Documentación API | Springdoc OpenAPI (Swagger) | 2.3.0 |
-| Pruebas | JUnit 5 + Mockito + MockMvc + JaCoCo | 114 pruebas, 85,6 % de líneas |
+| Producto final | Sistema de información web | [`/producto/`](producto/) |
+| Análisis | Historias de usuario HU-001 a HU-014 | [`/gestion-proyecto/historias-usuario/`](gestion-proyecto/historias-usuario/historias-usuario.md) |
+| Análisis | Requerimientos RF-001 a RF-018 y RNF-001 a RNF-005 | [`/gestion-proyecto/requerimientos/`](gestion-proyecto/requerimientos/requerimientos.md) |
+| Análisis | Diagramas de proceso TO-BE (BPMN 2.0) | [`/gestion-proyecto/diagramas-procesos/`](gestion-proyecto/diagramas-procesos/diagramas-procesos.md) |
+| Diseño | Arquitectura, componentes, contexto, modelo de documentos y despliegue (Anexos 5 a 10) | [`/gestion-proyecto/diagramas-diseño/`](gestion-proyecto/diagramas-diseño/diagramas-diseño.md) |
+| Diseño | Diagrama de contenedores C4 (Anexo 9) | [`/management-project/design-diagrams/`](management-project/design-diagrams/README.md) |
+| Construcción | Frontend Angular (módulos `/auth`, `/pacientes`, `/citas`, `/historiaclinica`, `/reportes`) | [`/producto/frontend/`](producto/frontend/) |
+| Construcción | Backend Spring Boot en capas (controller, service, repo, model, config, security) | [`/producto/backend/`](producto/backend/) |
+| Construcción | Scripts de base de datos MongoDB (índices, colecciones, administrador inicial) | [`/producto/database/`](producto/database/README.md) |
+| Construcción | Documentación técnica (Anexo 17) | [`/producto/docs-tecnica/`](producto/docs-tecnica/manual-instalacion.md) |
+| Pruebas | Plan de pruebas y trazabilidad HU ↔ casos de prueba | [`/pruebas/plan-pruebas/`](pruebas/plan-pruebas/plan-pruebas.md) |
+| Pruebas | Pruebas unitarias y cobertura (JaCoCo) | [`/pruebas/unitarias/`](pruebas/unitarias/reporte-unitarias.md) |
+| Pruebas | Pruebas de rendimiento (JMeter) | [`/pruebas/rendimiento/`](pruebas/rendimiento/reporte-rendimiento.md) |
+| Pruebas | Pruebas de seguridad | [`/pruebas/seguridad/`](pruebas/seguridad/reporte-seguridad.md) |
+| Pruebas | Aceptación y eficacia operativa (cronometraje, citas duplicadas) | [`/pruebas/aceptacion/`](pruebas/aceptacion/reporte-aceptacion.md) |
+
+En la raíz quedan los archivos de construcción y despliegue: `pom.xml` (agregador de Maven), `mvnw`, `Dockerfile`, `docker-compose.yml`, `render.yaml`, `.env.example` y `scripts/` (respaldos).
 
 ---
 
-## 📦 Módulos del Sistema
+## 🏗️ Arquitectura
 
-| Módulo | Descripción |
-|--------|-------------|
-| 🔐 **Autenticación** | Login con JWT; permisos por rol aplicados en el servidor |
-| 👤 **Usuarios** | Crear, editar, desactivar y reactivar cuentas (RF-015, RF-016) |
-| 🧑‍⚕️ **Pacientes** | Registro, búsqueda y actualización |
-| 📅 **Citas** | Agendamiento con validación de cruces y horario de atención, consulta de disponibilidad (HU-005), reprogramación, estados y anulación con auditoría |
-| 🕒 **Horarios de atención** | Franjas por odontólogo; las citas solo se agendan dentro de ellas |
-| 📋 **Historia Clínica** | Anamnesis cifrada y evoluciones cronológicas con diagnóstico y tratamiento (RF-012), que se anulan pero no se borran |
-| 🦷 **Odontograma / Periodontograma** | Registro gráfico versionado del estado dental |
-| 💰 **Planes de tratamiento** | Presupuesto, aceptación y registro de procedimientos realizados |
-| 📎 **Documentos** | Adjuntos (PDF, JPG, PNG) guardados cifrados en GridFS |
-| 📊 **Reportes** | Citas por estado e ingresos reales por procedimientos realizados en un rango de fechas |
+Arquitectura en tres capas (Anexo 5): Angular 21 (presentación), Spring Boot 3.2 con Java 17 (lógica de negocio) y MongoDB (datos).
 
-### Roles del Sistema
+- **Seguridad:** Spring Security con filtro JWT, filtro anti-inyección NoSQL en todos los endpoints, BCrypt con factor de costo 10 y control de acceso por rol aplicado en el servidor.
+- **Cifrado:** MongoDB **CSFLE** (Client-Side Field Level Encryption) en modo explícito con libmongocrypt. El número de documento del paciente usa cifrado determinístico, para poder buscarlo. Los datos clínicos y de contacto usan cifrado aleatorio.
+- **Modelo de documentos (Anexo 8):** colecciones `users` (con `professional.working_hours`), `patients`, `appointments`, `clinical_records` y `clinical_evolutions`.
+
+### Despliegue
+
+| Entorno | Para qué | Cómo |
+|---------|----------|------|
+| **Local on-premise** (Anexo 10) | Operación del consultorio | `docker compose up -d --build`: Nginx sirve el frontend en el puerto 80, el backend usa el 8080 y MongoDB solo es accesible desde el backend. Respaldos al disco externo con `scripts/respaldo-mongo.ps1`. |
+| **Render** | Evaluación por el director y el jurado | Backend: [doc-quintero-backend.onrender.com](https://doc-quintero-backend.onrender.com/swagger-ui.html). Frontend: [doc-quintero-frontend.onrender.com](https://doc-quintero-frontend.onrender.com). |
+
+> El plan gratuito de Render se suspende por inactividad: la primera petición puede tardar entre 30 y 60 segundos.
+
+Las credenciales de revisión no se publican en el repositorio; se entregan por correo institucional al jurado y al director.
+
+---
+
+## 📦 Módulos
+
+| Módulo | Historias | Descripción |
+|--------|-----------|-------------|
+| Autenticación | HU-001, HU-002 | Inicio de sesión con JWT. Mensaje genérico ante credenciales inválidas o cuenta inactiva. Cierre de sesión voluntario y por 30 minutos de inactividad. |
+| Pacientes | HU-003, HU-004 | Registro con identificación única. Búsqueda por número exacto o por nombre, ordenada por nombre. |
+| Citas | HU-005 a HU-008 | Agenda del día con intervalos libres y ocupados, agendamiento sin cruces dentro del horario configurado, reprogramación, cancelación que conserva el registro, y citas de cada paciente. |
+| Historia clínica | HU-009 a HU-011 | Una historia por paciente con fecha y profesional responsable. Evoluciones cronológicas con diagnóstico (CIE-10), tratamiento y observaciones. Odontograma y periodontograma versionados. |
+| Reportes | HU-012 | Citas por estado y porcentaje de ocupación según los horarios configurados. Lo consultan el administrador y el odontólogo. |
+| Cuentas | HU-013, HU-014 | Crear y editar cuentas, asignar uno de los tres roles, y desactivar o reactivar cuentas. |
 
 | Rol | Permisos |
 |-----|----------|
-| `ADMINISTRADOR` | Todo, incluidos usuarios, horarios y reportes |
-| `ODONTOLOGO` | Información clínica (historia, evoluciones, odontograma, planes, documentos), pacientes, consulta de agenda y cambio de estado de citas |
-| `AUXILIAR` (alias `RECEPCIONISTA`) | Pacientes y agenda (agendar, reprogramar, anular). Sin acceso a información clínica |
-
-Los permisos se aplican en `SecurityConfig` (no solo en el menú) y se verifican por HTTP en `ControlAccesoPorRolHttpTest`.
+| `ADMINISTRADOR` | Todo, incluidos cuentas, horarios y reportes |
+| `ODONTOLOGO` | Información clínica, reportes, pacientes, consulta de agenda y cambio de estado de citas |
+| `AUXILIAR` | Pacientes y agenda (agendar, reprogramar, anular). Sin acceso a información clínica |
 
 ---
 
-## 💻 Ejecución en Entorno Local (Sin Docker)
+## 💻 Ejecución local (desarrollo)
 
-### Requisitos Previos
-- **Java JDK 17** o superior
-- **MongoDB Community Server 6.0** corriendo en `localhost:27017`
-- **Node.js 18+** con npm (para el frontend)
-
-### 1. Variables de entorno (obligatorias)
-
-El backend no arranca sin estas variables. Los secretos no se guardan en el repositorio; el archivo [`.env.example`](./.env.example) sirve de plantilla.
-
-| Variable | Obligatoria | Descripción |
-|----------|-------------|-------------|
-| `JWT_SECRET` | Sí | Secreto para firmar los tokens JWT. Mínimo 32 caracteres. |
-| `ENCRYPTION_KEY` | Sí | Clave para cifrar con AES-256-GCM los campos sensibles de la historia clínica. Mínimo 32 caracteres. |
-| `SPRING_DATA_MONGODB_URI` | No | Conexión a MongoDB. Por defecto `mongodb://localhost:27017/docquintero`. |
-| `CORS_ALLOWED_ORIGINS` | No | Orígenes del frontend autorizados, separados por coma. Por defecto `http://localhost:4200,https://doc-quintero-frontend.onrender.com`. |
-| `APP_ZONA_HORARIA` | No | Zona horaria del consultorio para "ahora" y "hoy" (citas en el pasado, reportes del día). Por defecto `America/Bogota`. Necesaria porque Render corre en UTC. |
-| `LEGACY_ENCRYPTION_KEY` | No | Solo si la base tiene historias cifradas con la versión anterior (prefijo `ENC:`). Al guardarse de nuevo quedan cifradas con GCM. |
-
-Generar un secreto: `openssl rand -base64 48`
+Requisitos: JDK 17, MongoDB 6+ en `localhost:27017` y Node.js 20.
 
 ```powershell
-# PowerShell (Windows)
-$env:JWT_SECRET="pegar-aqui-el-secreto-generado"
-$env:ENCRYPTION_KEY="pegar-aqui-otra-clave-generada"
+# 1. Variables obligatorias (ver .env.example)
+$env:JWT_SECRET="pegar-un-secreto-de-al-menos-32-caracteres"
+$env:ENCRYPTION_KEY="pegar-otra-clave-de-al-menos-32-caracteres"
+
+# 2. Backend (desde la raíz del repositorio)
+.\mvnw.cmd -pl producto/backend spring-boot:run
+
+# 3. Frontend
+cd producto/frontend; npm install; npm start
 ```
-```bash
-# Linux / macOS
-export JWT_SECRET="pegar-aqui-el-secreto-generado"
-export ENCRYPTION_KEY="pegar-aqui-otra-clave-generada"
-```
 
-En Render se configuran en **Environment** del servicio `doc-quintero-backend` (ya están declaradas en `render.yaml`).
+La aplicación queda en http://localhost:4200 y la API en http://localhost:8080 (Swagger en `/swagger-ui.html`). Al arrancar, el backend crea los índices, la clave de datos de CSFLE y el administrador inicial si se ejecutó [`producto/database/init-mongo.js`](producto/database/README.md).
 
-### 2. Backend (Spring Boot)
-```powershell
-# Desde la raíz del proyecto, en la misma terminal donde se definieron las variables
-.\mvnw.cmd spring-boot:run
-```
-La API quedará disponible en `http://localhost:8080`  
-Swagger UI: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+`ENCRYPTION_KEY` se usa para derivar la clave maestra de CSFLE. **Si se pierde, los datos cifrados no se pueden recuperar**: guárdela fuera del servidor.
 
-### 3. Inicializar Base de Datos (Primera vez)
-```bash
-mongosh mongodb://localhost:27017/docquintero database/init-mongo.js
-```
-Crea el administrador inicial `admin@docquintero.com` con contraseña `Admin123!` en la colección `users`. Cambie esa contraseña después del primer ingreso. Solo un administrador puede registrar nuevas cuentas.
-
-### 4. Frontend (Angular)
-```bash
-cd doc-quintero-frontend
-npm install
-npm start
-```
-Aplicación disponible en: [http://localhost:4200](http://localhost:4200)
-
-`npm start` usa `src/environments/environment.development.ts`, que apunta al backend local (`http://localhost:8080/api`). `npm run build` usa `src/environments/environment.ts`, que apunta a Render. Ver el [manual de instalación](docs-tecnica/manual-instalacion.md).
-
----
-
-## ☁️ Despliegue en la Nube (Gratuito)
-
-El proyecto está configurado para desplegarse automáticamente en Render. Consulta la guía completa en:
-
-📘 [Manual de Instalación y Despliegue](docs-tecnica/manual-instalacion.md)
-
-Los archivos de infraestructura ya incluidos en el repositorio son:
-- [`Dockerfile`](./Dockerfile) — Para el despliegue del backend en Render
-- [`render.yaml`](./render.yaml) — Configuración declarativa de Render
-
----
-
-## 📚 Documentación del Proyecto
-
-### Documentación Técnica
-
-| Documento | Descripción |
-|-----------|-------------|
-| [Manual de Usuario](docs-tecnica/manual-usuario.md) | Guía de uso por rol: Admin, Odontólogo y Recepcionista |
-| [Manual de Instalación y Despliegue](docs-tecnica/manual-instalacion.md) | Guía técnica de instalación local y en la nube (Render + MongoDB Atlas) |
-
-### Gestión del Proyecto
-
-| Documento | Descripción |
-|-----------|-------------|
-| [Requerimientos (RF y RNF)](gestion-proyecto/requerimientos/requerimientos.md) | Matriz completa de requerimientos funcionales y no funcionales |
-| [Historias de Usuario](gestion-proyecto/historias-usuario/historias-usuario.md) | Historias de usuario con criterios de aceptación |
-| [Diagramas de Diseño](gestion-proyecto/diagramas-diseño/diagramas-diseño.md) | Diagramas de clases, componentes y arquitectura |
-| [Diagramas de Procesos](gestion-proyecto/diagramas-procesos/diagramas-procesos.md) | Flujos de procesos y casos de uso del sistema |
-
-### Pruebas y Calidad
-
-| Documento | Descripción |
-|-----------|-------------|
-| [Plan de Pruebas](pruebas/plan-pruebas.md) | Estrategia, alcance y tipos de prueba |
-| [Reporte de Pruebas Unitarias](pruebas/reporte-unitarias.md) | Resultados de pruebas unitarias con JUnit 5 y JaCoCo |
-| [Reporte de Rendimiento, Seguridad y Aceptación](pruebas/reporte-rendimiento-seguridad-aceptacion.md) | Resultados de pruebas de carga, seguridad y criterios de aceptación |
-
+Guía completa: [manual de instalación](producto/docs-tecnica/manual-instalacion.md). Uso por rol: [manual de usuario](producto/docs-tecnica/manual-usuario.md).
 
 ---
 
@@ -193,20 +96,19 @@ Los archivos de infraestructura ya incluidos en el repositorio son:
 
 ```powershell
 # Requiere MongoDB en localhost:27017 (usa la base docquintero_test)
-.\mvnw.cmd clean test
+.\mvnw.cmd clean verify
+.\mvnw.cmd surefire-report:report-only -pl producto/backend
 ```
 
-114 pruebas: unitarias con Mockito, de integración y de concurrencia contra MongoDB, y por HTTP con MockMvc (seguridad, roles, cuentas, documentos). La cobertura de líneas es del 85,6 %, medida también sobre `config` y `security`. El reporte se genera en `target/site/jacoco/index.html`; el detalle está en [pruebas/reporte-unitarias.md](pruebas/reporte-unitarias.md).
+El reporte de cobertura queda en `producto/backend/target/site/jacoco/index.html`. El detalle por clase y la trazabilidad con las historias de usuario están en [`pruebas/unitarias/`](pruebas/unitarias/reporte-unitarias.md) y [`pruebas/plan-pruebas/`](pruebas/plan-pruebas/plan-pruebas.md).
 
 ---
 
 ## 👨‍💻 Autores
 
-Proyecto de Grado — Ingeniería de Sistemas  
-**Consultorio Odontológico Doc Quintero**
+Proyecto de Grado — Ingeniería de Sistemas, Universidad El Bosque
 
-| Nombre | 
+| Nombre |
 |--------|
-| Juan Camilo Espitia |
-| Juan Diego Olarte |
-
+| Juan Camilo Espitia Sandoval |
+| Juan Diego Olarte Ramírez |
