@@ -2,6 +2,10 @@
 
 Sistema de información para la gestión administrativa y clínica del **Consultorio Odontológico Doc Quintero** (Proyecto de Grado, Ingeniería de Sistemas, Universidad El Bosque). Digitaliza el agendamiento de citas, las historias clínicas, la gestión de pacientes y los reportes del consultorio.
 
+> 📋 **Revisión del jurado:** cada observación, qué se corrigió y dónde verificarlo, en [`RESPUESTA-OBSERVACIONES-JURADO.md`](RESPUESTA-OBSERVACIONES-JURADO.md).
+>
+> ![Calidad](https://github.com/4890camilo/Sistema-de-informacion-consultorio-odontologico-Doc-Quintero/actions/workflows/calidad.yml/badge.svg)
+
 ---
 
 ## 📁 Estructura del repositorio (Tabla 2 del documento de grado)
@@ -88,7 +92,9 @@ La aplicación queda en http://localhost:4200 y la API en http://localhost:8080 
 
 `ENCRYPTION_KEY` se usa para derivar la clave maestra de CSFLE. **Si se pierde, los datos cifrados no se pueden recuperar**: guárdela fuera del servidor.
 
-Guía completa: [manual de instalación](producto/docs-tecnica/manual-instalacion.md). Uso por rol: [manual de usuario](producto/docs-tecnica/manual-usuario.md).
+Guía completa: [manual de instalación](producto/docs-tecnica/manual-instalacion.md). Uso por rol, con capturas: [manual de usuario](producto/docs-tecnica/manual-usuario.md). API: [documentación REST](producto/docs-tecnica/api/api-rest.md). Versiones en PDF en [`producto/docs-tecnica/pdf/`](producto/docs-tecnica/pdf/).
+
+Datos ficticios de demostración: `python scripts/datos-demo.py http://localhost:8080/api` (ver las variables al inicio del script).
 
 ---
 
