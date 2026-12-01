@@ -11,5 +11,5 @@ public record RegisterRequest(
     @NotBlank @Email String email,
     @NotBlank @Size(min = 6) String password,
     @NotBlank String nombre,
-    @NotEmpty(message = "Debe asignar al menos un rol") Set<Rol> roles
+    @NotEmpty(message = "Debe asignar un rol: Administrador, Odontólogo o Auxiliar") Set<Rol> roles
 ) {}
