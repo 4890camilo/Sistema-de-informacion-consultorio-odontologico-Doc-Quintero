@@ -1,0 +1,86 @@
+name: Calidad
+
+on:
+  push:
+    branches: [main, "sprint-*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend - pruebas y cobertura
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Pruebas unitarias, de integración y cobertura (./mvnw clean verify)
+        run: |
+          chmod +x mvnw
+          ./mvnw -B clean verify
+      - name: Reporte de Surefire
+        if: always()
+        run: ./mvnw -B -q surefire-report:report-only -pl producto/backend
+      - name: Resumen en el job
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import csv, glob, xml.etree.ElementTree as ET
+          t = f = 0
+          for x in glob.glob('producto/backend/target/surefire-reports/TEST-*.xml'):
+              r = ET.parse(x).getroot()
+              t += int(r.get('tests')); f += int(r.get('failures')) + int(r.get('errors'))
+          print(f"### Backend\n\n| Pruebas | Fallos |\n|---|---|\n| {t} | {f} |\n")
+          try:
+              rows = list(csv.DictReader(open('producto/backend/target/site/jacoco/jacoco.csv')))
+              srv = [r for r in rows if '.service' in r['PACKAGE'] and r['CLASS'].endswith('Service')]
+              c = sum(int(r['INSTRUCTION_COVERED']) for r in srv); m = sum(int(r['INSTRUCTION_MISSED']) for r in srv)
+              print(f"Cobertura de instrucciones en la capa de servicios (RNF-005, mínimo 70 %): **{100*c/(c+m):.1f} %**")
+          except FileNotFoundError:
+              pass
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reportes-backend
+          path: |
+            producto/backend/target/surefire-reports/
+            producto/backend/target/site/jacoco/
+            producto/backend/target/site/surefire-report.html
+
+  frontend:
+    name: Frontend - compilación y auditoría
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: producto/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-audit --no-fund
+      - name: Compilación de producción
+        run: npx ng build
+      - name: Compilación on-premise (Anexo 10)
+        run: npx ng build --configuration onpremise
+      - name: npm audit (dependencias del frontend)
+        run: npm audit --omit=dev --audit-level=high
+
+  docker:
+    name: Imágenes Docker (Render y despliegue local)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Imagen del backend (Dockerfile de la raíz, la que usa Render)
+        run: docker build -t docquintero-backend .
+      - name: Imagen del frontend con Nginx
+        run: docker build -t docquintero-frontend producto/frontend
