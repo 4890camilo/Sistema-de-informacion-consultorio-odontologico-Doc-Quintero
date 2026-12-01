@@ -92,3 +92,15 @@ Los resultados experimentales presentados en este anexo técnico certifican que 
 1. **Rendimiento:** en **despliegue local**, todas las operaciones cumplen el requisito de 2 s (login de 58 ms en promedio; sección 2.4). En la **nube gratuita** de Render, el login no lo cumple (3,2 s; sección 2.2), por limitación de la infraestructura. Las reducciones de tiempo de tarea frente al método manual deben reevaluarse según las limitaciones de la sección 3.3.
 2. **Seguridad:** autenticación JWT con secreto externo, control de acceso por rol aplicado en el servidor, cifrado MongoDB CSFLE de los datos clínicos y personales, filtro anti-inyección NoSQL y validación de reglas de negocio, todo verificado con pruebas automatizadas (sección 4).
 3. Garantiza **alta usabilidad y aceptabilidad**, habiendo sido aprobado plenamente por los usuarios operativos del consultorio para su puesta en marcha.
+
+---
+
+## 8. VALIDACIÓN DE LA VERSIÓN FINAL CON EL CLIENTE (Sprint 11)
+
+Después de las correcciones del jurado se planificó una nueva sesión de validación en el consultorio con la versión final. Su protocolo responde a las limitaciones de la sección 3.3: tareas idénticas de principio a fin en los dos métodos, valor exacto del cronómetro sin redondear, medición hecha por una persona distinta de quien ejecuta la tarea, todas las repeticiones registradas y hojas firmadas por el beneficiario.
+
+* Protocolo: [`validacion-version-final/guion-validacion.md`](validacion-version-final/guion-validacion.md)
+* Acta de aceptación por historia de usuario: [`validacion-version-final/acta-aceptacion.md`](validacion-version-final/acta-aceptacion.md)
+* Hoja de cronometraje: [`validacion-version-final/hoja-cronometraje.csv`](validacion-version-final/hoja-cronometraje.csv). El resumen se calcula con `resumen-cronometraje.py`.
+
+Los resultados de esa sesión se registran en esta sección tal como se obtengan.
