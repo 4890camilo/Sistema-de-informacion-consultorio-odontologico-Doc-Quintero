@@ -69,3 +69,21 @@ Se repitió el **mismo plan** (`pruebas/rendimiento/plan_pruebas_docquintero.jmx
 
 ---
 
+### 2.5. Medición sobre la versión con CSFLE y modelo del Anexo 8 (30/11/2026)
+
+Medición repetida sobre la versión actual del sistema (cifrado MongoDB CSFLE, modelo de documentos del Anexo 8 y filtro anti-inyección NoSQL), en el **entorno local previsto** por el RNF-001: backend y MongoDB en el mismo equipo. Plan [`plan_pruebas_docquintero.jmx`](plan_pruebas_docquintero.jmx) con **5 usuarios concurrentes** (RNF-002) y 15 iteraciones cada uno, sobre datos de demostración. Datos crudos en [`resultados_jmeter_local_v2.jtl`](resultados_jmeter_local_v2.jtl).
+
+```
+jmeter -n -t pruebas/rendimiento/plan_pruebas_docquintero.jmx -JHOST=localhost -JPORT=8080 -JPROTOCOL=http \
+       -JEMAIL=<correo> -JPASSWORD=<contraseña> -JPACIENTE_ID=<id> -JLOOPS=15 -l pruebas/rendimiento/resultados_jmeter_local_v2.jtl
+```
+
+| Operación | Muestras | Promedio (ms) | P95 (ms) | Máximo (ms) | Dentro de 2 s | Errores |
+|---|---:|---:|---:|---:|---:|---:|
+| 01 - Login de Usuario | 75 | 55 | 57 | 79 | 100 % | 0 |
+| 02 - Consulta de Pacientes | 75 | 5 | 6 | 10 | 100 % | 0 |
+| 03 - Disponibilidad de Agenda | 75 | 3 | 4 | 5 | 100 % | 0 |
+| 04 - Consulta de Historia Clinica | 75 | 4 | 5 | 7 | 100 % | 0 |
+| **Total** | **300** | **17** | **55** | **79** | **100 %** | **0** |
+
+**Resultado:** con 5 usuarios concurrentes todas las operaciones respondieron en menos de 2 segundos, con 0 errores. Se cumplen el compromiso de la carta de acuerdo (≤ 2 s) y el RNF-001 (≤ 3 s), en el entorno local donde se despliega el sistema (Anexo 10). Como el plan corre en el mismo equipo que el backend, la medición no incluye latencia de red. En la red local del consultorio esa latencia es de pocos milisegundos. La medición en el plan gratuito de Render (sección 2.2) no corresponde al entorno de despliegue del consultorio.
