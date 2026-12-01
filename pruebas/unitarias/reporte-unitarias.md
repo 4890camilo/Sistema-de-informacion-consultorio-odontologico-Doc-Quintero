@@ -104,28 +104,28 @@ Notas sobre tres casos:
 
 | Clase | Pruebas | Fallos | Tiempo (s) |
 |---|---:|---:|---:|
-| `DocQuinteroBackendApplicationTests` | 1 | 0 | 0,03 |
-| `auth.GestionCuentasHttpIntegrationTest` | 6 | 0 | 7,21 |
-| `auth.service.AuthServiceTest` | 5 | 0 | 0,77 |
-| `auth.service.UsuarioServiceTest` | 10 | 0 | 0,04 |
-| `citas.CitaConcurrenciaIntegrationTest` | 1 | 0 | 1,38 |
-| `citas.CitaDuplicidadIntegrationTest` | 1 | 0 | 0,11 |
-| `citas.service.CitaServiceTest` | 19 | 0 | 0,24 |
+| `DocQuinteroBackendApplicationTests` | 1 | 0 | 0,05 |
+| `auth.GestionCuentasHttpIntegrationTest` | 6 | 0 | 7,15 |
+| `auth.service.AuthServiceTest` | 5 | 0 | 0,81 |
+| `auth.service.UsuarioServiceTest` | 10 | 0 | 0,05 |
+| `citas.CitaConcurrenciaIntegrationTest` | 1 | 0 | 1,49 |
+| `citas.CitaDuplicidadIntegrationTest` | 1 | 0 | 0,12 |
+| `citas.service.CitaServiceTest` | 19 | 0 | 0,26 |
 | `citas.service.HorarioServiceTest` | 4 | 0 | 0,02 |
-| `config.ControlAccesoPorRolHttpTest` | 3 | 0 | 0,45 |
-| `config.MigracionModeloDatosIntegrationTest` | 1 | 0 | 0,25 |
-| `documentos.DocumentosHttpIntegrationTest` | 2 | 0 | 0,16 |
+| `config.ControlAccesoPorRolHttpTest` | 3 | 0 | 0,61 |
+| `config.MigracionModeloDatosIntegrationTest` | 1 | 0 | 0,27 |
+| `documentos.DocumentosHttpIntegrationTest` | 2 | 0 | 0,20 |
 | `documentos.TemplateServiceTest` | 2 | 0 | 0,01 |
-| `historiaclinica.VinculacionHistoriaIntegrationTest` | 2 | 0 | 0,07 |
+| `historiaclinica.VinculacionHistoriaIntegrationTest` | 2 | 0 | 0,10 |
 | `historiaclinica.service.EvolucionServiceTest` | 8 | 0 | 0,13 |
 | `historiaclinica.service.HistoriaClinicaServiceTest` | 5 | 0 | 0,05 |
-| `historiaclinica.service.OdontogramaServiceTest` | 7 | 0 | 0,07 |
+| `historiaclinica.service.OdontogramaServiceTest` | 7 | 0 | 0,08 |
 | `historiaclinica.service.PeriodontogramaServiceTest` | 8 | 0 | 0,07 |
-| `historiaclinica.service.PlanTratamientoServiceTest` | 8 | 0 | 0,07 |
-| `pacientes.service.PacienteServiceTest` | 11 | 0 | 0,01 |
+| `historiaclinica.service.PlanTratamientoServiceTest` | 8 | 0 | 0,09 |
+| `pacientes.service.PacienteServiceTest` | 11 | 0 | 0,02 |
 | `reportes.service.ReporteServiceTest` | 4 | 0 | 0,01 |
-| `security.AntiInyeccionNoSqlHttpTest` | 3 | 0 | 0,15 |
-| `security.CsfleIntegrationTest` | 2 | 0 | 0,05 |
+| `security.AntiInyeccionNoSqlHttpTest` | 3 | 0 | 0,14 |
+| `security.CsfleIntegrationTest` | 2 | 0 | 0,06 |
 | `security.EncryptionServiceTest` | 8 | 0 | 0,01 |
 | **Total** | **121** | **0** | |
 
