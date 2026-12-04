@@ -1,0 +1,246 @@
+@import '../pacientes-shared.scss';
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background: rgba($teal-mid, 0.12);
+  color: $teal-deep;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .page-header-text {
+    h1 {
+      margin: 0;
+    }
+    p {
+      margin: 0;
+    }
+  }
+
+  .btn-add {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
+
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: $white;
+  border: 1.5px solid rgba($teal-mid, 0.25);
+  border-radius: 8px;
+  padding: 0.55rem 0.9rem;
+  min-width: 280px;
+  max-width: 420px;
+  width: 100%;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: $text-muted;
+  }
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: $text-primary;
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+  }
+
+  &:focus-within {
+    border-color: $teal-mid;
+    box-shadow: 0 0 0 3px rgba($teal-mid, 0.1);
+  }
+}
+
+.empty-state {
+  .btn {
+    width: auto;
+    align-self: center;
+  }
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  line-height: 1;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-icon-edit {
+  background: rgba($teal-mid, 0.1);
+  color: $teal-deep;
+
+  &:hover {
+    background: rgba($teal-mid, 0.22);
+  }
+}
+
+.btn-icon-delete {
+  background: rgba($error, 0.08);
+  color: $error;
+
+  &:hover {
+    background: rgba($error, 0.18);
+  }
+}
+
+.btn-action {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &.cita {
+    background: #e8f6f6;
+    color: #0a4a4a;
+    border-color: #19a8a8;
+
+    &:hover {
+      background: #0a4a4a;
+      color: #ffffff;
+    }
+  }
+
+  &.hc {
+    background: #fffbf0;
+    color: #b87c00;
+    border-color: #f0a500;
+
+    &:hover {
+      background: #f0a500;
+      color: #0a4a4a;
+    }
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: $white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease-out;
+
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    color: $teal-deep;
+    margin: 0 0 0.75rem 0;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+
+  .btn {
+    min-width: 110px;
+  }
+}
+
+.btn-delete {
+  background: $error;
+  color: $white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 110px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: darken($error, 10%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
