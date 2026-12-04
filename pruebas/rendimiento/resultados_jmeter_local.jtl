@@ -1,0 +1,301 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1795921063262,85,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,306,1,1,http://localhost:8081/api/auth/login,80,0,16
+1795921063371,28,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,28,0,0
+1795921063399,16,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,16,0,0
+1795921063415,11,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,11,0,0
+1795921063427,61,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,61,0,0
+1795921063489,11,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,11,0,0
+1795921063501,10,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,10,0,0
+1795921063512,10,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,10,0,0
+1795921063523,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,62,0,0
+1795921063586,8,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,8,0,0
+1795921063594,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921063601,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921063609,60,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,60,0,0
+1795921063670,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921063678,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921063685,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921063694,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,62,0,0
+1795921063757,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921063764,9,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,9,0,0
+1795921063773,9,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,9,0,0
+1795921063783,60,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,60,0,0
+1795921063843,8,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,8,0,0
+1795921063852,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921063859,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921063866,60,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,60,0,0
+1795921063927,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921063933,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921063939,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921063947,60,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,60,0,0
+1795921064008,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064015,9,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,9,0,0
+1795921064024,7,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,7,0,0
+1795921064031,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921064090,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064097,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064102,7,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,7,0,0
+1795921064109,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921064169,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064175,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921064182,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921064184,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,306,2,2,http://localhost:8081/api/auth/login,62,0,1
+1795921064190,61,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,61,0,0
+1795921064246,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921064254,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064252,8,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921064261,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921064260,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921064268,10,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,10,0,0
+1795921064268,63,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,63,0,0
+1795921064332,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064278,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,62,0,0
+1795921064340,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064339,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921064347,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921064347,7,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,7,0,0
+1795921064354,9,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,9,0,0
+1795921064354,61,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,61,0,0
+1795921064364,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,58,0,0
+1795921064415,10,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,10,0,0
+1795921064422,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921064425,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064429,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921064430,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921064435,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921064435,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,59,0,0
+1795921064442,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,57,0,0
+1795921064495,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064500,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921064501,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921064505,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064506,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921064510,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921064510,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,59,0,0
+1795921064517,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,57,0,0
+1795921064570,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921064574,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064575,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064581,8,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,8,0,0
+1795921064581,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921064589,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-1,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921064589,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921064648,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064654,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921064660,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921064665,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921064724,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921064732,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064737,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921064743,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921064802,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064808,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064813,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921064818,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921064875,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921064881,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921064886,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921064892,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921064952,9,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,9,0,0
+1795921064961,8,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,8,0,0
+1795921064969,10,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,10,0,0
+1795921064979,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,62,0,0
+1795921065042,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065048,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921065053,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921065060,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921065119,8,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,8,0,0
+1795921065127,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921065134,8,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,8,0,0
+1795921065142,64,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,63,0,0
+1795921065206,9,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,9,0,0
+1795921065215,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921065223,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921065182,64,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,306,2,2,http://localhost:8081/api/auth/login,64,0,1
+1795921065247,7,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,7,0,0
+1795921065254,9,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,9,0,0
+1795921065263,7,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,7,0,0
+1795921065230,63,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,63,0,0
+1795921065294,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065300,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921065304,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921065270,60,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,60,0,0
+1795921065331,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065336,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921065341,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921065309,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,57,0,0
+1795921065367,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065372,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921065378,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-2,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065347,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921065407,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065412,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921065420,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065424,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065481,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065486,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921065491,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065495,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065552,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065557,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921065561,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065565,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921065622,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921065628,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921065631,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065635,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065692,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065696,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921065701,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065705,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065761,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065765,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921065769,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921065772,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065829,3,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921065833,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921065837,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065841,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921065898,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065903,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921065906,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921065910,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921065966,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921065970,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921065974,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921065978,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921066034,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066038,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921066042,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921066047,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921066106,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921066111,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066114,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066119,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921066175,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921066180,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066184,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066183,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,306,2,2,http://localhost:8081/api/auth/login,55,0,0
+1795921066188,54,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,54,0,0
+1795921066239,3,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921066243,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,2,0,0
+1795921066242,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066246,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921066246,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921066253,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-3,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066253,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921066309,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066313,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921066317,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066321,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921066379,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066383,6,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,6,0,0
+1795921066389,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066394,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921066452,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066456,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921066460,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066464,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921066520,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066525,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921066529,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921066533,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921066592,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066597,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066600,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066604,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921066660,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066664,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066667,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066671,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,62,0,0
+1795921066734,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066738,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066741,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066744,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921066800,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066804,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921066808,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066812,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921066868,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921066873,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066877,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066880,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921066937,3,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921066941,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921066944,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921066947,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921067004,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921067010,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921067015,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921067020,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921067078,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067082,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921067086,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921067091,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921067150,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921067156,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921067160,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067163,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,762,445,2,2,http://localhost:8081/api/auth/login,55,0,0
+1795921067219,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,1062,373,2,2,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067223,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,433,400,2,2,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921067227,6,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-4,text,true,,992,405,2,2,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,6,0,0
+1795921067183,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,306,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921067240,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921067245,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921067250,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067253,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921067309,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067313,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067317,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067320,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067376,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067380,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067383,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921067388,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921067446,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921067453,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921067458,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921067463,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921067522,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921067527,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921067531,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067534,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067590,3,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921067593,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067596,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067599,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067654,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067658,2,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,2,0,0
+1795921067661,2,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,2,0,0
+1795921067664,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067719,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067723,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921067727,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067731,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067786,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067791,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067795,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067799,55,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,55,0,0
+1795921067855,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921067859,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067863,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067867,57,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,57,0,0
+1795921067925,3,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921067929,3,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,3,0,0
+1795921067933,3,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,3,0,0
+1795921067936,56,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,56,0,0
+1795921067993,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,3,0,0
+1795921067997,7,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,7,0,0
+1795921068004,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
+1795921068009,62,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,62,0,0
+1795921068072,5,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,5,0,0
+1795921068077,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921068082,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921068088,59,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,59,0,0
+1795921068148,6,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,6,0,0
+1795921068154,5,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,5,0,0
+1795921068159,5,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,5,0,0
+1795921068164,58,01 - Login de Usuario,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,762,445,1,1,http://localhost:8081/api/auth/login,58,0,0
+1795921068222,4,02 - Consulta de Pacientes,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,1062,373,1,1,http://localhost:8081/api/pacientes?q=Carlos,4,0,0
+1795921068226,4,03 - Disponibilidad de Agenda,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,433,400,1,1,http://localhost:8081/api/citas/rango?desde=2026-10-01&hasta=2026-10-31,4,0,0
+1795921068230,4,04 - Consulta de Historia Clinica,200,,Grupo de Usuarios Concurrentes (1 a 5 Hilos) 1-5,text,true,,992,405,1,1,http://localhost:8081/api/historia-clinica/paciente/6b0b949089bde14bfed225d6,4,0,0
