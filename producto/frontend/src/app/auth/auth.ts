@@ -30,6 +30,7 @@ export class AuthService {
   private apiUrl = `${environment.apiUrl}/auth`;
 
   static readonly MINUTOS_INACTIVIDAD = 30;
+  private static readonly CLAVE_ACTIVIDAD = 'ultimaActividad';
   private temporizadorInactividad?: ReturnType<typeof setTimeout>;
   private escuchandoActividad = false;
 
@@ -52,6 +53,7 @@ export class AuthService {
     if (!this.isLoggedIn()) {
       return;
     }
+    this.registrarActividad();
     this.temporizadorInactividad = setTimeout(() => {
       if (this.isLoggedIn()) {
         this.logout('inactividad');
@@ -68,17 +70,13 @@ export class AuthService {
   }
 
   logout(motivo?: 'inactividad' | 'expirada'): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('roles');
-    localStorage.removeItem('userEmail');
-    if (this.temporizadorInactividad) {
-      clearTimeout(this.temporizadorInactividad);
-    }
+    this.limpiarSesion();
     this.router.navigate(['/auth/login'], motivo ? { queryParams: { motivo } } : {});
   }
 
   saveToken(token: string): void {
     localStorage.setItem('token', token);
+    this.registrarActividad(true);
     this.iniciarControlInactividad();
   }
 
@@ -117,6 +115,47 @@ export class AuthService {
   }
 
   isLoggedIn(): boolean {
-    return !!this.getToken();
+    const token = this.getToken();
+    if (!token) {
+      return false;
+    }
+    if (this.tokenExpirado(token) || this.inactividadSuperada()) {
+      this.limpiarSesion();
+      return false;
+    }
+    return true;
+  }
+
+  private limpiarSesion(): void {
+    localStorage.removeItem('token');
+    localStorage.removeItem('roles');
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem(AuthService.CLAVE_ACTIVIDAD);
+    if (this.temporizadorInactividad) {
+      clearTimeout(this.temporizadorInactividad);
+    }
+  }
+
+  private registrarActividad(forzar = false): void {
+    const ahora = Date.now();
+    const ultima = Number(localStorage.getItem(AuthService.CLAVE_ACTIVIDAD) || 0);
+    if (forzar || ahora - ultima > 5000) {
+      localStorage.setItem(AuthService.CLAVE_ACTIVIDAD, String(ahora));
+    }
+  }
+
+  private inactividadSuperada(): boolean {
+    const ultima = Number(localStorage.getItem(AuthService.CLAVE_ACTIVIDAD) || 0);
+    return !ultima || Date.now() - ultima > AuthService.MINUTOS_INACTIVIDAD * 60 * 1000;
+  }
+
+  private tokenExpirado(token: string): boolean {
+    try {
+      const base64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const payload = JSON.parse(atob(base64.padEnd(base64.length + (4 - base64.length % 4) % 4, '=')));
+      return typeof payload.exp !== 'number' || payload.exp * 1000 <= Date.now();
+    } catch {
+      return true;
+    }
   }
 }

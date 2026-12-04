@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from './auth/auth';
 import { CommonModule } from '@angular/common';
 
@@ -12,8 +12,18 @@ import { CommonModule } from '@angular/common';
 export class App {
   protected readonly title = signal('doc-quintero-frontend');
 
-  constructor(public authService: AuthService) {
+  private enLogin = true;
 
+  constructor(public authService: AuthService, router: Router) {
+    router.events.subscribe(evento => {
+      if (evento instanceof NavigationEnd) {
+        this.enLogin = evento.urlAfterRedirects.startsWith('/auth/login');
+      }
+    });
     authService.iniciarControlInactividad();
+  }
+
+  mostrarMenu(): boolean {
+    return !this.enLogin && this.authService.isLoggedIn();
   }
 }
