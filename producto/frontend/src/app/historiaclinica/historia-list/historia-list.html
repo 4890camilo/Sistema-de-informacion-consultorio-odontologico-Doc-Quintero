@@ -1,0 +1,166 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Historias Clínicas</h1>
+      <p>Gestiona los registros clínicos de los pacientes</p>
+    </div>
+  </div>
+
+  <div class="alert alert-error" *ngIf="errorMessage">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M8 5v3.5M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!selectedPatient" class="patient-list-view">
+    <div class="patient-selector">
+      <h3>Selecciona un Paciente</h3>
+
+      <div class="loading-spinner" *ngIf="isLoadingPatients">
+        <div class="spinner"></div>
+        <p>Cargando pacientes...</p>
+      </div>
+
+      <div class="patient-list" *ngIf="!isLoadingPatients">
+        <div *ngIf="patients.length === 0" class="empty-state">
+          <p>No hay pacientes registrados</p>
+        </div>
+
+        <div *ngFor="let patient of patients"
+             class="patient-card"
+             (click)="selectPatient(patient)">
+          <div class="patient-info">
+            <h4>{{ patient.firstName }} {{ patient.lastName }}</h4>
+            <p class="patient-meta">
+              <span>{{ patient.identificationNumber }}</span>
+              <span class="dot">•</span>
+              <span>{{ patient.email }}</span>
+            </p>
+          </div>
+          <svg class="patient-arrow" viewBox="0 0 24 24" fill="none">
+            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedPatient" class="patient-detail-view">
+    <button class="btn-back" (click)="goBack()">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver a Pacientes
+    </button>
+
+    <div class="patient-header" *ngIf="selectedPatient">
+
+      <app-patient-header
+        [patient]="{
+          id: selectedPatient.id || '3252',
+          identificationNumber: selectedPatient.identificationNumber,
+          fullName: selectedPatient.firstName + ' ' + selectedPatient.lastName,
+          ageYears: 29,
+          ageMonths: 8,
+          agreement: selectedPatient.insurance || 'Sin convenio',
+          medicalAlerts: selectedPatient.allergies ? [selectedPatient.allergies] : [],
+          diseases: selectedPatient.chronicDiseases ? [selectedPatient.chronicDiseases] : [],
+          medications: selectedPatient.currentMedications ? [selectedPatient.currentMedications] : []
+        }">
+      </app-patient-header>
+
+      <div style="margin-top: 15px; margin-bottom: 25px;">
+        <app-odontograma-interactive *ngIf="medicalHistory?.id" [historiaClinicaId]="medicalHistory!.id"></app-odontograma-interactive>
+      </div>
+    </div>
+
+    <div class="loading-spinner" *ngIf="isLoadingHistory">
+      <div class="spinner"></div>
+      <p>Cargando historia clínica...</p>
+    </div>
+
+    <div class="alert-banner" *ngIf="medicalHistory?.anamnesis?.alertasMedicas">
+      <div class="alert-banner-content">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 9v4m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 18c-.77 1.333.192 3 1.732 3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>ALERTA MÉDICA: {{ medicalHistory?.anamnesis?.alertasMedicas }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoadingHistory && medicalHistory" class="history-card">
+      <div class="history-section">
+        <h3>Motivo de Consulta</h3>
+        <p>{{ medicalHistory?.anamnesis?.motivoConsulta }}</p>
+      </div>
+
+      <div class="history-row">
+        <div class="history-section">
+          <h3>Enfermedades Sistémicas</h3>
+          <div class="tags-container">
+            <span class="badge" *ngFor="let enf of medicalHistory?.anamnesis?.enfermedadesSistemicas">{{ enf }}</span>
+            <p *ngIf="!medicalHistory?.anamnesis?.enfermedadesSistemicas?.length">Ninguna reportada</p>
+          </div>
+        </div>
+        <div class="history-section">
+          <h3>Hábitos</h3>
+          <div class="tags-container">
+            <span class="badge badge-teal" *ngFor="let hab of medicalHistory?.anamnesis?.habitos">{{ hab }}</span>
+            <p *ngIf="!medicalHistory?.anamnesis?.habitos?.length">Ninguno reportado</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="history-row">
+        <div class="history-section">
+          <h3>Medicamentos</h3>
+          <p>{{ medicalHistory?.anamnesis?.medicamentos || 'Ninguno' }}</p>
+        </div>
+        <div class="history-section">
+          <h3>Alergias</h3>
+          <p>{{ medicalHistory?.anamnesis?.alergias || 'Ninguna' }}</p>
+        </div>
+      </div>
+
+      <div class="history-section" *ngIf="medicalHistory?.anamnesis?.enTratamientoMedico">
+        <h3>Tratamiento Médico Actual</h3>
+        <p>{{ medicalHistory?.anamnesis?.detalleTratamiento }}</p>
+      </div>
+
+      <div class="history-row">
+        <div class="history-section">
+          <h3>Antecedentes Odontológicos</h3>
+          <p>{{ medicalHistory?.anamnesis?.antecedentesOdontologicos || 'N/A' }}</p>
+        </div>
+        <div class="history-section">
+          <h3>Antecedentes Quirúrgicos</h3>
+          <p>{{ medicalHistory?.anamnesis?.antecedentesQuirurgicos || 'N/A' }}</p>
+        </div>
+      </div>
+
+      <div class="history-section">
+        <h3>Comentarios Adicionales</h3>
+        <p>{{ medicalHistory?.anamnesis?.comentarios || 'Sin comentarios' }}</p>
+      </div>
+
+      <div class="history-actions">
+        <button class="btn btn-primary" (click)="editMedicalHistory()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 13.333v1.333h1.333L11.333 7.333 10 6 2 14.333zM14 2.667a1.333 1.333 0 010 1.886L12.447 7.106l-1.333-1.333 1.553-1.553a1.333 1.333 0 011.333 0z" fill="currentColor"/>
+          </svg>
+          Editar Historia
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoadingHistory && !medicalHistory" class="empty-state">
+      <p>No hay historia clínica registrada para este paciente</p>
+      <button class="btn btn-primary" (click)="createMedicalHistory()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Crear Historia Clínica
+      </button>
+    </div>
+  </div>
+</div>
