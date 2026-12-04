@@ -1,0 +1,3495 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Consultorio Doc. Quintero API",
+    "description": "Sistema de gestión odontológica",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Documentos",
+      "description": "Archivos adjuntos del paciente (radiografías, consentimientos, etc.), guardados cifrados"
+    },
+    {
+      "name": "Horarios de atención",
+      "description": "Franjas en que cada odontólogo atiende"
+    },
+    {
+      "name": "Citas",
+      "description": "Gestión de agenda y estados de citas odontológicas"
+    },
+    {
+      "name": "Pacientes",
+      "description": "Gestión de datos demográficos y médicos básicos de pacientes"
+    },
+    {
+      "name": "Historia Clínica",
+      "description": "Gestión de historias clínicas odontológicas"
+    },
+    {
+      "name": "Odontograma",
+      "description": "Versionado y registro gráfico de odontogramas"
+    },
+    {
+      "name": "Odontólogos",
+      "description": "Profesionales activos con rol odontólogo"
+    },
+    {
+      "name": "Usuarios",
+      "description": "Consulta, edición y desactivación de cuentas (solo administradores)"
+    },
+    {
+      "name": "Evoluciones",
+      "description": "Registro cronológico de evoluciones clínicas (RF-012)"
+    },
+    {
+      "name": "Periodontograma",
+      "description": "Controles periodontales por historia clínica"
+    },
+    {
+      "name": "Autenticación",
+      "description": "Endpoints para login, registro y gestión de usuarios"
+    },
+    {
+      "name": "Reportes",
+      "description": "Indicadores de citas e ingresos por procedimientos realizados"
+    },
+    {
+      "name": "Planes de tratamiento",
+      "description": "Planes y presupuestos guardados en MongoDB"
+    }
+  ],
+  "paths": {
+    "/api/usuarios/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtener una cuenta",
+        "operationId": "obtener",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Editar nombre, correo, roles y, opcionalmente, la contraseña",
+        "operationId": "actualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pacientes/{id}": {
+      "get": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Obtener paciente por ID",
+        "operationId": "obtenerPorId",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacienteResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Actualizar paciente",
+        "operationId": "actualizar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacienteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacienteResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Desactivar paciente",
+        "description": "Realiza un borrado lógico (soft delete - Solo Administrador)",
+        "operationId": "desactivar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/horarios/{odontologoId}": {
+      "get": {
+        "tags": [
+          "Horarios de atención"
+        ],
+        "summary": "Horario de un odontólogo (o el horario por defecto si no tiene uno)",
+        "operationId": "obtener_2",
+        "parameters": [
+          {
+            "name": "odontologoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HorarioAtencion"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Horarios de atención"
+        ],
+        "summary": "Guardar el horario de un odontólogo",
+        "operationId": "guardar",
+        "parameters": [
+          {
+            "name": "odontologoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Franja"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HorarioAtencion"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{id}": {
+      "put": {
+        "tags": [
+          "Historia Clínica"
+        ],
+        "summary": "Actualizar historia clínica",
+        "operationId": "actualizar_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoriaClinicaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaClinicaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/{id}": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Obtener cita por ID",
+        "operationId": "obtenerPorId_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitaResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Actualizar cita",
+        "operationId": "actualizar_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CitaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitaResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Cancelar cita",
+        "description": "Anula la cita y conserva el registro con el motivo (opcional)",
+        "operationId": "cancelar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "motivo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/citas/{id}/reschedule": {
+      "put": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Reprogramar fecha y hora de la cita",
+        "operationId": "reprogramar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "newDateTime",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes-tratamiento": {
+      "post": {
+        "tags": [
+          "Planes de tratamiento"
+        ],
+        "summary": "Crear un plan (los totales los calcula el servidor)",
+        "operationId": "crear",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanTratamientoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanTratamiento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pacientes": {
+      "get": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Listar pacientes",
+        "description": "Lista todos los pacientes activos. Permite búsqueda por texto (?q=)",
+        "operationId": "listar_1",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PacienteResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Crear paciente",
+        "operationId": "crear_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacienteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacienteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica": {
+      "post": {
+        "tags": [
+          "Historia Clínica"
+        ],
+        "summary": "Crear historia clínica",
+        "operationId": "crear_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoriaClinicaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaClinicaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/periodontograma": {
+      "get": {
+        "tags": [
+          "Periodontograma"
+        ],
+        "summary": "Obtener todos los controles periodontales",
+        "operationId": "listarControles",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PeriodontogramaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Periodontograma"
+        ],
+        "summary": "Crear nuevo control periodontal",
+        "operationId": "crear_3",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodontogramaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodontogramaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/odontograma": {
+      "get": {
+        "tags": [
+          "Odontograma"
+        ],
+        "summary": "Historial de versiones de odontograma",
+        "operationId": "obtenerHistorial",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OdontogramaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Odontograma"
+        ],
+        "summary": "Crear nueva versión de odontograma",
+        "operationId": "guardarOdontograma",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OdontogramaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OdontogramaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/evoluciones": {
+      "get": {
+        "tags": [
+          "Evoluciones"
+        ],
+        "summary": "Listar evoluciones de la historia clínica (más reciente primero)",
+        "operationId": "listar_3",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EvolucionResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Evoluciones"
+        ],
+        "summary": "Registrar una nueva evolución",
+        "operationId": "crear_4",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvolucionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvolucionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documentos": {
+      "post": {
+        "tags": [
+          "Documentos"
+        ],
+        "summary": "Subir un documento (PDF, JPG o PNG, máximo 10 MB)",
+        "operationId": "subir",
+        "parameters": [
+          {
+            "name": "pacienteId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "historiaClinicaId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RADIOGRAFIA",
+                "CONSENTIMIENTO",
+                "IMAGEN_CLINICA",
+                "RECETA",
+                "OTRO"
+              ]
+            }
+          },
+          {
+            "name": "descripcion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "file"
+                ],
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Documento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documentos-clinicos/generar-receta": {
+      "post": {
+        "tags": [
+          "documento-clinico-controller"
+        ],
+        "operationId": "generarReceta",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecetaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentoClinico"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Listar todas las citas",
+        "operationId": "listarTodas",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CitaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Crear cita",
+        "operationId": "crear_5",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CitaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Registrar nuevo usuario",
+        "description": "Crea un nuevo usuario en el sistema",
+        "operationId": "registerUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Retorna un JWT si las credenciales son válidas",
+        "operationId": "authenticateUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{id}/desactivar": {
+      "patch": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Desactivar una cuenta: no puede iniciar sesión y su token deja de servir",
+        "operationId": "desactivar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios/{id}/activar": {
+      "patch": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Reactivar una cuenta",
+        "operationId": "activar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes-tratamiento/{id}/prestaciones/{indice}/realizar": {
+      "patch": {
+        "tags": [
+          "Planes de tratamiento"
+        ],
+        "summary": "Registrar un procedimiento del plan como realizado",
+        "operationId": "marcarRealizada",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "indice",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanTratamiento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes-tratamiento/{id}/estado": {
+      "patch": {
+        "tags": [
+          "Planes de tratamiento"
+        ],
+        "summary": "Cambiar el estado: ACEPTADO, FINALIZADO o CANCELADO",
+        "operationId": "cambiarEstado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstadoPlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanTratamiento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/periodontograma/{pid}/anular": {
+      "patch": {
+        "tags": [
+          "Periodontograma"
+        ],
+        "summary": "Anular control periodontal",
+        "operationId": "anular",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/evoluciones/{id}/anular": {
+      "patch": {
+        "tags": [
+          "Evoluciones"
+        ],
+        "summary": "Anular una evolución indicando el motivo (no se borra)",
+        "operationId": "anular_1",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnulacionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvolucionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/odontograma/{id}/anular": {
+      "patch": {
+        "tags": [
+          "Odontograma"
+        ],
+        "summary": "Anular versión de odontograma",
+        "operationId": "anular_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/documentos/{id}/anular": {
+      "patch": {
+        "tags": [
+          "Documentos"
+        ],
+        "summary": "Anular un documento indicando el motivo (no se borra)",
+        "operationId": "anular_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnulacionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/Documento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/{id}/estado": {
+      "patch": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Cambiar estado de la cita",
+        "operationId": "cambiarEstado_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CitaEstadoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CitaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Listar cuentas",
+        "operationId": "listar",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reportes/resumen": {
+      "get": {
+        "tags": [
+          "Reportes"
+        ],
+        "summary": "Resumen de indicadores",
+        "description": "Citas e ingresos del rango [desde, hasta] (yyyy-MM-dd). Por defecto, el mes en curso.",
+        "operationId": "obtenerResumen",
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReporteSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes-tratamiento/{id}": {
+      "get": {
+        "tags": [
+          "Planes de tratamiento"
+        ],
+        "summary": "Obtener un plan",
+        "operationId": "obtener_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanTratamiento"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/planes-tratamiento/paciente/{pacienteId}": {
+      "get": {
+        "tags": [
+          "Planes de tratamiento"
+        ],
+        "summary": "Planes de un paciente, del más reciente al más antiguo",
+        "operationId": "listarPorPaciente",
+        "parameters": [
+          {
+            "name": "pacienteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanTratamiento"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pacientes/cedula/{num}": {
+      "get": {
+        "tags": [
+          "Pacientes"
+        ],
+        "summary": "Buscar paciente por cédula",
+        "operationId": "obtenerPorCedula",
+        "parameters": [
+          {
+            "name": "num",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacienteResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/odontologos": {
+      "get": {
+        "tags": [
+          "Odontólogos"
+        ],
+        "summary": "Listar odontólogos activos",
+        "operationId": "listar_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OdontologoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/periodontograma/actual": {
+      "get": {
+        "tags": [
+          "Periodontograma"
+        ],
+        "summary": "Obtener control periodontal más reciente",
+        "operationId": "obtenerActual",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodontogramaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/{hcId}/odontograma/actual": {
+      "get": {
+        "tags": [
+          "Odontograma"
+        ],
+        "summary": "Obtener odontograma actual activo",
+        "operationId": "obtenerActual_1",
+        "parameters": [
+          {
+            "name": "hcId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/OdontogramaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/historia-clinica/paciente/{pid}": {
+      "get": {
+        "tags": [
+          "Historia Clínica"
+        ],
+        "summary": "Obtener historia clínica por paciente",
+        "operationId": "obtenerPorPaciente",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoriaClinicaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documentos/{id}/download": {
+      "get": {
+        "tags": [
+          "Documentos"
+        ],
+        "summary": "Descargar un documento",
+        "operationId": "descargar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "byte"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documentos/paciente/{pid}": {
+      "get": {
+        "tags": [
+          "Documentos"
+        ],
+        "summary": "Listar los documentos vigentes de un paciente",
+        "operationId": "listarPorPaciente_1",
+        "parameters": [
+          {
+            "name": "pid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Documento"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/documentos-clinicos/paciente/{pacienteId}": {
+      "get": {
+        "tags": [
+          "documento-clinico-controller"
+        ],
+        "operationId": "listarPorPaciente_2",
+        "parameters": [
+          {
+            "name": "pacienteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DocumentoClinico"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/rango": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Filtrar citas por rango de fechas",
+        "operationId": "listarPorRango",
+        "parameters": [
+          {
+            "name": "desde",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CitaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/paciente/{pacienteId}": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Listar citas de un paciente",
+        "operationId": "listarPorPaciente_3",
+        "parameters": [
+          {
+            "name": "pacienteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CitaResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/disponibilidad": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Horas libres de un odontólogo en una fecha (HU-005)",
+        "description": "Según su horario de atención y sus citas no anuladas. fecha en formato yyyy-MM-dd.",
+        "operationId": "disponibilidad",
+        "parameters": [
+          {
+            "name": "odontologoId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "duracion",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/citas/agenda-dia": {
+      "get": {
+        "tags": [
+          "Citas"
+        ],
+        "summary": "Agenda del día de un odontólogo (HU-005)",
+        "description": "Intervalos del horario de atención marcados como LIBRE, OCUPADO o PASADO. fecha en formato yyyy-MM-dd.",
+        "operationId": "agendaDelDia",
+        "parameters": [
+          {
+            "name": "odontologoId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IntervaloAgenda"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Obtener info del usuario actual",
+        "description": "Retorna la información del usuario autenticado",
+        "operationId": "getCurrentUser",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsuarioUpdateRequest": {
+        "required": [
+          "email",
+          "nombre",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "roles": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ADMINISTRADOR",
+                "ODONTOLOGO",
+                "AUXILIAR",
+                "RECEPCIONISTA",
+                "ADMIN",
+                "ASISTENTE"
+              ]
+            }
+          },
+          "password": {
+            "maxLength": 2147483647,
+            "minLength": 6,
+            "type": "string"
+          }
+        }
+      },
+      "UsuarioResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "roles": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ADMINISTRADOR",
+                "ODONTOLOGO",
+                "AUXILIAR",
+                "RECEPCIONISTA",
+                "ADMIN",
+                "ASISTENTE"
+              ]
+            }
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Acudiente": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "identificacion": {
+            "type": "string"
+          },
+          "parentesco": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          }
+        }
+      },
+      "PacienteRequest": {
+        "type": "object",
+        "properties": {
+          "identificationNumber": {
+            "type": "string"
+          },
+          "tipoDocumento": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "nombreSocial": {
+            "type": "string"
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "sexo": {
+            "type": "string"
+          },
+          "genero": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "telefonoFijo": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "ciudad": {
+            "type": "string"
+          },
+          "departamento": {
+            "type": "string"
+          },
+          "bloodType": {
+            "type": "string"
+          },
+          "allergies": {
+            "type": "string"
+          },
+          "chronicDiseases": {
+            "type": "string"
+          },
+          "currentMedications": {
+            "type": "string"
+          },
+          "insurance": {
+            "type": "string"
+          },
+          "insuranceNumber": {
+            "type": "string"
+          },
+          "ocupacion": {
+            "type": "string"
+          },
+          "empleador": {
+            "type": "string"
+          },
+          "tipoPaciente": {
+            "type": "string"
+          },
+          "comoNosConocio": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "acudiente": {
+            "$ref": "#/components/schemas/Acudiente"
+          }
+        }
+      },
+      "PacienteResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "identificationNumber": {
+            "type": "string"
+          },
+          "tipoDocumento": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "nombreSocial": {
+            "type": "string"
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "sexo": {
+            "type": "string"
+          },
+          "genero": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "telefonoFijo": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "ciudad": {
+            "type": "string"
+          },
+          "departamento": {
+            "type": "string"
+          },
+          "bloodType": {
+            "type": "string"
+          },
+          "allergies": {
+            "type": "string"
+          },
+          "chronicDiseases": {
+            "type": "string"
+          },
+          "currentMedications": {
+            "type": "string"
+          },
+          "insurance": {
+            "type": "string"
+          },
+          "insuranceNumber": {
+            "type": "string"
+          },
+          "ocupacion": {
+            "type": "string"
+          },
+          "empleador": {
+            "type": "string"
+          },
+          "tipoPaciente": {
+            "type": "string"
+          },
+          "comoNosConocio": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "acudiente": {
+            "$ref": "#/components/schemas/Acudiente"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Franja": {
+        "type": "object",
+        "properties": {
+          "dia": {
+            "type": "string",
+            "enum": [
+              "MONDAY",
+              "TUESDAY",
+              "WEDNESDAY",
+              "THURSDAY",
+              "FRIDAY",
+              "SATURDAY",
+              "SUNDAY"
+            ]
+          },
+          "inicio": {
+            "$ref": "#/components/schemas/LocalTime"
+          },
+          "fin": {
+            "$ref": "#/components/schemas/LocalTime"
+          },
+          "intervaloMinutos": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "LocalTime": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "minute": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "second": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nano": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "HorarioAtencion": {
+        "type": "object",
+        "properties": {
+          "odontologoId": {
+            "type": "string"
+          },
+          "franjas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Franja"
+            }
+          },
+          "actualizadoPor": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Anamnesis": {
+        "type": "object",
+        "properties": {
+          "motivoConsulta": {
+            "type": "string"
+          },
+          "enTratamientoMedico": {
+            "type": "boolean"
+          },
+          "detalleTratamiento": {
+            "type": "string"
+          },
+          "medicamentos": {
+            "type": "string"
+          },
+          "alergias": {
+            "type": "string"
+          },
+          "enfermedadesSistemicas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "antecedentesFamiliares": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "antecedentesQuirurgicos": {
+            "type": "string"
+          },
+          "habitos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "antecedentesOdontologicos": {
+            "type": "string"
+          },
+          "embarazo": {
+            "type": "boolean"
+          },
+          "alertasMedicas": {
+            "type": "string"
+          },
+          "comentarios": {
+            "type": "string"
+          },
+          "usuarioUltimaModificacion": {
+            "type": "string"
+          },
+          "fechaUltimaModificacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "HistoriaClinicaRequest": {
+        "required": [
+          "anamnesis",
+          "pacienteId"
+        ],
+        "type": "object",
+        "properties": {
+          "pacienteId": {
+            "type": "string"
+          },
+          "anamnesis": {
+            "$ref": "#/components/schemas/Anamnesis"
+          }
+        }
+      },
+      "HistoriaClinicaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "anamnesis": {
+            "$ref": "#/components/schemas/Anamnesis"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "responsableId": {
+            "type": "string"
+          },
+          "responsableNombre": {
+            "type": "string"
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evolutionsCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastEvolutionAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "CitaRequest": {
+        "required": [
+          "duracionBloque",
+          "duracionMinutos",
+          "fechaHora",
+          "odontologoId",
+          "pacienteId",
+          "tipo"
+        ],
+        "type": "object",
+        "properties": {
+          "pacienteId": {
+            "type": "string"
+          },
+          "odontologoId": {
+            "type": "string"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duracionMinutos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "duracionBloque": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RUTINA",
+              "EMERGENCIA",
+              "SEGUIMIENTO",
+              "PRIMERA_CONSULTA",
+              "CONTROL",
+              "CONSULTA_GENERAL",
+              "ORTODONCIA",
+              "ENDODONCIA",
+              "ESTETICA",
+              "CIRUGIA"
+            ]
+          },
+          "notas": {
+            "type": "string"
+          },
+          "comentarioInterno": {
+            "type": "string"
+          },
+          "notificarPaciente": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CitaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "patientName": {
+            "type": "string"
+          },
+          "odontologoId": {
+            "type": "string"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "duracionMinutos": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "duracionBloque": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RUTINA",
+              "EMERGENCIA",
+              "SEGUIMIENTO",
+              "PRIMERA_CONSULTA",
+              "CONTROL",
+              "CONSULTA_GENERAL",
+              "ORTODONCIA",
+              "ENDODONCIA",
+              "ESTETICA",
+              "CIRUGIA"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "RESERVADA",
+              "CONFIRMADA",
+              "ESPERA",
+              "ATENCION",
+              "ATENDIDA",
+              "NO_ASISTIO",
+              "ANULADA",
+              "REPROGRAMADA"
+            ]
+          },
+          "notas": {
+            "type": "string"
+          },
+          "comentarioInterno": {
+            "type": "string"
+          },
+          "notificarPaciente": {
+            "type": "boolean"
+          },
+          "historialEstados": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EstadoHistorial"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EstadoHistorial": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "RESERVADA",
+              "CONFIRMADA",
+              "ESPERA",
+              "ATENCION",
+              "ATENDIDA",
+              "NO_ASISTIO",
+              "ANULADA",
+              "REPROGRAMADA"
+            ]
+          },
+          "usuarioId": {
+            "type": "string"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PlanTratamientoRequest": {
+        "required": [
+          "nombre",
+          "pacienteId",
+          "prestaciones"
+        ],
+        "type": "object",
+        "properties": {
+          "pacienteId": {
+            "type": "string"
+          },
+          "nombre": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "prestaciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrestacionRequest"
+            }
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "PrestacionRequest": {
+        "required": [
+          "nombre",
+          "valor"
+        ],
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string"
+          },
+          "nombre": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "piezaDental": {
+            "maxLength": 50,
+            "minLength": 0,
+            "type": "string"
+          },
+          "valor": {
+            "type": "number",
+            "format": "double"
+          },
+          "observaciones": {
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          }
+        }
+      },
+      "PlanTratamiento": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "profesionalId": {
+            "type": "string"
+          },
+          "profesionalEmail": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "prestaciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Prestacion"
+            }
+          },
+          "presupuestoTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "descuento": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalFinal": {
+            "type": "number",
+            "format": "double"
+          },
+          "fechaInicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fechaCierreEstimado": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Prestacion": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "piezaDental": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "number",
+            "format": "double"
+          },
+          "valorCobrado": {
+            "type": "number",
+            "format": "double"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "fechaRealizacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "realizadaPor": {
+            "type": "string"
+          }
+        }
+      },
+      "PeriodontogramaRequest": {
+        "required": [
+          "registros"
+        ],
+        "type": "object",
+        "properties": {
+          "registros": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistroPeriodontal"
+            }
+          },
+          "odontologoId": {
+            "type": "string"
+          }
+        }
+      },
+      "RegistroPeriodontal": {
+        "type": "object",
+        "properties": {
+          "numeroPieza": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "profundidadSondaje": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "margenGingival": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "nivelInsercion": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          "sangrado": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "placa": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "furca": {
+            "type": "string",
+            "enum": [
+              "NINGUNA",
+              "CLASE_I",
+              "CLASE_II",
+              "CLASE_III"
+            ]
+          },
+          "movilidad": {
+            "type": "string",
+            "enum": [
+              "NINGUNA",
+              "GRADO_I",
+              "GRADO_II",
+              "GRADO_III"
+            ]
+          },
+          "ausente": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PeriodontogramaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "historiaClinicaId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaRegistro": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "registros": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegistroPeriodontal"
+            }
+          },
+          "odontologoId": {
+            "type": "string"
+          },
+          "activo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OdontogramaRequest": {
+        "required": [
+          "piezas"
+        ],
+        "type": "object",
+        "properties": {
+          "piezas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PiezaDental"
+            }
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "odontologoId": {
+            "type": "string"
+          }
+        }
+      },
+      "PiezaDental": {
+        "type": "object",
+        "properties": {
+          "numeroPieza": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "condicion": {
+            "type": "string",
+            "enum": [
+              "SANO",
+              "CARIES",
+              "FRACTURA",
+              "AUSENTE",
+              "RESTAURACION",
+              "RESTAURACION_MAL_ESTADO",
+              "AMALGAMA",
+              "AMALGAMA_MAL_ESTADO",
+              "CORONA",
+              "CORONA_PROVISORIA",
+              "CORONA_PROVISORIA_MAL_ESTADO",
+              "PERNO_MUNON",
+              "PERNO_MUNON_MAL_ESTADO",
+              "IMPLANTE",
+              "IMPLANTE_MAL_ESTADO",
+              "ENDODONCIA",
+              "ENDODONCIA_MAL_ESTADO",
+              "SELLANTE",
+              "EXTRACCION_INDICADA",
+              "LESION"
+            ]
+          },
+          "superficiesAfectadas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "superficiesEstado": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": [
+                "SANO",
+                "CARIES",
+                "FRACTURA",
+                "AUSENTE",
+                "RESTAURACION",
+                "RESTAURACION_MAL_ESTADO",
+                "AMALGAMA",
+                "AMALGAMA_MAL_ESTADO",
+                "CORONA",
+                "CORONA_PROVISORIA",
+                "CORONA_PROVISORIA_MAL_ESTADO",
+                "PERNO_MUNON",
+                "PERNO_MUNON_MAL_ESTADO",
+                "IMPLANTE",
+                "IMPLANTE_MAL_ESTADO",
+                "ENDODONCIA",
+                "ENDODONCIA_MAL_ESTADO",
+                "SELLANTE",
+                "EXTRACCION_INDICADA",
+                "LESION"
+              ]
+            }
+          },
+          "codigoCie10": {
+            "type": "string"
+          },
+          "descripcionCie10": {
+            "type": "string"
+          },
+          "codigoCups": {
+            "type": "string"
+          },
+          "descripcionCups": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "REALIZADO",
+              "PENDIENTE",
+              "EN_PROGRESO"
+            ]
+          },
+          "notas": {
+            "type": "string"
+          },
+          "anulada": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OdontogramaResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "historiaClinicaId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fechaRegistro": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "piezas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PiezaDental"
+            }
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "odontologoId": {
+            "type": "string"
+          },
+          "activo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EvolucionRequest": {
+        "required": [
+          "diagnostico",
+          "observaciones",
+          "tratamiento"
+        ],
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "diagnostico": {
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "tratamiento": {
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "descripcion": {
+            "maxLength": 4000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "piezasDentales": {
+            "maxLength": 200,
+            "minLength": 0,
+            "pattern": "^[0-9,; -]*$",
+            "type": "string"
+          },
+          "materialesUsados": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "observaciones": {
+            "maxLength": 2000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "codigoCie10": {
+            "maxLength": 10,
+            "minLength": 0,
+            "type": "string"
+          },
+          "citaId": {
+            "type": "string"
+          }
+        }
+      },
+      "EvolucionResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "historiaClinicaId": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "profesionalId": {
+            "type": "string"
+          },
+          "profesionalEmail": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "diagnostico": {
+            "type": "string"
+          },
+          "tratamiento": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "piezasDentales": {
+            "type": "string"
+          },
+          "materialesUsados": {
+            "type": "string"
+          },
+          "observaciones": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "motivoAnulacion": {
+            "type": "string"
+          },
+          "anuladaPor": {
+            "type": "string"
+          },
+          "fechaAnulacion": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "codigoCie10": {
+            "type": "string"
+          },
+          "citaId": {
+            "type": "string"
+          }
+        }
+      },
+      "Documento": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "historiaClinicaId": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "RADIOGRAFIA",
+              "CONSENTIMIENTO",
+              "IMAGEN_CLINICA",
+              "RECETA",
+              "OTRO"
+            ]
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "tamanioBytes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "gridFsId": {
+            "type": "string"
+          },
+          "subidoPor": {
+            "type": "string"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "motivoAnulacion": {
+            "type": "string"
+          },
+          "anuladoPor": {
+            "type": "string"
+          },
+          "fechaAnulacion": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RecetaRequest": {
+        "required": [
+          "medicamentos",
+          "pacienteId",
+          "pacienteNombre",
+          "profesionalNombre"
+        ],
+        "type": "object",
+        "properties": {
+          "pacienteId": {
+            "type": "string"
+          },
+          "pacienteNombre": {
+            "type": "string"
+          },
+          "profesionalNombre": {
+            "type": "string"
+          },
+          "medicamentos": {
+            "type": "string"
+          },
+          "indicaciones": {
+            "type": "string"
+          }
+        }
+      },
+      "DocumentoClinico": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "pacienteId": {
+            "type": "string"
+          },
+          "profesionalId": {
+            "type": "string"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "contenidoHtml": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RegisterRequest": {
+        "required": [
+          "email",
+          "nombre",
+          "password",
+          "roles"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 2147483647,
+            "minLength": 6,
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "roles": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ADMINISTRADOR",
+                "ODONTOLOGO",
+                "AUXILIAR",
+                "RECEPCIONISTA",
+                "ADMIN",
+                "ASISTENTE"
+              ]
+            }
+          }
+        }
+      },
+      "LoginRequest": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "id": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "EstadoPlanRequest": {
+        "required": [
+          "estado"
+        ],
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string"
+          }
+        }
+      },
+      "AnulacionRequest": {
+        "required": [
+          "motivo"
+        ],
+        "type": "object",
+        "properties": {
+          "motivo": {
+            "maxLength": 500,
+            "minLength": 0,
+            "type": "string"
+          }
+        }
+      },
+      "CitaEstadoRequest": {
+        "required": [
+          "estado"
+        ],
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "RESERVADA",
+              "CONFIRMADA",
+              "ESPERA",
+              "ATENCION",
+              "ATENDIDA",
+              "NO_ASISTIO",
+              "ANULADA",
+              "REPROGRAMADA"
+            ]
+          },
+          "motivoCancelacion": {
+            "type": "string"
+          }
+        }
+      },
+      "CitaDelReporte": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fechaHora": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paciente": {
+            "type": "string"
+          },
+          "odontologoId": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string"
+          },
+          "duracionMinutos": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ReporteSummary": {
+        "type": "object",
+        "properties": {
+          "desde": {
+            "type": "string",
+            "format": "date"
+          },
+          "hasta": {
+            "type": "string",
+            "format": "date"
+          },
+          "totalPacientes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalCitas": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "citasCompletadas": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "citasCanceladas": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "citasNoAsistio": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "procedimientosRealizados": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ingresosProcedimientos": {
+            "type": "number",
+            "format": "double"
+          },
+          "citasPorEstado": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          "citas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CitaDelReporte"
+            }
+          },
+          "minutosDisponibles": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "minutosOcupados": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "porcentajeOcupacion": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "OdontologoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          }
+        }
+      },
+      "IntervaloAgenda": {
+        "type": "object",
+        "properties": {
+          "inicio": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "fin": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "estado": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
