@@ -1,0 +1,86 @@
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-text">
+      <h1>Citas Programadas</h1>
+      <p>Gestión de Agenda - Consultorio Doc. Quintero</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem;">
+      <button class="btn btn-secondary" routerLink="/citas/semanal" style="display: inline-flex; align-items: center; gap: 0.4rem;">
+        📅 Ver Agenda Semanal
+      </button>
+      <button *ngIf="puedeAgendar" class="btn btn-primary" (click)="createAppointment()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Nueva Cita
+      </button>
+    </div>
+  </div>
+
+  <div class="list-container">
+    <div class="list-header" style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <div class="search-box" style="position: relative; flex: 1; max-width: 400px;">
+        <svg style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted);" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input [(ngModel)]="searchQuery" (input)="filterAppointments()" placeholder="Buscar por paciente..."
+               style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit;">
+      </div>
+    </div>
+
+    <div class="loading-spinner" *ngIf="isLoading" style="padding: 4rem; text-align: center;">
+      <div class="spinner"></div>
+      <p style="margin-top: 1rem; color: var(--text-muted);">Actualizando agenda...</p>
+    </div>
+
+    <div class="table-responsive" *ngIf="filteredAppointments.length > 0 && !isLoading">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Fecha y Hora</th>
+            <th>Duración</th>
+            <th>Estado</th>
+            <th>Notas / Motivo</th>
+            <th style="text-align: right;">Acciones Directas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let appointment of filteredAppointments">
+            <td>
+              <div style="font-weight: 600; color: var(--teal-deep);">{{ appointment.patientName || 'Paciente' }}</div>
+            </td>
+            <td>{{ formatDate(appointment.fechaHora) }}</td>
+            <td><span class="badge status-info">{{ appointment.duracionBloque || appointment.duracionMinutos || 30 }} min</span></td>
+            <td>
+              <span class="badge"
+                    [class.status-active]="(appointment.estado || appointment.status) === 'ATENDIDA'"
+                    [class.status-pending]="(appointment.estado || appointment.status) === 'RESERVADA' || (appointment.estado || appointment.status) === 'CONFIRMADA' || (appointment.estado || appointment.status) === 'REPROGRAMADA'"
+                    [class.status-error]="(appointment.estado || appointment.status) === 'ANULADA' || (appointment.estado || appointment.status) === 'NO_ASISTIO'">
+                {{ appointment.estado || appointment.status }}
+              </span>
+            </td>
+            <td style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" [title]="appointment.notas || appointment.notes || ''">
+              {{ appointment.notas || appointment.notes || '—' }}
+            </td>
+            <td style="text-align: right;">
+              <div style="display: flex; gap: 0.4rem; justify-content: flex-end;">
+                <button *ngIf="puedeVerClinica" (click)="openHistoriaClinica(appointment.pacienteId)"
+                        style="padding: 0.45rem 0.75rem; border: 1px solid #f0a500; background: #fffbf0; color: #b87c00; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">
+                  📋 Ficha Clínica
+                </button>
+                <button *ngIf="puedeAgendar" class="btn-edit" (click)="editAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: var(--teal-pale); color: var(--teal-mid); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Reprogramar</button>
+                <button *ngIf="puedeAgendar" class="btn-delete" (click)="deleteAppointment(appointment.id!)" style="padding: 0.45rem 0.75rem; border: none; background: #fff5f5; color: var(--error); border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;">Anular</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredAppointments.length === 0 && !isLoading">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <h3>{{ searchQuery ? 'No se encontraron citas' : 'Agenda vacía' }}</h3>
+      <p>No hay registros para mostrar en este momento.</p>
+      <button class="btn btn-primary" (click)="createAppointment()" *ngIf="!searchQuery && puedeAgendar">Programar Primera Cita</button>
+    </div>
+  </div>
+</div>
